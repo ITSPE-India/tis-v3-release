@@ -19,11 +19,11 @@ services:
     links:
       - "api:tis_api"
     extra_hosts:
-      - "tis_database:10.105.104.127"
-      - "tis_services_mqtt:10.105.104.130"
+      - "tis_database:100.65.170.139"
+      - "tis_services_mqtt:100.65.170.17"
     networks:
       tis_net:
-        ipv4_address: 172.16.238.2
+        ipv4_address: 172.16.243.2
   web:
     image: tis-apache:latest
     build:
@@ -45,7 +45,7 @@ services:
       - "app:tis_app"
     networks:
       tis_net:
-        ipv4_address: 172.16.238.4
+        ipv4_address: 172.16.243.4
   api:
     image: tis-api:latest
     build:
@@ -64,12 +64,12 @@ services:
       - /home/atcsadmin/tis-drive/uploads:/uploads
       - /home/atcsadmin/tis-drive/supervisor/tis_api/supervisor.conf:/etc/supervisor.conf
     extra_hosts:
-      - "tis_database:10.105.104.127"
-      - "tis_services_redis:10.105.104.130"
-      - "tis_services_mqtt:10.105.104.130"
+      - "tis_database:100.65.170.139"
+      - "tis_services_redis:100.65.170.17"
+      - "tis_services_mqtt:100.65.170.17"
     networks:
         tis_net:
-          ipv4_address: 172.16.238.5
+          ipv4_address: 172.16.243.5
   platform:
     image: platform-algo-container:latest
     build:
@@ -93,16 +93,16 @@ services:
     links:
       - "api:tis_api"
     extra_hosts:
-      - "tis_database:10.105.104.127"
-      - "tis_services_redis:10.105.104.130"
-      - "tis_services_mqtt:10.105.104.130"
+      - "tis_database:100.65.170.139"
+      - "tis_services_redis:100.65.170.17"
+      - "tis_services_mqtt:100.65.170.17"
     networks:
       tis_net:
-        ipv4_address: 172.16.238.6
+        ipv4_address: 172.16.243.6
 networks:
   tis_net:
     driver: bridge
     ipam:
       driver: default
       config:
-        - subnet: 172.16.238.0/24
+        - subnet: 172.16.243.0/24
