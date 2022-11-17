@@ -1,0 +1,800 @@
+Failed to hugify the .text section
+BootStats: pagein_self done, took 654ms wall, 29ms cpu, 56 MB RSS
+BootStats: init_repo_file done, took 2ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 382ms wall, 3ms cpu, 2 MB RSS
+BootStats: xenon done, took 11ms wall, 11ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 212ms wall, 42ms cpu, 10 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 632ms wall, 94ms cpu, 6 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 1ms wall, 0ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 161ms wall, 2ms cpu, 1 MB RSS
+page server started
+BootStats: servers started done, took 133ms wall, 2ms cpu, 1 MB RSS
+all servers started
+BootStats: all done, took 2195ms wall, 193ms cpu, 92 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 632ms wall, 94ms cpu, 6 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 2195ms wall, 193ms cpu, 92 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 382ms wall, 3ms cpu, 2 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 212ms wall, 42ms cpu, 10 MB RSS
+BootStats: init_repo_file = 2ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 1ms wall, 0ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 654ms wall, 29ms cpu, 56 MB RSS
+BootStats: pcre_reinit = 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: pthread_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 133ms wall, 2ms cpu, 1 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 161ms wall, 2ms cpu, 1 MB RSS
+BootStats: xenon = 11ms wall, 11ms cpu, 16 MB RSS
+Failed to hugify the .text section
+BootStats: pagein_self done, took 12ms wall, 12ms cpu, 56 MB RSS
+BootStats: init_repo_file done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 20ms wall, 3ms cpu, 2 MB RSS
+BootStats: xenon done, took 10ms wall, 10ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 2ms wall, 2ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 40ms wall, 40ms cpu, 9 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 88ms wall, 88ms cpu, 6 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 0ms wall, 0ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 1ms wall, 1ms cpu, 1 MB RSS
+page server started
+BootStats: servers started done, took 1ms wall, 1ms cpu, 0 MB RSS
+all servers started
+BootStats: all done, took 180ms wall, 163ms cpu, 90 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 88ms wall, 88ms cpu, 6 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 180ms wall, 163ms cpu, 90 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 20ms wall, 3ms cpu, 2 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 40ms wall, 40ms cpu, 9 MB RSS
+BootStats: init_repo_file = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 12ms wall, 12ms cpu, 56 MB RSS
+BootStats: pcre_reinit = 2ms wall, 2ms cpu, 0 MB RSS
+BootStats: pthread_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 1ms wall, 1ms cpu, 0 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 1ms wall, 1ms cpu, 1 MB RSS
+BootStats: xenon = 10ms wall, 10ms cpu, 16 MB RSS
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+retranslateAll: scheduled after 194 seconds
+BootStats: RTA_create_callgraph...
+BootStats: RTA_create_callgraph block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: finished clusterizing the functions
+BootStats: RTA_translate_and_relocate...
+retranslateAll: starting to relocate functions
+retranslateAll: finished optimizing and relocating functions
+BootStats: RTA_smash_opt_funcs...
+BootStats: RTA_smash_opt_funcs block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: starting to publish functions
+BootStats: RTA_invalidate_prof_srckeys...
+BootStats: RTA_invalidate_prof_srckeys block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_publish_meta...
+BootStats: RTA_publish_meta block done, took 1ms wall, 1ms cpu, 0 MB RSS
+BootStats: RTA_publish_code...
+BootStats: RTA_publish_code block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_translate_and_relocate block done, took 731ms wall, 1204ms cpu, 44 MB RSS
+retranslateAll: finished retranslating all optimized translations!
+Putting JIT ProfData on Treadmill
+Deleting JIT ProfData
+Freeing code.prof
+Failed to hugify the .text section
+BootStats: pagein_self done, took 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: init_repo_file done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 21ms wall, 3ms cpu, 1 MB RSS
+BootStats: xenon done, took 10ms wall, 10ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 38ms wall, 37ms cpu, 9 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 80ms wall, 80ms cpu, 6 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 0ms wall, 0ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 1ms wall, 1ms cpu, 1 MB RSS
+page server started
+BootStats: servers started done, took 3ms wall, 3ms cpu, 0 MB RSS
+all servers started
+BootStats: all done, took 173ms wall, 154ms cpu, 90 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 80ms wall, 80ms cpu, 6 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 173ms wall, 154ms cpu, 90 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 21ms wall, 3ms cpu, 1 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 38ms wall, 37ms cpu, 9 MB RSS
+BootStats: init_repo_file = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: pcre_reinit = 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: pthread_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 1ms wall, 1ms cpu, 1 MB RSS
+BootStats: xenon = 10ms wall, 10ms cpu, 16 MB RSS
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+retranslateAll: scheduled after 185 seconds
+BootStats: RTA_create_callgraph...
+BootStats: RTA_create_callgraph block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: finished clusterizing the functions
+BootStats: RTA_translate_and_relocate...
+retranslateAll: starting to relocate functions
+retranslateAll: finished optimizing and relocating functions
+BootStats: RTA_smash_opt_funcs...
+BootStats: RTA_smash_opt_funcs block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: starting to publish functions
+BootStats: RTA_invalidate_prof_srckeys...
+BootStats: RTA_invalidate_prof_srckeys block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_publish_meta...
+BootStats: RTA_publish_meta block done, took 1ms wall, 1ms cpu, 0 MB RSS
+BootStats: RTA_publish_code...
+BootStats: RTA_publish_code block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_translate_and_relocate block done, took 1058ms wall, 2137ms cpu, 85 MB RSS
+retranslateAll: finished retranslating all optimized translations!
+Putting JIT ProfData on Treadmill
+Deleting JIT ProfData
+Freeing code.prof
+Failed to hugify the .text section
+BootStats: pagein_self done, took 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: init_repo_file done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 23ms wall, 3ms cpu, 1 MB RSS
+BootStats: xenon done, took 10ms wall, 10ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 42ms wall, 42ms cpu, 7 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 91ms wall, 91ms cpu, 8 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 0ms wall, 0ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 3ms wall, 2ms cpu, 1 MB RSS
+page server started
+BootStats: servers started done, took 1ms wall, 1ms cpu, 0 MB RSS
+all servers started
+BootStats: all done, took 191ms wall, 170ms cpu, 90 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 91ms wall, 91ms cpu, 8 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 191ms wall, 170ms cpu, 90 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 23ms wall, 3ms cpu, 1 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 42ms wall, 42ms cpu, 7 MB RSS
+BootStats: init_repo_file = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: pcre_reinit = 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: pthread_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 1ms wall, 1ms cpu, 0 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 3ms wall, 2ms cpu, 1 MB RSS
+BootStats: xenon = 10ms wall, 10ms cpu, 16 MB RSS
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+retranslateAll: scheduled after 218 seconds
+BootStats: RTA_create_callgraph...
+BootStats: RTA_create_callgraph block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: finished clusterizing the functions
+BootStats: RTA_translate_and_relocate...
+retranslateAll: starting to relocate functions
+retranslateAll: finished optimizing and relocating functions
+BootStats: RTA_smash_opt_funcs...
+BootStats: RTA_smash_opt_funcs block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: starting to publish functions
+BootStats: RTA_invalidate_prof_srckeys...
+BootStats: RTA_invalidate_prof_srckeys block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_publish_meta...
+BootStats: RTA_publish_meta block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_publish_code...
+BootStats: RTA_publish_code block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_translate_and_relocate block done, took 522ms wall, 570ms cpu, 56 MB RSS
+retranslateAll: finished retranslating all optimized translations!
+Putting JIT ProfData on Treadmill
+Deleting JIT ProfData
+Freeing code.prof
+Failed to hugify the .text section
+BootStats: pagein_self done, took 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: init_repo_file done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 37ms wall, 3ms cpu, 1 MB RSS
+BootStats: xenon done, took 11ms wall, 11ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 4ms wall, 4ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 58ms wall, 58ms cpu, 9 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 133ms wall, 133ms cpu, 7 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 1ms wall, 1ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 7ms wall, 2ms cpu, 0 MB RSS
+page server started
+BootStats: servers started done, took 4ms wall, 4ms cpu, 0 MB RSS
+all servers started
+BootStats: all done, took 274ms wall, 234ms cpu, 90 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 133ms wall, 133ms cpu, 7 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 274ms wall, 234ms cpu, 90 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 37ms wall, 3ms cpu, 1 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 58ms wall, 58ms cpu, 9 MB RSS
+BootStats: init_repo_file = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 1ms wall, 1ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: pcre_reinit = 4ms wall, 4ms cpu, 0 MB RSS
+BootStats: pthread_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 4ms wall, 4ms cpu, 0 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 7ms wall, 2ms cpu, 0 MB RSS
+BootStats: xenon = 11ms wall, 11ms cpu, 16 MB RSS
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+Failed to hugify the .text section
+BootStats: pagein_self done, took 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: init_repo_file done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 35ms wall, 3ms cpu, 1 MB RSS
+BootStats: xenon done, took 11ms wall, 11ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 56ms wall, 48ms cpu, 9 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 94ms wall, 92ms cpu, 6 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 0ms wall, 0ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 3ms wall, 2ms cpu, 1 MB RSS
+page server started
+BootStats: servers started done, took 4ms wall, 4ms cpu, 0 MB RSS
+all servers started
+BootStats: all done, took 226ms wall, 182ms cpu, 90 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 94ms wall, 92ms cpu, 6 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 226ms wall, 182ms cpu, 90 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 35ms wall, 3ms cpu, 1 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 56ms wall, 48ms cpu, 9 MB RSS
+BootStats: init_repo_file = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: pcre_reinit = 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: pthread_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 4ms wall, 4ms cpu, 0 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 3ms wall, 2ms cpu, 1 MB RSS
+BootStats: xenon = 11ms wall, 11ms cpu, 16 MB RSS
+Failed to hugify the .text section
+BootStats: pagein_self done, took 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: init_repo_file done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 22ms wall, 3ms cpu, 2 MB RSS
+BootStats: xenon done, took 11ms wall, 10ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 39ms wall, 39ms cpu, 9 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 81ms wall, 81ms cpu, 7 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 0ms wall, 0ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 1ms wall, 1ms cpu, 0 MB RSS
+page server started
+BootStats: servers started done, took 1ms wall, 1ms cpu, 0 MB RSS
+all servers started
+BootStats: all done, took 176ms wall, 156ms cpu, 91 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 81ms wall, 81ms cpu, 7 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 176ms wall, 156ms cpu, 91 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 22ms wall, 3ms cpu, 2 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 39ms wall, 39ms cpu, 9 MB RSS
+BootStats: init_repo_file = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: pcre_reinit = 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: pthread_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 1ms wall, 1ms cpu, 0 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 1ms wall, 1ms cpu, 0 MB RSS
+BootStats: xenon = 11ms wall, 10ms cpu, 16 MB RSS
+Failed to hugify the .text section
+BootStats: pagein_self done, took 16ms wall, 16ms cpu, 57 MB RSS
+BootStats: init_repo_file done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 26ms wall, 3ms cpu, 1 MB RSS
+BootStats: xenon done, took 9ms wall, 9ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 39ms wall, 39ms cpu, 9 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 84ms wall, 84ms cpu, 6 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 0ms wall, 0ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 1ms wall, 1ms cpu, 1 MB RSS
+page server started
+BootStats: servers started done, took 1ms wall, 1ms cpu, 0 MB RSS
+all servers started
+BootStats: all done, took 185ms wall, 163ms cpu, 90 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 84ms wall, 84ms cpu, 6 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 185ms wall, 163ms cpu, 90 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 26ms wall, 3ms cpu, 1 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 39ms wall, 39ms cpu, 9 MB RSS
+BootStats: init_repo_file = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 16ms wall, 16ms cpu, 57 MB RSS
+BootStats: pcre_reinit = 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: pthread_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 1ms wall, 1ms cpu, 0 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 1ms wall, 1ms cpu, 1 MB RSS
+BootStats: xenon = 9ms wall, 9ms cpu, 16 MB RSS
+Failed to hugify the .text section
+BootStats: pagein_self done, took 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: init_repo_file done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 21ms wall, 3ms cpu, 2 MB RSS
+BootStats: xenon done, took 10ms wall, 10ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 40ms wall, 40ms cpu, 9 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 85ms wall, 83ms cpu, 6 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 0ms wall, 0ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 4ms wall, 2ms cpu, 1 MB RSS
+page server started
+BootStats: servers started done, took 5ms wall, 5ms cpu, 0 MB RSS
+all servers started
+BootStats: all done, took 185ms wall, 163ms cpu, 91 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 85ms wall, 83ms cpu, 6 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 185ms wall, 163ms cpu, 91 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 21ms wall, 3ms cpu, 2 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 40ms wall, 40ms cpu, 9 MB RSS
+BootStats: init_repo_file = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: pcre_reinit = 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: pthread_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 5ms wall, 5ms cpu, 0 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 4ms wall, 2ms cpu, 1 MB RSS
+BootStats: xenon = 10ms wall, 10ms cpu, 16 MB RSS
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+Failed to hugify the .text section
+BootStats: pagein_self done, took 13ms wall, 13ms cpu, 57 MB RSS
+BootStats: init_repo_file done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 23ms wall, 3ms cpu, 1 MB RSS
+BootStats: xenon done, took 10ms wall, 10ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 4ms wall, 4ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 41ms wall, 41ms cpu, 9 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 84ms wall, 84ms cpu, 6 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 0ms wall, 0ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 1ms wall, 1ms cpu, 1 MB RSS
+page server started
+BootStats: servers started done, took 2ms wall, 2ms cpu, 0 MB RSS
+all servers started
+BootStats: all done, took 183ms wall, 162ms cpu, 90 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 84ms wall, 84ms cpu, 6 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 183ms wall, 162ms cpu, 90 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 23ms wall, 3ms cpu, 1 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 41ms wall, 41ms cpu, 9 MB RSS
+BootStats: init_repo_file = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 13ms wall, 13ms cpu, 57 MB RSS
+BootStats: pcre_reinit = 4ms wall, 4ms cpu, 0 MB RSS
+BootStats: pthread_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 2ms wall, 2ms cpu, 0 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 1ms wall, 1ms cpu, 1 MB RSS
+BootStats: xenon = 10ms wall, 10ms cpu, 16 MB RSS
+Failed to hugify the .text section
+BootStats: pagein_self done, took 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: init_repo_file done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 24ms wall, 3ms cpu, 1 MB RSS
+BootStats: xenon done, took 10ms wall, 10ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 4ms wall, 4ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 40ms wall, 40ms cpu, 7 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 84ms wall, 84ms cpu, 8 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 0ms wall, 0ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 1ms wall, 1ms cpu, 1 MB RSS
+page server started
+BootStats: servers started done, took 3ms wall, 4ms cpu, 0 MB RSS
+all servers started
+BootStats: all done, took 184ms wall, 164ms cpu, 90 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 84ms wall, 84ms cpu, 8 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 184ms wall, 164ms cpu, 90 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 24ms wall, 3ms cpu, 1 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 40ms wall, 40ms cpu, 7 MB RSS
+BootStats: init_repo_file = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: pcre_reinit = 4ms wall, 4ms cpu, 0 MB RSS
+BootStats: pthread_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 3ms wall, 4ms cpu, 0 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 1ms wall, 1ms cpu, 1 MB RSS
+BootStats: xenon = 10ms wall, 10ms cpu, 16 MB RSS
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+retranslateAll: scheduled after 235 seconds
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+BootStats: RTA_create_callgraph...
+BootStats: RTA_create_callgraph block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: finished clusterizing the functions
+BootStats: RTA_translate_and_relocate...
+retranslateAll: finished optimizing and relocating functions
+BootStats: RTA_smash_opt_funcs...
+BootStats: RTA_smash_opt_funcs block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: starting to publish functions
+BootStats: RTA_invalidate_prof_srckeys...
+BootStats: RTA_invalidate_prof_srckeys block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_publish_meta...
+BootStats: RTA_publish_meta block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_publish_code...
+BootStats: RTA_publish_code block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_translate_and_relocate block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: finished retranslating all optimized translations!
+Putting JIT ProfData on Treadmill
+Deleting JIT ProfData
+Freeing code.prof
+Failed to hugify the .text section
+BootStats: pagein_self done, took 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: init_repo_file done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 21ms wall, 3ms cpu, 1 MB RSS
+BootStats: xenon done, took 10ms wall, 10ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 44ms wall, 43ms cpu, 9 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 82ms wall, 82ms cpu, 7 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 0ms wall, 0ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 1ms wall, 1ms cpu, 0 MB RSS
+page server started
+BootStats: servers started done, took 1ms wall, 1ms cpu, 0 MB RSS
+all servers started
+BootStats: all done, took 179ms wall, 160ms cpu, 90 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 82ms wall, 82ms cpu, 7 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 179ms wall, 160ms cpu, 90 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 21ms wall, 3ms cpu, 1 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 44ms wall, 43ms cpu, 9 MB RSS
+BootStats: init_repo_file = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 12ms wall, 12ms cpu, 57 MB RSS
+BootStats: pcre_reinit = 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: pthread_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 1ms wall, 1ms cpu, 0 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 1ms wall, 1ms cpu, 0 MB RSS
+BootStats: xenon = 10ms wall, 10ms cpu, 16 MB RSS

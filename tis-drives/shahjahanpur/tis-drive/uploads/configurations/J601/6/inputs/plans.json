@@ -1,0 +1,190 @@
+{
+    "1": [
+        {
+            "plan_number": 1,
+            "plan_stages": [
+                {
+                    "stage": 3,
+                    "type": "R",
+                    "duration": 20,
+                    "phases": [
+                        {
+                            "phase": "A",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "B",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "C",
+                            "delay": 0
+                        }
+                    ]
+                },
+                {
+                    "stage": 4,
+                    "type": "R",
+                    "duration": 20,
+                    "phases": [
+                        {
+                            "phase": "C",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "D",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "E",
+                            "delay": 0
+                        }
+                    ]
+                },
+                {
+                    "stage": 5,
+                    "type": "R",
+                    "duration": 20,
+                    "phases": [
+                        {
+                            "phase": "E",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "F",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "A",
+                            "delay": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "plan_number": 2,
+            "plan_stages": [
+                {
+                    "stage": 3,
+                    "type": "R",
+                    "duration": 20,
+                    "phases": [
+                        {
+                            "phase": "A",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "B",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "C",
+                            "delay": 0
+                        }
+                    ]
+                },
+                {
+                    "stage": 4,
+                    "type": "R",
+                    "duration": 20,
+                    "phases": [
+                        {
+                            "phase": "C",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "D",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "E",
+                            "delay": 0
+                        }
+                    ]
+                },
+                {
+                    "stage": 5,
+                    "type": "R",
+                    "duration": 20,
+                    "phases": [
+                        {
+                            "phase": "E",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "F",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "A",
+                            "delay": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "plan_number": 3,
+            "plan_stages": [
+                {
+                    "stage": 3,
+                    "type": "R",
+                    "duration": 30,
+                    "phases": [
+                        {
+                            "phase": "A",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "B",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "C",
+                            "delay": 0
+                        }
+                    ]
+                },
+                {
+                    "stage": 4,
+                    "type": "R",
+                    "duration": 30,
+                    "phases": [
+                        {
+                            "phase": "C",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "D",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "E",
+                            "delay": 0
+                        }
+                    ]
+                },
+                {
+                    "stage": 5,
+                    "type": "R",
+                    "duration": 30,
+                    "phases": [
+                        {
+                            "phase": "A",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "E",
+                            "delay": 0
+                        },
+                        {
+                            "phase": "F",
+                            "delay": 0
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

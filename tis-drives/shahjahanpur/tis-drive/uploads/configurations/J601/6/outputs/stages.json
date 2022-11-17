@@ -1,0 +1,1345 @@
+{
+     "phases": {
+          "A": {
+               "phase_type": "PI",
+               "lines": {
+                    "3": "G",
+                    "43": "G"
+               },
+               "IOlines": {},
+               "detectors": "J601_L01_01_X",
+               "transport_link": "J601_L01_0",
+               "phase_period_limits": {
+                    "0": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "1": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "2": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "3": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "4": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "5": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "6": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "7": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "8": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "9": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "10": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "11": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "12": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "13": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "14": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "15": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "16": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "17": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "18": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "19": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "20": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "21": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    }
+               },
+               "conflicting_phases": [
+                    "G",
+                    "I"
+               ]
+          },
+          "B": {
+               "phase_type": "FI",
+               "lines": {
+                    "1": "R",
+                    "2": "A",
+                    "4": "G",
+                    "41": "R",
+                    "42": "A",
+                    "44": "G"
+               },
+               "IOlines": {},
+               "detectors": "J601_L01_01_X",
+               "transport_link": "J601_L01_0",
+               "phase_period_limits": {
+                    "0": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "1": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "2": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "3": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "4": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "5": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "6": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "7": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "8": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "9": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "10": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "11": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "12": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "13": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "14": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "15": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "16": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "17": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "18": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "19": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "20": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "21": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    }
+               },
+               "conflicting_phases": [
+                    "D",
+                    "F",
+                    "G",
+                    "H"
+               ]
+          },
+          "C": {
+               "phase_type": "PI",
+               "lines": {
+                    "19": "G",
+                    "27": "G"
+               },
+               "IOlines": {},
+               "detectors": "J601_L02_01_X",
+               "transport_link": "J601_L02_0",
+               "phase_period_limits": {
+                    "0": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "1": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "2": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "3": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "4": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "5": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "6": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "7": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "8": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "9": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "10": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "11": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "12": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "13": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "14": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "15": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "16": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "17": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "18": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "19": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "20": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "21": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    }
+               },
+               "conflicting_phases": [
+                    "G",
+                    "H"
+               ]
+          },
+          "D": {
+               "phase_type": "FI",
+               "lines": {
+                    "17": "R",
+                    "18": "A",
+                    "20": "G",
+                    "25": "R",
+                    "26": "A",
+                    "28": "G"
+               },
+               "IOlines": {},
+               "detectors": "J601_L02_01_X",
+               "transport_link": "J601_L02_0",
+               "phase_period_limits": {
+                    "0": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "1": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "2": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "3": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "4": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "5": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "6": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "7": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "8": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "9": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "10": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "11": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "12": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "13": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "14": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "15": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "16": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "17": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "18": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "19": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "20": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "21": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    }
+               },
+               "conflicting_phases": [
+                    "B",
+                    "F",
+                    "H",
+                    "I"
+               ]
+          },
+          "E": {
+               "phase_type": "PI",
+               "lines": {
+                    "11": "G",
+                    "35": "G"
+               },
+               "IOlines": {},
+               "detectors": "J601_L03_01_X",
+               "transport_link": "J601_L03_0",
+               "phase_period_limits": {
+                    "0": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "1": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "2": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "3": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "4": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "5": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "6": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "7": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "8": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "9": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "10": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "11": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "12": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "13": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "14": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "15": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "16": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "17": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "18": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "19": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "20": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "21": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    }
+               },
+               "conflicting_phases": [
+                    "H",
+                    "I"
+               ]
+          },
+          "F": {
+               "phase_type": "FI",
+               "lines": {
+                    "9": "R",
+                    "10": "A",
+                    "12": "G",
+                    "33": "R",
+                    "34": "A",
+                    "36": "G"
+               },
+               "IOlines": {},
+               "detectors": "J601_L03_01_X",
+               "transport_link": "J601_L03_0",
+               "phase_period_limits": {
+                    "0": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "1": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "2": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "3": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "4": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "5": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "6": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "7": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "8": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "9": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "10": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "11": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "12": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "13": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "14": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "15": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "16": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "17": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "18": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "19": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "20": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    },
+                    "21": {
+                         "min": 15,
+                         "max": 45,
+                         "gapout": 4,
+                         "extension": 4
+                    }
+               },
+               "conflicting_phases": [
+                    "B",
+                    "D",
+                    "G",
+                    "I"
+               ]
+          },
+          "G": {
+               "phase_type": "PE",
+               "lines": {
+                    "5": "R",
+                    "6": "G"
+               },
+               "IOlines": {},
+               "phase_period_limits": {
+                    "0": {
+                         "min": 15,
+                         "max": 45
+                    },
+                    "1": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "2": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "3": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "4": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "5": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "6": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "7": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "8": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "9": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "10": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "11": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "12": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "13": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "14": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "15": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "16": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "17": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "18": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "19": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "20": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "21": {
+                         "min": 5,
+                         "max": 10
+                    }
+               },
+               "conflicting_phases": [
+                    "A",
+                    "B",
+                    "C",
+                    "F"
+               ]
+          },
+          "H": {
+               "phase_type": "PE",
+               "lines": {
+                    "21": "R",
+                    "22": "G"
+               },
+               "IOlines": {},
+               "phase_period_limits": {
+                    "0": {
+                         "min": 15,
+                         "max": 45
+                    },
+                    "1": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "2": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "3": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "4": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "5": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "6": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "7": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "8": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "9": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "10": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "11": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "12": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "13": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "14": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "15": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "16": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "17": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "18": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "19": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "20": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "21": {
+                         "min": 5,
+                         "max": 10
+                    }
+               },
+               "conflicting_phases": [
+                    "B",
+                    "C",
+                    "D",
+                    "E"
+               ]
+          },
+          "I": {
+               "phase_type": "PE",
+               "lines": {
+                    "37": "R",
+                    "38": "G"
+               },
+               "IOlines": {},
+               "phase_period_limits": {
+                    "0": {
+                         "min": 15,
+                         "max": 45
+                    },
+                    "1": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "2": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "3": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "4": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "5": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "6": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "7": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "8": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "9": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "10": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "11": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "12": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "13": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "14": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "15": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "16": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "17": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "18": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "19": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "20": {
+                         "min": 5,
+                         "max": 10
+                    },
+                    "21": {
+                         "min": 5,
+                         "max": 10
+                    }
+               },
+               "conflicting_phases": [
+                    "A",
+                    "D",
+                    "E",
+                    "F"
+               ]
+          }
+     },
+     "stages": {
+          "0": {
+               "stream": 1,
+               "phases": {},
+               "max_duration": 45,
+               "min_duration": 15
+          },
+          "1": {
+               "stream": 1,
+               "phases": {},
+               "max_duration": 45,
+               "min_duration": 15
+          },
+          "2": {
+               "stream": 1,
+               "phases": {},
+               "max_duration": 45,
+               "min_duration": 15
+          },
+          "3": {
+               "stream": 1,
+               "phases": {
+                    "A": "S",
+                    "B": "S",
+                    "C": "S"
+               },
+               "max_duration": 45,
+               "min_duration": 15
+          },
+          "4": {
+               "stream": 1,
+               "phases": {
+                    "C": "S",
+                    "D": "S",
+                    "E": "S"
+               },
+               "max_duration": 45,
+               "min_duration": 15
+          },
+          "5": {
+               "stream": 1,
+               "phases": {
+                    "A": "S",
+                    "E": "S",
+                    "F": "S"
+               },
+               "max_duration": 45,
+               "min_duration": 15
+          },
+          "6": {
+               "stream": 1,
+               "phases": {
+                    "A": "S",
+                    "B": "S",
+                    "C": "S",
+                    "E": "B"
+               },
+               "max_duration": 45,
+               "min_duration": 15
+          },
+          "7": {
+               "stream": 1,
+               "phases": {
+                    "A": "B",
+                    "C": "S",
+                    "D": "S",
+                    "E": "S"
+               },
+               "max_duration": 45,
+               "min_duration": 15
+          },
+          "8": {
+               "stream": 1,
+               "phases": {
+                    "A": "S",
+                    "C": "B",
+                    "E": "S",
+                    "F": "S"
+               },
+               "max_duration": 45,
+               "min_duration": 15
+          },
+          "9": {
+               "stream": 1,
+               "phases": {
+                    "A": "S",
+                    "F": "S",
+                    "H": "S"
+               },
+               "max_duration": 45,
+               "min_duration": 15
+          },
+          "10": {
+               "stream": 1,
+               "phases": {
+                    "D": "S",
+                    "E": "S",
+                    "G": "S"
+               },
+               "max_duration": 45,
+               "min_duration": 15
+          },
+          "11": {
+               "stream": 1,
+               "phases": {
+                    "B": "S",
+                    "C": "S",
+                    "I": "S"
+               },
+               "max_duration": 45,
+               "min_duration": 15
+          },
+          "12": {
+               "stream": 1,
+               "phases": {
+                    "G": "S",
+                    "H": "S",
+                    "I": "S"
+               },
+               "max_duration": 10,
+               "min_duration": 5
+          }
+     }
+}
