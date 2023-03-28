@@ -1,0 +1,55 @@
+version: "3"
+
+services:
+
+  redis:
+    image: 'redis:latest'
+    environment:
+      - TZ=Asia/Kolkata
+    ports:
+      - "6379:6379"
+    volumes:
+      - /home/atcsuser/tis-drive/config/redis/redis.conf:/usr/local/etc/redis/redis.conf
+      - /home/atcsuser/tis-drive/data/redis:/data
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes
+    networks:
+      - netv3
+    deploy:
+      replicas: 1
+      labels:
+        feature.description: “redis”
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  mqtt:
+    image: emqx/emqx:latest
+    ports:
+      - "1883:1883"
+      - "8081:8081"
+      - "8083:8083"
+      - "8883:8883"
+      - "8084:8084"
+      - "18083:18083"
+    environment:
+    - "EMQX_NAME=emqx"
+    - "EMQX_HOST=emqx1"
+    networks:
+      - netv3
+    volumes:
+      - /home/atcsuser/tis-drive/data/emqx:/opt/emqx/data
+      - /home/atcsuser/tis-drive/logs/emqx:/opt/emqx/log
+      - /home/atcsuser/tis-drive/config/emqx/certs:/etc/emqx/certs
+      - /home/atcsuser/tis-drive/config/emqx:/etc/emqx/config
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+networks:
+  netv3:
+    external: true
+
