@@ -1,0 +1,28 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    
+    <taz id="Bhuteshwar" shape="1318.84,3567.40 1208.56,3496.04 1263.70,3411.71 1354.52,3486.31 1318.84,3567.40" color="blue">
+        <tazSource id="J413_L01_IN" weight="1.00" />
+        <tazSink id="J413_L01_OUT" weight="1.00" />
+        <param key="Geocoordinates" value="27.495825, 77.670861" />
+    </taz>
+    <taz id="Maholi_Road" shape="932.86,2497.05 1049.63,2367.31 952.32,2289.46 880.97,2367.31 932.86,2497.05" color="blue">
+        <tazSource id="J413_L02_IN" weight="1.00" />
+        <tazSink id="J413_L02_OUT" weight="1.00" />
+        <param key="Geocoordinates" value="27.485964, 77.667169" />
+    </taz>
+    <taz id="Junction_Road" shape="1799.24,2085.54 2055.21,2075.09 2049.98,1845.25 1820.14,1850.47 1799.24,2085.54" color="blue">
+        <tazSource id="J415_L02_IN" weight="1.00" />
+        <tazSink id="J415_L02_OUT" weight="1.00" />
+        <param key="Geocoordinates" value="27.481868, 77.677100" />
+    </taz>
+    <taz id="Tank_Tiraha" shape="2201.47,2816.85 2138.78,2665.37 2269.38,2566.12 2363.40,2775.06 2201.47,2816.85" color="blue">
+        <tazSource id="J415_L03_IN" weight="1.00" />
+        <tazSink id="J415_L03_OUT" weight="1.00" />
+        <param key="Geocoordinates" value="27.488422, 77.680216" />
+    </taz>
+    <taz id="Bharatpur" shape="1825.36,3631.75 1856.71,3396.68 1935.06,3396.68 1940.28,3558.62 1825.36,3631.75" color="blue">
+        <tazSink id="J415_E01_OUT" weight="1.00" />
+        <tazSource id="J415_L04_IN" weight="1.00" />
+        <param key="Geocoordinates" value="27.495812, 77.677026" />
+    </taz>
+</additional>
