@@ -1,0 +1,6 @@
+Loading net ... done.
+Loading additional file 'taz.add.xml'  ... done.
+Loading routes and trips from 'trips.xml' ... done.
+550.00 valid vehicles loaded (total seen: 550.00).
+DijkstraRouter answered 60 queries and explored 17.92 edges on average.
+DijkstraRouter spent 0.00s answering queries (0.02ms on average).

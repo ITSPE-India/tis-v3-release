@@ -1,0 +1,273 @@
+2023-03-24T00:00:37.000 itspe: ERROR: OTU 'J007' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T00:00:37.000 itspe: ERROR: OTU 'J007' rejected OID: utcControlFn.5."J007" = 
+2023-03-24T00:00:37.000 itspe: ERROR: OTU 'J008' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T00:00:37.000 itspe: ERROR: OTU 'J008' rejected OID: utcControlFn.86355."J008" = 
+2023-03-24T00:00:38.000 itspe: ERROR: OTU 'J007' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T00:00:38.000 itspe: ERROR: OTU 'J007' rejected OID: utcControlFn.29."J007" =  
+2023-03-24T00:27:28.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:27:29.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:27:38.000 itspe: ERROR: ignoring control record for site 'J018': OTU is not online
+2023-03-24T00:27:39.000 itspe: ERROR: ignoring control record for site 'J018': OTU is not online
+2023-03-24T00:27:55.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:27:56.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:28:21.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:28:22.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:28:48.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:28:49.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:29:15.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:29:15.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:29:41.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:29:42.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:30:08.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:30:09.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:30:27.000 itspe: ERROR: Failed to query OTU 'J010': No response to SNMP request
+2023-03-24T00:30:28.000 itspe: ERROR: Failed to send configuration to OTU 'J010': No response to SNMP request
+2023-03-24T00:30:34.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:30:35.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:30:38.000 itspe: ERROR: ignoring control record for site 'J010': OTU is not online
+2023-03-24T00:30:39.000 itspe: ERROR: ignoring control record for site 'J010': OTU is not online
+2023-03-24T00:30:53.000 itspe: ERROR: Failed to query OTU 'J010': No response to SNMP request
+2023-03-24T00:30:54.000 itspe: ERROR: Failed to send configuration to OTU 'J010': No response to SNMP request
+2023-03-24T00:31:01.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:31:02.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:31:13.000 itspe: ERROR: Failed to query OTU 'J008': No response to SNMP request
+2023-03-24T00:31:13.000 itspe: ERROR: Failed to send configuration to OTU 'J008': No response to SNMP request
+2023-03-24T00:31:19.000 itspe: INFO: OTU 'J010' online
+2023-03-24T00:31:28.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:31:28.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:31:39.000 itspe: ERROR: ignoring control record for site 'J008': OTU is not online
+2023-03-24T00:31:39.000 itspe: ERROR: OTU 'J010' rejected control record: SNMP_ERR_INCONSISTENTVALUE
+2023-03-24T00:31:39.000 itspe: ERROR: OTU 'J010' rejected OID: utcControlFn.1939."J010" = 
+2023-03-24T00:31:39.000 itspe: ERROR: ignoring control record for site 'J008': OTU is not online
+2023-03-24T00:31:39.000 itspe: ERROR: ignoring control record for site 'J008': OTU is not online
+2023-03-24T00:31:39.000 itspe: ERROR: Failed to query OTU 'J008': No response to SNMP request
+2023-03-24T00:31:40.000 itspe: ERROR: Failed to send configuration to OTU 'J008': No response to SNMP request
+2023-03-24T00:31:54.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:31:55.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:32:05.000 itspe: INFO: OTU 'J008' online
+2023-03-24T00:32:21.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:32:22.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:32:48.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:32:48.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:33:14.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:33:15.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:33:41.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:33:42.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:34:07.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:34:08.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:34:34.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:34:35.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:35:01.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:35:01.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:35:27.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:35:28.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:35:54.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:35:55.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:36:20.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:36:21.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:36:47.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:36:48.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:37:14.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:37:14.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:37:40.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:37:41.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:38:07.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:38:08.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:38:33.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:38:34.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:39:00.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:39:01.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:39:27.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:39:27.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:39:53.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:39:54.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:40:20.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:40:21.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:40:46.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:40:47.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:41:13.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:41:14.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:41:40.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:41:40.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:42:06.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:42:07.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:42:33.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:42:34.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:42:59.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:43:00.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:43:26.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:43:27.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:43:53.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:43:53.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:44:19.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:44:20.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:44:46.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:44:47.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:45:12.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:45:13.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:45:39.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:45:40.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:46:06.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:46:06.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:46:32.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:46:33.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:46:59.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:47:00.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:47:25.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:47:26.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:47:52.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:47:53.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:48:19.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:48:19.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:48:45.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:48:46.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:49:12.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:49:13.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:49:39.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:49:39.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:50:05.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:50:06.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:50:32.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:50:33.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:50:58.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:50:59.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:51:25.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:51:26.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:51:52.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:51:52.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:52:18.000 itspe: ERROR: Failed to query OTU 'J018': No response to SNMP request
+2023-03-24T00:52:19.000 itspe: ERROR: Failed to send configuration to OTU 'J018': No response to SNMP request
+2023-03-24T00:52:44.000 itspe: INFO: OTU 'J018' online
+2023-03-24T03:50:28.000 itspe: ERROR: Failed to query OTU 'J008': No response to SNMP request
+2023-03-24T03:50:28.000 itspe: ERROR: Failed to send configuration to OTU 'J008': No response to SNMP request
+2023-03-24T03:50:47.000 itspe: ERROR: ignoring control record for site 'J008': OTU is not online
+2023-03-24T03:50:47.000 itspe: ERROR: ignoring control record for site 'J008': OTU is not online
+2023-03-24T03:50:54.000 itspe: INFO: OTU 'J008' online
+2023-03-24T05:14:58.000 itspe: ERROR: OTU 'J018' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T05:14:58.000 itspe: ERROR: OTU 'J018' rejected OID: utcControlHI.1."J018" = 0
+2023-03-24T05:15:28.000 itspe: ERROR: OTU 'J018' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T05:15:28.000 itspe: ERROR: OTU 'J018' rejected OID: utcControlHI.1."J018" = 0
+2023-03-24T05:15:56.000 itspe: ERROR: OTU 'J018' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T05:15:56.000 itspe: ERROR: OTU 'J018' rejected OID: utcControlHI.1."J018" = 0
+2023-03-24T05:16:20.000 itspe: ERROR: OTU 'J018' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T05:16:20.000 itspe: ERROR: OTU 'J018' rejected OID: utcControlHI.17785."J018" = 0
+2023-03-24T05:16:20.000 itspe: ERROR: OTU 'J018' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T05:16:20.000 itspe: ERROR: OTU 'J018' rejected OID: utcControlHI.17799."J018" = 0
+2023-03-24T05:36:28.000 itspe: ERROR: OTU 'J007' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T05:36:28.000 itspe: ERROR: OTU 'J007' rejected OID: utcControlHI.1."J007" = 0
+2023-03-24T05:36:53.000 itspe: ERROR: OTU 'J007' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T05:36:53.000 itspe: ERROR: OTU 'J007' rejected OID: utcControlHI.1."J007" = 0
+2023-03-24T05:37:26.000 itspe: ERROR: OTU 'J007' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T05:37:26.000 itspe: ERROR: OTU 'J007' rejected OID: utcControlHI.1."J007" = 0
+2023-03-24T05:49:10.000 itspe: ERROR: OTU 'J008' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T05:49:10.000 itspe: ERROR: OTU 'J008' rejected OID: utcControlHI.1."J008" = 0
+2023-03-24T05:49:41.000 itspe: ERROR: OTU 'J008' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T05:49:41.000 itspe: ERROR: OTU 'J008' rejected OID: utcControlHI.1."J008" = 0
+2023-03-24T05:50:12.000 itspe: ERROR: OTU 'J008' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T05:50:12.000 itspe: ERROR: OTU 'J008' rejected OID: utcControlHI.1."J008" = 0
+2023-03-24T05:50:27.000 itspe: ERROR: OTU 'J008' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T05:50:27.000 itspe: ERROR: OTU 'J008' rejected OID: utcControlHI.20990."J008" = 0
+2023-03-24T06:01:59.000 itspe: ERROR: Failed to query OTU 'J003': No response to SNMP request
+2023-03-24T06:02:00.000 itspe: ERROR: Failed to send configuration to OTU 'J003': No response to SNMP request
+2023-03-24T06:02:25.000 itspe: ERROR: Failed to query OTU 'J003': No response to SNMP request
+2023-03-24T06:02:26.000 itspe: ERROR: Failed to send configuration to OTU 'J003': No response to SNMP request
+2023-03-24T06:02:52.000 itspe: ERROR: Failed to query OTU 'J003': No response to SNMP request
+2023-03-24T06:02:53.000 itspe: ERROR: ignoring control record for site 'J003': OTU is not online
+2023-03-24T06:02:53.000 itspe: ERROR: Failed to send configuration to OTU 'J003': No response to SNMP request
+2023-03-24T06:02:53.000 itspe: ERROR: ignoring control record for site 'J003': OTU is not online
+2023-03-24T06:03:19.000 itspe: ERROR: Failed to query OTU 'J003': No response to SNMP request
+2023-03-24T06:03:20.000 itspe: ERROR: Failed to send configuration to OTU 'J003': No response to SNMP request
+2023-03-24T06:03:45.000 itspe: INFO: OTU 'J003' online
+2023-03-24T06:04:39.000 itspe: ERROR: OTU 'J010' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T06:04:39.000 itspe: ERROR: OTU 'J010' rejected OID: utcControlHI.1."J010" = 0
+2023-03-24T06:04:53.000 itspe: ERROR: OTU 'J010' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T06:04:53.000 itspe: ERROR: OTU 'J010' rejected OID: utcControlHI.1."J010" = 0
+2023-03-24T06:05:23.000 itspe: ERROR: OTU 'J010' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T06:05:23.000 itspe: ERROR: OTU 'J010' rejected OID: utcControlHI.1."J010" = 0
+2023-03-24T07:25:56.000 itspe: ERROR: Failed to query OTU 'J003': No response to SNMP request
+2023-03-24T07:25:57.000 itspe: ERROR: Failed to send configuration to OTU 'J003': No response to SNMP request
+2023-03-24T07:25:58.000 itspe: ERROR: Failed to send control record to OTU 'J003': No response to SNMP request
+2023-03-24T07:25:58.000 itspe: ERROR: Ignoring control record for offline OTU 'J003'
+2023-03-24T07:26:23.000 itspe: ERROR: Failed to query OTU 'J003': No response to SNMP request
+2023-03-24T07:26:24.000 itspe: ERROR: Failed to send configuration to OTU 'J003': No response to SNMP request
+2023-03-24T07:26:49.000 itspe: ERROR: Failed to query OTU 'J003': No response to SNMP request
+2023-03-24T07:26:50.000 itspe: ERROR: Failed to send configuration to OTU 'J003': No response to SNMP request
+2023-03-24T07:26:56.000 itspe: ERROR: ignoring control record for site 'J003': OTU is not online
+2023-03-24T07:26:56.000 itspe: ERROR: ignoring control record for site 'J003': OTU is not online
+2023-03-24T07:27:16.000 itspe: ERROR: Failed to query OTU 'J003': No response to SNMP request
+2023-03-24T07:27:17.000 itspe: ERROR: Failed to send configuration to OTU 'J003': No response to SNMP request
+2023-03-24T07:27:42.000 itspe: INFO: OTU 'J003' online
+2023-03-24T07:42:45.000 itspe: ERROR: OTU 'J010' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T07:42:45.000 itspe: ERROR: OTU 'J010' rejected OID: utcControlHI.1."J010" = 0
+2023-03-24T07:44:02.000 itspe: ERROR: OTU 'J010' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T07:44:02.000 itspe: ERROR: OTU 'J010' rejected OID: utcControlHI.27855."J010" = 0
+2023-03-24T07:44:02.000 itspe: ERROR: OTU 'J010' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T07:44:02.000 itspe: ERROR: OTU 'J010' rejected OID: utcControlHI.27889."J010" = 0
+2023-03-24T07:45:35.000 itspe: ERROR: OTU 'J010' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T07:45:35.000 itspe: ERROR: OTU 'J010' rejected OID: utcControlHI.1."J010" = 0
+2023-03-24T07:46:27.000 itspe: ERROR: OTU 'J010' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T07:46:27.000 itspe: ERROR: OTU 'J010' rejected OID: utcControlHI.28006."J010" = 0
+2023-03-24T07:50:04.000 itspe: ERROR: OTU 'J008' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T07:50:04.000 itspe: ERROR: OTU 'J008' rejected OID: utcControlHI.1."J008" = 0
+2023-03-24T07:51:09.000 itspe: ERROR: OTU 'J008' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T07:51:09.000 itspe: ERROR: OTU 'J008' rejected OID: utcControlHI.28223."J008" = 0
+2023-03-24T07:51:09.000 itspe: ERROR: OTU 'J008' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T07:51:09.000 itspe: ERROR: OTU 'J008' rejected OID: utcControlHI.28257."J008" = 0
+2023-03-24T07:51:09.000 itspe: ERROR: OTU 'J008' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T07:51:09.000 itspe: ERROR: OTU 'J008' rejected OID: utcControlHI.28271."J008" = 0
+2023-03-24T08:05:19.000 itspe: ERROR: OTU 'J010' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T08:05:19.000 itspe: ERROR: OTU 'J010' rejected OID: utcControlHI.1."J010" = 0
+2023-03-24T09:32:47.000 itspe: ERROR: OTU 'J003' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T09:32:47.000 itspe: ERROR: OTU 'J003' rejected OID: utcControlHI.1."J003" = 0
+2023-03-24T09:33:18.000 itspe: ERROR: OTU 'J003' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T09:33:18.000 itspe: ERROR: OTU 'J003' rejected OID: utcControlHI.7633."J003" = 0
+2023-03-24T09:48:55.000 itspe: ERROR: OTU 'J018' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T09:48:55.000 itspe: ERROR: OTU 'J018' rejected OID: utcControlHI.1."J018" = 0
+2023-03-24T09:50:28.000 itspe: ERROR: OTU 'J018' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T09:50:28.000 itspe: ERROR: OTU 'J018' rejected OID: utcControlHI.34251."J018" = 0
+2023-03-24T10:09:43.000 itspe: ERROR: OTU 'J008' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T10:09:43.000 itspe: ERROR: OTU 'J008' rejected OID: utcControlHI.1."J008" = 0
+2023-03-24T10:14:03.000 itspe: ERROR: OTU 'J008' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T10:14:03.000 itspe: ERROR: OTU 'J008' rejected OID: utcControlHI.36808."J008" = 0
+2023-03-24T10:14:03.000 itspe: ERROR: OTU 'J008' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T10:14:03.000 itspe: ERROR: OTU 'J008' rejected OID: utcControlHI.36822."J008" = 0
+2023-03-24T11:02:07.000 itspe: ERROR: OTU 'J018' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T11:02:07.000 itspe: ERROR: OTU 'J018' rejected OID: utcControlHI.1."J018" = 0
+2023-03-24T11:26:37.000 itspe: ERROR: Failed to query OTU 'J008': No response to SNMP request
+2023-03-24T11:26:38.000 itspe: ERROR: Failed to send configuration to OTU 'J008': No response to SNMP request
+2023-03-24T11:27:03.000 itspe: INFO: OTU 'J008' online
+2023-03-24T13:19:13.000 itspe: ERROR: Failed to send control record to OTU 'J008': No response to SNMP request
+2023-03-24T15:12:05.000 itspe: ERROR: OTU 'J007' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T15:12:05.000 itspe: ERROR: OTU 'J007' rejected OID: utcControlHI.1."J007" = 0
+2023-03-24T15:13:02.000 itspe: ERROR: OTU 'J008' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T15:13:02.000 itspe: ERROR: OTU 'J008' rejected OID: utcControlHI.1."J008" = 0
+2023-03-24T15:13:59.000 itspe: ERROR: OTU 'J010' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T15:13:59.000 itspe: ERROR: OTU 'J010' rejected OID: utcControlHI.1."J010" = 0
+2023-03-24T15:48:48.000 itspe: INFO: Taking control of OTU 'J015'
+2023-03-24T15:48:48.000 itspe: INFO: OTU 'J015' config changed
+2023-03-24T15:48:48.000 itspe: INFO: Site 'J015' mapped to OTU 'J015'
+2023-03-24T15:48:48.000 itspe: INFO: Taking control of OTU 'J016'
+2023-03-24T15:48:48.000 itspe: INFO: OTU 'J016' config changed
+2023-03-24T15:48:48.000 itspe: INFO: Site 'J016' mapped to OTU 'J016'
+2023-03-24T15:48:48.000 itspe: INFO: Taking control of OTU 'J022'
+2023-03-24T15:48:48.000 itspe: INFO: OTU 'J022' config changed
+2023-03-24T15:48:48.000 itspe: INFO: Site 'J022' mapped to OTU 'J022'
+2023-03-24T15:48:48.000 itspe: INFO: Taking control of OTU 'J014'
+2023-03-24T15:48:48.000 itspe: INFO: OTU 'J014' config changed
+2023-03-24T15:48:48.000 itspe: INFO: Site 'J014' mapped to OTU 'J014'
+2023-03-24T15:48:48.000 itspe: INFO: Taking control of OTU 'J017'
+2023-03-24T15:48:48.000 itspe: INFO: OTU 'J017' config changed
+2023-03-24T15:48:48.000 itspe: INFO: Site 'J017' mapped to OTU 'J017'
+2023-03-24T15:48:48.000 itspe: INFO: Taking control of OTU 'J021'
+2023-03-24T15:48:48.000 itspe: INFO: OTU 'J021' config changed
+2023-03-24T15:48:48.000 itspe: INFO: Site 'J021' mapped to OTU 'J021'
+2023-03-24T15:48:48.000 itspe: INFO: OTU 'J016' online
+2023-03-24T15:48:48.000 itspe: INFO: OTU 'J021' online
+2023-03-24T15:48:48.000 itspe: INFO: OTU 'J022' online
+2023-03-24T15:48:48.000 itspe: INFO: OTU 'J014' online
+2023-03-24T15:48:48.000 itspe: INFO: OTU 'J015' online
+2023-03-24T15:48:48.000 itspe: INFO: OTU 'J017' online
+2023-03-24T15:52:33.000 itspe: ERROR: OTU 'J016' rejected control record: SNMP_ERR_BADVALUE
+2023-03-24T15:52:33.000 itspe: ERROR: OTU 'J016' rejected OID: utcControlHI.1."J016" = 0
+2023-03-24T19:01:10.000 itspe: ERROR: Failed to send control record to OTU 'J008': No response to SNMP request
+2023-03-24T19:48:55.000 itspe: ERROR: Failed to query OTU 'J008': No response to SNMP request
