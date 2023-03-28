@@ -1,0 +1,125 @@
+version: "3"
+
+services:
+
+  web:
+    image: 10.105.104.129:5000/tis-apache:latest
+    environment:
+      - TZ=Asia/Kolkata
+    ports:
+      - "80:80"
+      - "25:25"
+      - "443:443"
+    volumes:
+      - /home/atcsadmin/tis-drive/logs/tis_web:/var/log/tisLog
+      - /home/atcsadmin/tis-drive/uploads:/var/www/html/tis-v2/uploads
+      - /home/atcsadmin/tis-drive/config/tis_web/sites-available:/etc/apache2/sites-available
+      - /home/atcsadmin/tis-drive/config/tis_web/ssl:/etc/apache2/ssl
+      - /home/atcsadmin/tis-drive/logs/tis_web:/var/log/apache2
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:10.105.104.127"
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.type == app]
+      labels:
+        feature.description: "web"
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  app:
+    image: 10.105.104.129:5000/tis-hhvm:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/atcsadmin/tis-drive/logs/tis_app/tis:/var/log/tisLog
+      - /home/atcsadmin/tis-drive/logs/tis_app/hhvm:/var/log/hhvm
+      - /home/atcsadmin/tis-drive/config/tis_app/config.ini:/var/www/html/tis-v2/config/config.ini
+      - /home/atcsadmin/tis-drive/uploads:/var/www/html/tis-v2/uploads
+      - /home/atcsadmin/tis-drive/config/tis_app/itspelogger/itspelogger.cfg:/var/www/html/tis-v2/config/itspelogger/itspelogger.cfg
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:10.105.104.127"
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.type == app]
+      labels:
+        feature.description: "app"
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  api:
+    image: 10.105.104.129:5000/tis-api:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/atcsadmin/tis-drive/config/itspe_logger:/usr/local/lib/python3.7/site-packages/itspelogger/config
+      - /home/atcsadmin/tis-drive/config/tis_api:/itspe-configs
+      - /home/atcsadmin/tis-drive/logs/tis_api:/itspe-logs
+      - /home/atcsadmin/tis-drive/cache/tis_api:/cache
+      - /home/atcsadmin/tis-drive/uploads:/uploads
+      - /home/atcsadmin/tis-drive/supervisor/tis_api/supervisor.conf:/etc/supervisor.conf
+    networks:
+      - netv3
+    ports:
+      - "7000:7000"
+      - "50051:50051"
+    extra_hosts:
+      - "tis_database:10.105.104.127"
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.type == app]
+      labels:
+        feature.description: "api"
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  platform:
+    image: 10.105.104.129:5000/platform-algo-container:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/atcsadmin/tis-drive/config/itspe_logger:/usr/local/lib/python3.7/site-packages/itspelogger/config
+      - /home/atcsadmin/tis-drive/config/tis_platform:/itspe-configs
+      - /home/atcsadmin/tis-drive/logs/tis_platform:/itspe-logs
+      - /home/atcsadmin/tis-drive/cache/tis_platform:/tis-sqlite-cache
+      - /home/atcsadmin/tis-drive/uploads:/uploads
+      - /home/atcsadmin/tis-drive/backup:/backup
+      - /home/atcsadmin/tis-drive/supervisor/tis_platform/supervisor.conf:/etc/supervisor.conf
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:10.105.104.127"
+    depends_on:
+      - api
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.type == app]
+      labels:
+        feature.description: "platform"
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+networks:
+  netv3:
+    external: true
+
+

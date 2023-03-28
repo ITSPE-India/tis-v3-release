@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+
+  api:
+    image: 10.105.104.129:5000/tis-api:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/atcsadmin/tis-drive/config/itspe_logger:/usr/local/lib/python3.7/site-packages/itspelogger/config
+      - /home/atcsadmin/tis-drive/config/tis_api:/itspe-configs
+      - /home/atcsadmin/tis-drive/logs/tis_api:/itspe-logs
+      - /home/atcsadmin/tis-drive/cache/tis_api:/cache
+      - /home/atcsadmin/tis-drive/uploads:/uploads
+      - /home/atcsadmin/tis-drive/supervisor/tis_api/supervisor.conf:/etc/supervisor.conf
+    networks:
+      - netv3
+    ports:
+      - "7000:7000"
+      - "50051:50051"
+    extra_hosts:
+      - "tis_database:10.105.104.127"
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.type == app]
+      labels:
+        feature.description: "api"
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+networks:
+  netv3:
+    external: true
+
+
