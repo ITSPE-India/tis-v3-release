@@ -37,21 +37,19 @@ for db in $databases; do
         fi
 
         date=$(date -I)
-
-        if ls $BACKUP_PATH/*sql.gz >/dev/null 2>&1; then
-          echo "creating incrimental backup"
-          last_bin_file=$(ls -lrt /var/log/mysql | grep "mysql-bin" | tail -n 1 | awk '{print $9}')
-          mysql -u root -p$PASSWORD -e "FLUSH BINARY LOGS;"
-          mysqlbinlog $BIN_LOG_PATH/$last_bin_file > $BACKUP_PATH/$date-$db.sql
-          gzip $BACKUP_PATH/$date-$db.sql
-        else
-          echo "Backing up database: $db with compression"
-          mysqldump --flush-logs -u $USER -p$PASSWORD --databases $db | gzip -c > $BACKUP_PATH/$date-$db.sql.gz
+        
+        if [ $db == 'htms' ] || [ $db == 'htms_audit' ] || [ $db == 'tis' ]; then
+            if ls $BACKUP_PATH/*sql.gz >/dev/null 2>&1; then
+              echo "creating incrimental backup"
+              last_bin_file=$(ls -lrt /var/log/mysql | grep "mysql-bin" | tail -n 1 | awk '{print $9}')
+              mysql -u root -p$PASSWORD -e "FLUSH BINARY LOGS;"
+              mysqlbinlog $BIN_LOG_PATH/$last_bin_file > $BACKUP_PATH/$date-$db.sql
+              gzip $BACKUP_PATH/$date-$db.sql
+            else
+              echo "Backing up database: $db with compression"
+              mysqldump --flush-logs -u $USER -p$PASSWORD --databases $db | gzip -c > $BACKUP_PATH/$date-$db.sql.gz
+            fi
         fi
-done
 
-# Delete old backups
-if [ "$DAYS_TO_KEEP" -gt 0 ] ; then
-  echo "Deleting backups older than $DAYS_TO_KEEP days"
-  find $BACKUP_PATH/* -mtime +$DAYS_TO_KEEP -exec rm {} \;
-fi
+
+done
