@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2022-12-05 23:52:27 by Eclipse SUMO netedit Version 1.15.0
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="network0.xml"/>
+    </input>
+
+    <output>
+        <output-file value="network0.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+        <lefthand value="1"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.corner-detail value="5"/>
+        <junctions.limit-turn-speed value="5.50"/>
+        <rectangular-lane-cut value="0"/>
+    </junctions>
+
+    <pedestrian>
+        <walkingareas value="0"/>
+    </pedestrian>
+
+    <netedit>
+        <additional-files value="R:\Work\ITS PE\Works\mathura\work\GRP402 - Copy - Copy\taz.add.xml"/>
+    </netedit>
+
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="J413" type="static" programID="updated_J413" offset="60">
+        <phase duration="30" state="rrrGGGGr"/>
+        <phase duration="4" state="rrryyyGr"/>
+        <phase duration="30" state="GrrrrrGG"/>
+        <phase duration="4" state="Grrrrryy"/>
+        <phase duration="30" state="GGGGGrrr"/>
+        <phase duration="4" state="yyyyyrrr"/>
+        <phase duration="10" state="rrrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="J415" type="static" programID="updated_J415" offset="60">
+        <phase duration="30" state="GrrrrrrrrrrrGGGG"/>
+        <phase duration="4" state="Grrrrrrrrrrryyyy"/>
+        <phase duration="30" state="GGGGGrrrrrrrrrrr"/>
+        <phase duration="4" state="yyyyGrrrrrrrrrrr"/>
+        <phase duration="30" state="rrrrGGGGGrrrrrrr"/>
+        <phase duration="4" state="rrrryyyyGrrrrrrr"/>
+        <phase duration="30" state="rrrrrrrrGGGGGrrr"/>
+        <phase duration="4" state="rrrrrrrryyyyyrrr"/>
+        <phase duration="10" state="rrrrrrrrrrrrrrrr"/>
+    </tlLogic>
+</additional>

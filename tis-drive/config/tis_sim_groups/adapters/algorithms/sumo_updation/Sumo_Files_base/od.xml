@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<demand>
+	<actorConfig id="vehicle">
+		<timeSlice startTime="0" duration="3600000">
+			<odPair origin="Bhuteshwar" destination="Bhuteshwar" amount="0"/>
+			<odPair origin="Bhuteshwar" destination="Maholi_Road" amount="30"/>
+			<odPair origin="Bhuteshwar" destination="Junction_Road" amount="30"/>
+			<odPair origin="Bhuteshwar" destination="Tank_Tiraha" amount="30"/>
+			<odPair origin="Bhuteshwar" destination="Bharatpur" amount="50"/>
+			<odPair origin="Maholi_Road" destination="Bhuteshwar" amount="25"/>
+			<odPair origin="Maholi_Road" destination="Maholi_Road" amount="0"/>
+			<odPair origin="Maholi_Road" destination="Junction_Road" amount="20"/>
+			<odPair origin="Maholi_Road" destination="Tank_Tiraha" amount="20"/>
+			<odPair origin="Maholi_Road" destination="Bharatpur" amount="25"/>
+			<odPair origin="Junction_Road" destination="Bhuteshwar" amount="25"/>
+			<odPair origin="Junction_Road" destination="Maholi_Road" amount="20"/>
+			<odPair origin="Junction_Road" destination="Junction_Road" amount="0"/>
+			<odPair origin="Junction_Road" destination="Tank_Tiraha" amount="20"/>
+			<odPair origin="Junction_Road" destination="Bharatpur" amount="25"/>
+			<odPair origin="Tank_Tiraha" destination="Bhuteshwar" amount="25"/>
+			<odPair origin="Tank_Tiraha" destination="Maholi_Road" amount="20"/>
+			<odPair origin="Tank_Tiraha" destination="Junction_Road" amount="20"/>
+			<odPair origin="Tank_Tiraha" destination="Tank_Tiraha" amount="0"/>
+			<odPair origin="Tank_Tiraha" destination="Bharatpur" amount="25"/>
+			<odPair origin="Bharatpur" destination="Bhuteshwar" amount="50"/>
+			<odPair origin="Bharatpur" destination="Maholi_Road" amount="30"/>
+			<odPair origin="Bharatpur" destination="Junction_Road" amount="30"/>
+			<odPair origin="Bharatpur" destination="Tank_Tiraha" amount="30"/>
+			<odPair origin="Bharatpur" destination="Bharatpur" amount="0"/>
+		</timeSlice>
+	</actorConfig>
+</demand>
