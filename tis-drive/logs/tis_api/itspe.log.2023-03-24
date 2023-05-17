@@ -1,0 +1,578 @@
+[2023-03-25 00:04:26] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 00:04:26] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 00:04:26] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 00:04:26] [DEBUG] [172.18.0.5] [WEB] [tis_api.rpc.services.utmc.vms] ('\n        SELECT \n            t1.`SerialNumber`,t1.`LanternsAvailable`,t1.`Width`,t1.`Height`,t1.`FontWidth`,t1.`FontHeight`,t1.`FontSpacing`,t1.`Delimiter`,t1.`RegionalLanguageSupported`,t1.`CarParkZone`,t1.`SystemCodeNumber`,t1.`ConfigurationDate`\n            \n        FROM\n            utmc_vms_config t1 \n        WHERE  t1.`HistoricDate` IS NULL\n        LIMIT 20 OFFSET 0\n        ', {})
+[2023-03-25 00:09:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 00:09:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 00:14:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 00:14:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 00:19:26] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 00:19:26] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 00:24:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 00:24:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 00:29:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 00:29:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 00:34:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 00:34:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 00:39:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 00:39:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 00:44:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 00:44:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 00:49:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 00:49:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 00:54:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 00:54:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 00:59:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 00:59:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 01:04:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 01:04:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 01:09:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 01:09:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 01:14:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 01:14:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 01:19:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 01:19:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 01:24:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 01:24:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 01:29:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 01:29:27] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 01:34:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 01:34:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 01:39:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 01:39:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 01:44:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 01:44:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 01:49:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 01:49:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 01:54:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 01:54:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 01:59:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 01:59:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 02:04:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 02:04:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 02:09:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 02:09:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 02:14:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 02:14:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 02:19:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 02:19:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 02:24:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 02:24:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 02:29:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 02:29:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 02:34:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 02:34:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 02:39:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 02:39:28] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 02:44:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 02:44:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 02:49:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 02:49:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 02:54:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 02:54:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 02:59:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 02:59:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 03:04:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 03:04:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 03:09:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 03:09:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 03:14:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 03:14:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 03:19:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 03:19:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 03:24:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 03:24:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 03:29:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 03:29:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 03:34:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 03:34:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 03:39:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 03:39:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 03:44:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 03:44:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 03:49:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 03:49:29] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 03:54:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 03:54:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 03:59:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 03:59:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 04:04:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 04:04:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 04:09:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 04:09:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 04:14:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 04:14:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 04:19:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 04:19:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 04:24:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 04:24:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 04:29:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 04:29:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 04:34:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 04:34:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 04:39:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 04:39:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 04:44:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 04:44:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 04:49:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 04:49:30] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 04:54:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 04:54:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 04:59:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 04:59:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 05:04:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 05:04:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 05:09:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 05:09:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 05:14:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 05:14:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 05:19:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 05:19:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 05:24:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 05:24:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 05:29:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 05:29:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 05:34:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 05:34:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 05:39:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 05:39:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 05:44:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 05:44:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 05:49:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 05:49:31] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 05:54:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 05:54:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 05:59:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 05:59:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 06:04:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 06:04:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 06:09:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 06:09:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 06:14:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 06:14:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 06:19:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 06:19:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 06:24:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 06:24:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 06:29:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 06:29:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 06:34:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 06:34:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 06:39:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 06:39:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 06:44:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 06:44:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 06:49:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 06:49:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 06:54:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 06:54:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 06:59:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 06:59:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 07:04:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 07:04:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 07:09:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 07:09:32] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 07:14:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 07:14:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 07:19:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 07:19:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 07:24:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 07:24:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 07:29:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 07:29:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 07:34:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 07:34:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 07:39:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 07:39:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 07:44:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 07:44:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 07:49:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 07:49:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 07:54:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 07:54:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 07:59:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 07:59:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 08:04:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 08:04:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 08:09:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 08:09:33] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 08:14:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 08:14:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 08:19:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 08:19:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 08:24:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 08:24:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 08:29:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 08:29:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 08:34:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 08:34:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 08:39:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 08:39:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 08:44:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 08:44:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 08:49:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 08:49:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 08:54:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 08:54:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 08:59:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 08:59:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 09:04:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 09:04:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 09:09:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 09:09:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 09:14:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 09:14:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 09:19:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 09:19:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 09:24:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 09:24:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 09:29:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 09:29:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 09:34:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 09:34:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 09:39:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 09:39:34] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 09:44:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 09:44:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 09:49:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 09:49:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 09:54:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 09:54:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 09:59:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 09:59:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 10:04:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 10:04:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 10:09:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 10:09:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 10:14:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 10:14:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 10:19:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 10:19:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 10:24:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 10:24:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 10:29:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 10:29:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 10:34:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 10:34:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 10:39:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 10:39:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 10:44:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 10:44:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 10:49:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 10:49:35] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 10:54:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 10:54:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 10:59:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 10:59:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 11:04:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 11:04:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 11:09:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 11:09:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 11:14:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 11:14:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 11:19:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 11:19:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 11:24:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 11:24:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 11:29:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 11:29:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 11:34:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 11:34:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 11:39:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 11:39:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 11:44:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 11:44:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 11:49:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 11:49:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 11:54:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 11:54:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 11:59:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 11:59:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 12:04:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 12:04:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 12:09:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 12:09:36] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 12:14:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 12:14:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 12:19:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 12:19:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 12:24:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 12:24:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 12:29:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 12:29:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 12:34:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 12:34:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 12:39:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 12:39:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 12:44:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 12:44:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 12:49:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 12:49:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 12:54:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 12:54:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 12:59:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 12:59:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 13:04:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 13:04:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 13:09:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 13:09:37] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 13:14:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 13:14:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 13:19:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 13:19:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 13:24:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 13:24:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 13:29:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 13:29:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 13:34:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 13:34:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 13:39:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 13:39:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 13:44:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 13:44:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 13:49:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 13:49:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 13:54:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 13:54:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 13:59:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 13:59:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 14:04:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 14:04:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 14:09:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 14:09:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 14:14:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 14:14:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 14:19:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 14:19:38] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 14:24:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 14:24:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 14:29:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 14:29:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 14:34:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 14:34:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 14:39:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 14:39:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 14:44:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 14:44:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 14:49:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 14:49:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 14:54:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 14:54:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 14:59:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 14:59:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 15:04:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 15:04:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 15:09:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 15:09:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 15:14:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 15:14:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 15:19:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 15:19:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 15:24:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 15:24:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 15:29:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 15:29:39] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 15:34:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 15:34:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 15:39:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 15:39:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 15:44:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 15:44:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 15:49:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 15:49:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 15:54:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 15:54:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 15:59:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 15:59:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 16:04:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 16:04:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 16:09:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 16:09:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 16:14:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 16:14:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 16:19:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 16:19:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 16:24:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 16:24:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 16:29:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 16:29:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 16:34:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 16:34:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 16:39:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 16:39:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 16:44:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 16:44:40] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 16:49:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 16:49:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 16:54:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 16:54:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 16:59:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 16:59:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 17:04:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 17:04:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 17:09:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 17:09:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 17:14:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 17:14:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 17:19:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 17:19:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 17:24:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 17:24:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 17:29:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 17:29:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 17:34:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 17:34:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 17:39:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 17:39:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 17:44:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 17:44:41] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 17:49:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 17:49:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 17:54:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 17:54:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 17:59:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 17:59:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 18:04:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 18:04:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 18:09:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 18:09:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 18:14:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 18:14:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 18:19:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 18:19:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 18:24:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 18:24:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 18:29:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 18:29:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 18:34:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 18:34:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 18:39:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 18:39:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 18:44:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 18:44:42] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 18:49:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 18:49:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 18:54:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 18:54:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 18:59:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 18:59:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 19:04:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 19:04:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 19:09:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 19:09:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 19:14:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 19:14:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 19:19:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 19:19:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 19:24:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 19:24:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 19:29:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 19:29:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 19:34:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 19:34:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 19:39:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 19:39:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 19:44:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 19:44:43] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 19:49:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 19:49:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 19:54:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 19:54:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 19:59:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 19:59:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 20:04:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 20:04:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 20:09:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 20:09:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 20:14:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 20:14:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 20:19:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 20:19:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 20:24:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 20:24:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 20:29:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 20:29:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 20:34:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 20:34:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 20:39:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 20:39:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 20:44:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 20:44:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 20:49:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 20:49:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 20:54:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 20:54:44] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 20:59:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 20:59:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 21:04:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 21:04:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 21:09:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 21:09:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 21:14:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 21:14:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 21:19:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 21:19:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 21:24:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 21:24:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 21:29:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 21:29:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 21:34:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 21:34:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 21:39:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 21:39:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 21:44:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 21:44:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 21:49:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 21:49:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 21:54:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 21:54:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 21:59:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 21:59:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 22:04:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 22:04:45] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 22:09:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 22:09:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 22:14:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 22:14:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 22:19:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 22:19:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 22:24:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 22:24:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 22:29:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 22:29:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 22:34:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 22:34:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 22:39:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 22:39:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 22:44:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 22:44:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 22:49:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 22:49:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 22:54:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 22:54:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 22:59:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 22:59:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 23:04:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 23:04:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 23:09:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 23:09:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 23:14:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 23:14:46] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 23:19:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 23:19:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 23:24:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 23:24:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 23:29:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 23:29:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 23:34:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 23:34:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 23:39:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 23:39:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 23:44:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 23:44:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 23:49:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 23:49:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 23:54:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 23:54:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config
+[2023-03-25 23:59:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] list []
+[2023-03-25 23:59:47] [DEBUG] [172.18.0.5] [WEB] [tis_api.db.query_builder] config

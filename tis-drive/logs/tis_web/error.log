@@ -1,0 +1,13 @@
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.1.19. Set the 'ServerName' directive globally to suppress this message
+[Sat Dec 17 14:19:34.502004 2022] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.38 (Debian) PHP/7.2.34 OpenSSL/1.1.1d configured -- resuming normal operations
+[Sat Dec 17 14:19:34.555369 2022] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Sat Dec 17 14:26:05.165472 2022] [mpm_prefork:notice] [pid 1] AH00170: caught SIGWINCH, shutting down gracefully
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.1.195. Set the 'ServerName' directive globally to suppress this message
+[Sat Dec 17 14:27:30.347119 2022] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.38 (Debian) PHP/7.2.34 OpenSSL/1.1.1d configured -- resuming normal operations
+[Sat Dec 17 14:27:30.347203 2022] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.1.6. Set the 'ServerName' directive globally to suppress this message
+[Mon Jan 02 14:57:02.188498 2023] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.38 (Debian) PHP/7.2.34 OpenSSL/1.1.1d configured -- resuming normal operations
+[Mon Jan 02 14:57:02.189357 2023] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.1.4. Set the 'ServerName' directive globally to suppress this message
+[Thu Jan 12 12:00:40.149801 2023] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.38 (Debian) PHP/7.2.34 OpenSSL/1.1.1d configured -- resuming normal operations
+[Thu Jan 12 12:00:40.150644 2023] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'

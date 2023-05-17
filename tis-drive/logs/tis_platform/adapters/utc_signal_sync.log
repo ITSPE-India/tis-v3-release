@@ -1,0 +1,510 @@
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+/usr/local/bin/itspe-home-atcs-utc-signal-sync:8: DeprecationWarning: The SafeConfigParser class has been renamed to ConfigParser in Python 3.2. This alias will be removed in future versions. Use ConfigParser directly instead.
+  sys.exit(main())
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-utc-signal-sync", line 8, in <module>
+    sys.exit(main())
+  File "redis_sync.py", line 1002, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.main
+  File "redis_sync.py", line 974, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.redis_sync
+  File "redis_sync.py", line 292, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_all
+  File "redis_sync.py", line 798, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.subscribe_sitereplys
+  File "redis_sync.py", line 637, in itspe_adapters.home.atcs.utc_signal_sync.redis_sync.RedisCommunicator.pattern_subscribe
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3546, in psubscribe
+    ret_val = self.execute_command('PSUBSCRIBE', *iterkeys(new_patterns))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3468, in execute_command
+    self.shard_hint
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.

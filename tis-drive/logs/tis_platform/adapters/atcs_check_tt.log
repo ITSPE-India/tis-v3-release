@@ -1,0 +1,140 @@
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-check-junc-timetable", line 8, in <module>
+    sys.exit(main())
+  File "check_junc_timetable.py", line 601, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "check_junc_timetable.py", line 603, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 946, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 849, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused"
+	debug_error_string = "UNKNOWN:failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused {grpc_status:14, created_time:"2023-01-02T14:57:44.001028731+05:30"}"
+>
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-check-junc-timetable", line 8, in <module>
+    sys.exit(main())
+  File "check_junc_timetable.py", line 601, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "check_junc_timetable.py", line 603, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 946, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 849, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused"
+	debug_error_string = "UNKNOWN:failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused {created_time:"2023-01-02T14:57:44.799474375+05:30", grpc_status:14}"
+>
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-check-junc-timetable", line 8, in <module>
+    sys.exit(main())
+  File "check_junc_timetable.py", line 601, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "check_junc_timetable.py", line 603, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 946, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 849, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused"
+	debug_error_string = "UNKNOWN:failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused {created_time:"2023-01-02T14:57:46.291225883+05:30", grpc_status:14}"
+>
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-check-junc-timetable", line 8, in <module>
+    sys.exit(main())
+  File "check_junc_timetable.py", line 601, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "check_junc_timetable.py", line 603, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 946, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 849, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused"
+	debug_error_string = "UNKNOWN:failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused {created_time:"2023-01-02T14:57:48.785057008+05:30", grpc_status:14}"
+>
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-check-junc-timetable", line 8, in <module>
+    sys.exit(main())
+  File "check_junc_timetable.py", line 601, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "check_junc_timetable.py", line 603, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 946, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 849, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused"
+	debug_error_string = "UNKNOWN:failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused {created_time:"2023-01-02T14:57:52.241979137+05:30", grpc_status:14}"
+>
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-check-junc-timetable", line 8, in <module>
+    sys.exit(main())
+  File "check_junc_timetable.py", line 601, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "check_junc_timetable.py", line 603, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 946, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 849, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused"
+	debug_error_string = "UNKNOWN:failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused {grpc_status:14, created_time:"2023-01-12T12:00:52.678471403+05:30"}"
+>
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-check-junc-timetable", line 8, in <module>
+    sys.exit(main())
+  File "check_junc_timetable.py", line 601, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "check_junc_timetable.py", line 603, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 946, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 849, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused"
+	debug_error_string = "UNKNOWN:failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused {created_time:"2023-01-12T12:00:53.509718443+05:30", grpc_status:14}"
+>
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-check-junc-timetable", line 8, in <module>
+    sys.exit(main())
+  File "check_junc_timetable.py", line 601, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "check_junc_timetable.py", line 603, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 946, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 849, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused"
+	debug_error_string = "UNKNOWN:failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused {grpc_status:14, created_time:"2023-01-12T12:00:54.952595821+05:30"}"
+>
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-check-junc-timetable", line 8, in <module>
+    sys.exit(main())
+  File "check_junc_timetable.py", line 601, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "check_junc_timetable.py", line 603, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 946, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 849, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused"
+	debug_error_string = "UNKNOWN:failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused {grpc_status:14, created_time:"2023-01-12T12:00:57.398396087+05:30"}"
+>
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-home-atcs-check-junc-timetable", line 8, in <module>
+    sys.exit(main())
+  File "check_junc_timetable.py", line 601, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "check_junc_timetable.py", line 603, in itspe_adapters.home.atcs.check_junc_timetable.main
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 946, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "/usr/local/lib/python3.7/site-packages/grpc/_channel.py", line 849, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused"
+	debug_error_string = "UNKNOWN:failed to connect to all addresses; last error: UNKNOWN: ipv4:10.0.1.187:50051: Failed to connect to remote host: Connection refused {created_time:"2023-01-12T12:01:00.853922738+05:30", grpc_status:14}"
+>

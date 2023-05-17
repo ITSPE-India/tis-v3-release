@@ -1,0 +1,136 @@
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-mqtt-listener", line 5, in <module>
+    from itspe_adapters.mqtt_database import main
+  File "mqtt_database.py", line 26, in init itspe_adapters.mqtt_database
+  File "atcc.py", line 229, in init itspe_adapters.atcc
+  File "atcc.py", line 40, in itspe_adapters.atcc.ATCCAggregrateFlow.__init__
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 914, in connect
+    return self.reconnect()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 1044, in reconnect
+    sock = self._create_socket_connection()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 3685, in _create_socket_connection
+    return socket.create_connection(addr, timeout=self._connect_timeout, source_address=source)
+  File "/usr/local/lib/python3.7/socket.py", line 707, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-mqtt-listener", line 5, in <module>
+    from itspe_adapters.mqtt_database import main
+  File "mqtt_database.py", line 26, in init itspe_adapters.mqtt_database
+  File "atcc.py", line 229, in init itspe_adapters.atcc
+  File "atcc.py", line 40, in itspe_adapters.atcc.ATCCAggregrateFlow.__init__
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 914, in connect
+    return self.reconnect()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 1044, in reconnect
+    sock = self._create_socket_connection()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 3685, in _create_socket_connection
+    return socket.create_connection(addr, timeout=self._connect_timeout, source_address=source)
+  File "/usr/local/lib/python3.7/socket.py", line 707, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-mqtt-listener", line 5, in <module>
+    from itspe_adapters.mqtt_database import main
+  File "mqtt_database.py", line 26, in init itspe_adapters.mqtt_database
+  File "atcc.py", line 229, in init itspe_adapters.atcc
+  File "atcc.py", line 40, in itspe_adapters.atcc.ATCCAggregrateFlow.__init__
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 914, in connect
+    return self.reconnect()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 1044, in reconnect
+    sock = self._create_socket_connection()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 3685, in _create_socket_connection
+    return socket.create_connection(addr, timeout=self._connect_timeout, source_address=source)
+  File "/usr/local/lib/python3.7/socket.py", line 707, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-mqtt-listener", line 5, in <module>
+    from itspe_adapters.mqtt_database import main
+  File "mqtt_database.py", line 26, in init itspe_adapters.mqtt_database
+  File "atcc.py", line 229, in init itspe_adapters.atcc
+  File "atcc.py", line 40, in itspe_adapters.atcc.ATCCAggregrateFlow.__init__
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 914, in connect
+    return self.reconnect()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 1044, in reconnect
+    sock = self._create_socket_connection()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 3685, in _create_socket_connection
+    return socket.create_connection(addr, timeout=self._connect_timeout, source_address=source)
+  File "/usr/local/lib/python3.7/socket.py", line 707, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-mqtt-listener", line 5, in <module>
+    from itspe_adapters.mqtt_database import main
+  File "mqtt_database.py", line 26, in init itspe_adapters.mqtt_database
+  File "atcc.py", line 229, in init itspe_adapters.atcc
+  File "atcc.py", line 40, in itspe_adapters.atcc.ATCCAggregrateFlow.__init__
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 914, in connect
+    return self.reconnect()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 1044, in reconnect
+    sock = self._create_socket_connection()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 3685, in _create_socket_connection
+    return socket.create_connection(addr, timeout=self._connect_timeout, source_address=source)
+  File "/usr/local/lib/python3.7/socket.py", line 707, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-mqtt-listener", line 5, in <module>
+    from itspe_adapters.mqtt_database import main
+  File "mqtt_database.py", line 26, in init itspe_adapters.mqtt_database
+  File "atcc.py", line 229, in init itspe_adapters.atcc
+  File "atcc.py", line 40, in itspe_adapters.atcc.ATCCAggregrateFlow.__init__
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 914, in connect
+    return self.reconnect()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 1044, in reconnect
+    sock = self._create_socket_connection()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 3685, in _create_socket_connection
+    return socket.create_connection(addr, timeout=self._connect_timeout, source_address=source)
+  File "/usr/local/lib/python3.7/socket.py", line 707, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-mqtt-listener", line 5, in <module>
+    from itspe_adapters.mqtt_database import main
+  File "mqtt_database.py", line 26, in init itspe_adapters.mqtt_database
+  File "atcc.py", line 229, in init itspe_adapters.atcc
+  File "atcc.py", line 40, in itspe_adapters.atcc.ATCCAggregrateFlow.__init__
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 914, in connect
+    return self.reconnect()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 1044, in reconnect
+    sock = self._create_socket_connection()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 3685, in _create_socket_connection
+    return socket.create_connection(addr, timeout=self._connect_timeout, source_address=source)
+  File "/usr/local/lib/python3.7/socket.py", line 707, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-mqtt-listener", line 5, in <module>
+    from itspe_adapters.mqtt_database import main
+  File "mqtt_database.py", line 26, in init itspe_adapters.mqtt_database
+  File "atcc.py", line 229, in init itspe_adapters.atcc
+  File "atcc.py", line 40, in itspe_adapters.atcc.ATCCAggregrateFlow.__init__
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 914, in connect
+    return self.reconnect()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 1044, in reconnect
+    sock = self._create_socket_connection()
+  File "/usr/local/lib/python3.7/site-packages/paho/mqtt/client.py", line 3685, in _create_socket_connection
+    return socket.create_connection(addr, timeout=self._connect_timeout, source_address=source)
+  File "/usr/local/lib/python3.7/socket.py", line 707, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known

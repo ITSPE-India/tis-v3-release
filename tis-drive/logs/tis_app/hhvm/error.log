@@ -1,0 +1,338 @@
+Failed to hugify the .text section
+BootStats: pagein_self done, took 10348ms wall, 48ms cpu, 57 MB RSS
+BootStats: init_repo_file done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 3556ms wall, 5ms cpu, 2 MB RSS
+BootStats: xenon done, took 12ms wall, 12ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 4ms wall, 4ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 398ms wall, 50ms cpu, 8 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 3563ms wall, 132ms cpu, 9 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 0ms wall, 0ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 224ms wall, 3ms cpu, 1 MB RSS
+page server started
+BootStats: servers started done, took 246ms wall, 4ms cpu, 1 MB RSS
+all servers started
+BootStats: all done, took 18358ms wall, 265ms cpu, 94 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 3563ms wall, 132ms cpu, 9 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 18358ms wall, 265ms cpu, 94 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 3556ms wall, 5ms cpu, 2 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 398ms wall, 50ms cpu, 8 MB RSS
+BootStats: init_repo_file = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 10348ms wall, 48ms cpu, 57 MB RSS
+BootStats: pcre_reinit = 4ms wall, 4ms cpu, 0 MB RSS
+BootStats: pthread_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 246ms wall, 4ms cpu, 1 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 224ms wall, 3ms cpu, 1 MB RSS
+BootStats: xenon = 12ms wall, 12ms cpu, 16 MB RSS
+Failed to hugify the .text section
+BootStats: pagein_self done, took 19ms wall, 19ms cpu, 57 MB RSS
+BootStats: init_repo_file done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 25ms wall, 4ms cpu, 2 MB RSS
+BootStats: xenon done, took 12ms wall, 12ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 4ms wall, 4ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 49ms wall, 49ms cpu, 9 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 102ms wall, 102ms cpu, 6 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 0ms wall, 0ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 2ms wall, 2ms cpu, 1 MB RSS
+page server started
+BootStats: servers started done, took 1ms wall, 2ms cpu, 0 MB RSS
+all servers started
+BootStats: all done, took 221ms wall, 200ms cpu, 91 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 102ms wall, 102ms cpu, 6 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 221ms wall, 200ms cpu, 91 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 25ms wall, 4ms cpu, 2 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 49ms wall, 49ms cpu, 9 MB RSS
+BootStats: init_repo_file = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 19ms wall, 19ms cpu, 57 MB RSS
+BootStats: pcre_reinit = 4ms wall, 4ms cpu, 0 MB RSS
+BootStats: pthread_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 1ms wall, 2ms cpu, 0 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 2ms wall, 2ms cpu, 1 MB RSS
+BootStats: xenon = 12ms wall, 12ms cpu, 16 MB RSS
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+\nFatal error: Uncaught exception 'OutOfBoundsException' with message 'Out of bounds dict access: invalid index "in_app"' in /var/www/html/tis-v2/models/autoload/get_settings.hh:9\nStack trace:\n#0 {main}
+retranslateAll: scheduled after 193 seconds
+BootStats: RTA_create_callgraph...
+BootStats: RTA_create_callgraph block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: finished clusterizing the functions
+BootStats: RTA_translate_and_relocate...
+retranslateAll: starting to relocate functions
+retranslateAll: finished optimizing and relocating functions
+BootStats: RTA_smash_opt_funcs...
+BootStats: RTA_smash_opt_funcs block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: starting to publish functions
+BootStats: RTA_invalidate_prof_srckeys...
+BootStats: RTA_invalidate_prof_srckeys block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_publish_meta...
+BootStats: RTA_publish_meta block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_publish_code...
+BootStats: RTA_publish_code block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_translate_and_relocate block done, took 99ms wall, 39ms cpu, 4 MB RSS
+retranslateAll: finished retranslating all optimized translations!
+Putting JIT ProfData on Treadmill
+Deleting JIT ProfData
+Freeing code.prof
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+\nWarning: You must pass either an object or an array with the CURLOPT_HTTPHEADER, CURLOPT_PROXYHEADER, CURLOPT_QUOTE, CURLOPT_HTTP200ALIASES, CURLOPT_POSTQUOTE and CURLOPT_RESOLVE arguments in /var/www/html/tis-v2/models/autoload/utilities.hh on line 126
+\nWarning: You must pass either an object or an array with the CURLOPT_HTTPHEADER, CURLOPT_PROXYHEADER, CURLOPT_QUOTE, CURLOPT_HTTP200ALIASES, CURLOPT_POSTQUOTE and CURLOPT_RESOLVE arguments in /var/www/html/tis-v2/models/autoload/utilities.hh on line 126
+\nWarning: You must pass either an object or an array with the CURLOPT_HTTPHEADER, CURLOPT_PROXYHEADER, CURLOPT_QUOTE, CURLOPT_HTTP200ALIASES, CURLOPT_POSTQUOTE and CURLOPT_RESOLVE arguments in /var/www/html/tis-v2/models/autoload/utilities.hh on line 126
+\nWarning: You must pass either an object or an array with the CURLOPT_HTTPHEADER, CURLOPT_PROXYHEADER, CURLOPT_QUOTE, CURLOPT_HTTP200ALIASES, CURLOPT_POSTQUOTE and CURLOPT_RESOLVE arguments in /var/www/html/tis-v2/models/autoload/utilities.hh on line 126
+\nWarning: You must pass either an object or an array with the CURLOPT_HTTPHEADER, CURLOPT_PROXYHEADER, CURLOPT_QUOTE, CURLOPT_HTTP200ALIASES, CURLOPT_POSTQUOTE and CURLOPT_RESOLVE arguments in /var/www/html/tis-v2/models/autoload/utilities.hh on line 126
+\nWarning: You must pass either an object or an array with the CURLOPT_HTTPHEADER, CURLOPT_PROXYHEADER, CURLOPT_QUOTE, CURLOPT_HTTP200ALIASES, CURLOPT_POSTQUOTE and CURLOPT_RESOLVE arguments in /var/www/html/tis-v2/models/autoload/utilities.hh on line 126
+\nWarning: You must pass either an object or an array with the CURLOPT_HTTPHEADER, CURLOPT_PROXYHEADER, CURLOPT_QUOTE, CURLOPT_HTTP200ALIASES, CURLOPT_POSTQUOTE and CURLOPT_RESOLVE arguments in /var/www/html/tis-v2/models/autoload/utilities.hh on line 126
+\nFatal error: Uncaught TypeError: date() expects parameter 2 to be integer, boolean given in /var/www/html/tis-v2/models/home/get_atms_usage_report.hh:67\nStack trace:\n#0 /var/www/html/tis-v2/models/home/get_atms_usage_report.hh(6): get_atms_usage_report()\n#1 (): get_atms_usage_report_open()\n#2 {main}
+Failed to hugify the .text section
+BootStats: pagein_self done, took 13046ms wall, 43ms cpu, 57 MB RSS
+BootStats: init_repo_file done, took 31ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 8053ms wall, 6ms cpu, 2 MB RSS
+BootStats: xenon done, took 11ms wall, 11ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 1505ms wall, 66ms cpu, 8 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 8385ms wall, 155ms cpu, 9 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 21ms wall, 3ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 266ms wall, 6ms cpu, 1 MB RSS
+page server started
+BootStats: servers started done, took 847ms wall, 4ms cpu, 1 MB RSS
+all servers started
+BootStats: all done, took 32153ms wall, 302ms cpu, 94 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 8385ms wall, 155ms cpu, 9 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 32153ms wall, 302ms cpu, 94 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 8053ms wall, 6ms cpu, 2 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 1505ms wall, 66ms cpu, 8 MB RSS
+BootStats: init_repo_file = 31ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 21ms wall, 3ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 13046ms wall, 43ms cpu, 57 MB RSS
+BootStats: pcre_reinit = 3ms wall, 3ms cpu, 0 MB RSS
+BootStats: pthread_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 847ms wall, 4ms cpu, 1 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 266ms wall, 6ms cpu, 1 MB RSS
+BootStats: xenon = 11ms wall, 11ms cpu, 16 MB RSS
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+retranslateAll: scheduled after 162394 seconds
+BootStats: RTA_create_callgraph...
+BootStats: RTA_create_callgraph block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: finished clusterizing the functions
+BootStats: RTA_translate_and_relocate...
+retranslateAll: finished optimizing and relocating functions
+BootStats: RTA_smash_opt_funcs...
+BootStats: RTA_smash_opt_funcs block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: starting to publish functions
+BootStats: RTA_invalidate_prof_srckeys...
+BootStats: RTA_invalidate_prof_srckeys block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_publish_meta...
+BootStats: RTA_publish_meta block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_publish_code...
+BootStats: RTA_publish_code block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_translate_and_relocate block done, took 2ms wall, 2ms cpu, 0 MB RSS
+retranslateAll: finished retranslating all optimized translations!
+Putting JIT ProfData on Treadmill
+Deleting JIT ProfData
+Freeing code.prof
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+\nFatal error: Uncaught TypeError: date() expects parameter 2 to be integer, boolean given in /var/www/html/tis-v2/models/home/get_atms_usage_report.hh:67\nStack trace:\n#0 /var/www/html/tis-v2/models/home/get_atms_usage_report.hh(67): date()\n#1 /var/www/html/tis-v2/models/home/get_atms_usage_report.hh(6): get_atms_usage_report()\n#2 (): get_atms_usage_report_open()\n#3 {main}
+\nFatal error: Uncaught TypeError: date() expects parameter 2 to be integer, boolean given in /var/www/html/tis-v2/models/home/get_atms_usage_report.hh:67\nStack trace:\n#0 /var/www/html/tis-v2/models/home/get_atms_usage_report.hh(67): date()\n#1 /var/www/html/tis-v2/models/home/get_atms_usage_report.hh(6): get_atms_usage_report()\n#2 (): get_atms_usage_report_open()\n#3 {main}
+\nFatal error: Uncaught TypeError: date() expects parameter 2 to be integer, boolean given in /var/www/html/tis-v2/models/home/get_atms_usage_report.hh:67\nStack trace:\n#0 /var/www/html/tis-v2/models/home/get_atms_usage_report.hh(67): date()\n#1 /var/www/html/tis-v2/models/home/get_atms_usage_report.hh(6): get_atms_usage_report()\n#2 (): get_atms_usage_report_open()\n#3 {main}
+Failed to hugify the .text section
+BootStats: pagein_self done, took 5135ms wall, 59ms cpu, 57 MB RSS
+BootStats: init_repo_file done, took 29ms wall, 0ms cpu, 0 MB RSS
+BootStats: pthread_init done, took 2ms wall, 2ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start done, took 3104ms wall, 8ms cpu, 2 MB RSS
+BootStats: xenon done, took 26ms wall, 17ms cpu, 16 MB RSS
+BootStats: strobelight done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pcre_reinit done, took 4ms wall, 4ms cpu, 0 MB RSS
+BootStats: onig_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit done, took 1006ms wall, 81ms cpu, 8 MB RSS
+BootStats: PageletServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: XboxServer::Restart done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit done, took 1741ms wall, 181ms cpu, 8 MB RSS
+BootStats: extra_process_init done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: rds::requestExit done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExecutionContext done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content...
+loaded file cache from /var/www/html/tis-v2/file.cache
+BootStats: loading static content block done, took 17ms wall, 2ms cpu, 0 MB RSS
+Warming up
+BootStats: warmup done, took 525ms wall, 4ms cpu, 1 MB RSS
+page server started
+BootStats: servers started done, took 454ms wall, 5ms cpu, 1 MB RSS
+all servers started
+BootStats: all done, took 12033ms wall, 368ms cpu, 93 MB RSS total
+BootStats: ExecutionContext = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: ExtensionRegistry::moduleInit = 1741ms wall, 181ms cpu, 8 MB RSS
+BootStats: PageletServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Process::InitProcessStatics = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: Stream::RegisterCoreWrappers = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: TOTAL = 12033ms wall, 368ms cpu, 93 MB RSS
+BootStats: XboxServer::Restart = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: compilers_start = 3104ms wall, 8ms cpu, 2 MB RSS
+BootStats: extra_process_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: extra_process_init_concurrent_wait = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: g_vmProcessInit = 1006ms wall, 81ms cpu, 8 MB RSS
+BootStats: init_repo_file = 29ms wall, 0ms cpu, 0 MB RSS
+BootStats: loading static content = 17ms wall, 2ms cpu, 0 MB RSS
+BootStats: onig_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: pagein_self = 5135ms wall, 59ms cpu, 57 MB RSS
+BootStats: pcre_reinit = 4ms wall, 4ms cpu, 0 MB RSS
+BootStats: pthread_init = 2ms wall, 2ms cpu, 0 MB RSS
+BootStats: rds::requestExit = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: servers started = 454ms wall, 5ms cpu, 1 MB RSS
+BootStats: strobelight = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: timezone_init = 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: warmup = 525ms wall, 4ms cpu, 1 MB RSS
+BootStats: xenon = 26ms wall, 17ms cpu, 16 MB RSS
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+retranslateAll: scheduled after 80746 seconds
+BootStats: RTA_create_callgraph...
+BootStats: RTA_create_callgraph block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: finished clusterizing the functions
+BootStats: RTA_translate_and_relocate...
+retranslateAll: finished optimizing and relocating functions
+BootStats: RTA_smash_opt_funcs...
+BootStats: RTA_smash_opt_funcs block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: starting to publish functions
+BootStats: RTA_invalidate_prof_srckeys...
+BootStats: RTA_invalidate_prof_srckeys block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_publish_meta...
+BootStats: RTA_publish_meta block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_publish_code...
+BootStats: RTA_publish_code block done, took 0ms wall, 0ms cpu, 0 MB RSS
+BootStats: RTA_translate_and_relocate block done, took 0ms wall, 0ms cpu, 0 MB RSS
+retranslateAll: finished retranslating all optimized translations!
+Putting JIT ProfData on Treadmill
+Deleting JIT ProfData
+Freeing code.prof
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+\nFatal error: Uncaught exception 'OutOfBoundsException' with message 'Out of bounds dict access: invalid index "in_app"' in /var/www/html/tis-v2/models/autoload/get_settings.hh:9\nStack trace:\n#0 {main}
+\nFatal error: Uncaught TypeError: date() expects parameter 2 to be integer, boolean given in /var/www/html/tis-v2/models/home/get_atms_usage_report.hh:67\nStack trace:\n#0 /var/www/html/tis-v2/models/home/get_atms_usage_report.hh(6): get_atms_usage_report()\n#1 (): get_atms_usage_report_open()\n#2 {main}
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+HardwareCounter: perf_event_open failed with: Operation not permitted
+\nFatal error: Uncaught TypeError: date() expects parameter 2 to be integer, boolean given in /var/www/html/tis-v2/models/home/get_atms_usage_report.hh:67\nStack trace:\n#0 /var/www/html/tis-v2/models/home/get_atms_usage_report.hh(6): get_atms_usage_report()\n#1 (): get_atms_usage_report_open()\n#2 {main}

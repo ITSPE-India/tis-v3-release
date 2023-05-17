@@ -1,0 +1,1944 @@
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 559, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 585, in _connect
+    socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.7/socket.py", line 752, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/itspe-redis-listener", line 8, in <module>
+    sys.exit(main())
+  File "redis_listener.py", line 844, in itspe_adapters.redis_listener.main
+  File "itspe_utils/trafficstate/state_factory.py", line 34, in itspe_utils.trafficstate.state_factory.StateFactory.get_tis
+  File "itspe_utils/trafficstate/tis.py", line 26, in itspe_utils.trafficstate.tis.TIS.__init__
+  File "itspe_utils/trafficstate/tis.py", line 33, in itspe_utils.trafficstate.tis.TIS.groups
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2281, in smembers
+    return self.execute_command('SMEMBERS', name)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 898, in execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 1192, in get_connection
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 563, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to tis_services_redis:6379. Name or service not known.
