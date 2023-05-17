@@ -1,0 +1,189 @@
+version: "3"
+
+services:
+
+  web:
+    image: 10.30.8.30:5000/tis-apache:latest
+    environment:
+      - TZ=Asia/Kolkata
+    ports:
+      - "80:80"
+      - "25:25"
+      - "443:443"
+    volumes:
+      - /home/msatcsadmin/tis-drive/logs/tis_web:/var/log/tisLog
+      - /home/msatcsadmin/tis-drive/uploads:/var/www/html/tis-v2/uploads
+      - /home/msatcsadmin/tis-drive/config/tis_web/sites-available:/etc/apache2/sites-available
+      - /home/msatcsadmin/tis-drive/config/tis_web/ssl:/etc/apache2/ssl
+      - /home/msatcsadmin/tis-drive/logs/tis_web:/var/log/apache2
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:10.30.6.34"
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.type == app]
+      labels:
+        feature.description: “web”
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  app:
+    image: 10.30.8.30:5000/tis-hhvm:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/msatcsadmin/tis-drive/logs/tis_app/tis:/var/log/tisLog
+      - /home/msatcsadmin/tis-drive/logs/tis_app/hhvm:/var/log/hhvm
+      - /home/msatcsadmin/tis-drive/config/tis_app/config.ini:/var/www/html/tis-v2/config/config.ini
+      - /home/msatcsadmin/tis-drive/uploads:/uploads
+      - /home/msatcsadmin/tis-drive/config/itspe_logger/itspelogger.cfg:/var/www/html/tis-v2/config/itspelogger/itspelogger.cfg
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:10.30.6.34"
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.type == app]
+      labels:
+        feature.description: “app”
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  api:
+    image: 10.30.8.30:5000/tis-api:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/msatcsadmin/tis-drive/config/itspe_logger:/usr/local/lib/python3.7/site-packages/itspelogger/config
+      - /home/msatcsadmin/tis-drive/config/tis_api:/itspe-configs
+      - /home/msatcsadmin/tis-drive/logs/tis_api:/itspe-logs
+      - /home/msatcsadmin/tis-drive/cache/tis_api:/cache
+      - /home/msatcsadmin/tis-drive/uploads:/uploads
+      - /home/msatcsadmin/tis-drive/supervisor/tis_api/supervisor.conf:/etc/supervisor.conf
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:10.30.6.34"
+    depends_on:
+      - mqtt
+      - redis
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7000"]
+      interval: 15s
+      timeout: 10s
+      retries: 3 
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.type == app]
+      labels:
+        feature.description: “api”
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  platform:
+    image: 10.30.8.30:5000/platform-algo-container:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/msatcsadmin/tis-drive/config/itspe_logger:/usr/local/lib/python3.7/site-packages/itspelogger/config
+      - /home/msatcsadmin/tis-drive/config/tis_platform:/itspe-configs
+      - /home/msatcsadmin/tis-drive/logs/tis_platform:/itspe-logs
+      - /home/msatcsadmin/tis-drive/cache/tis_platform:/tis-sqlite-cache
+      - /home/msatcsadmin/tis-drive/uploads:/uploads
+      - /home/msatcsadmin/tis-drive/backup:/backup
+      - /home/msatcsadmin/tis-drive/supervisor/tis_platform/supervisor.conf:/etc/supervisor.conf
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:10.30.6.34"
+    depends_on:
+      - mqtt
+      - redis
+      - api
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.type == app]
+      labels:
+        feature.description: “platform”
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+
+  redis:
+    image: 'redis:latest'
+    environment:
+      - TZ=Asia/Kolkata
+    ports:
+      - "6379:6379"
+    volumes:
+      - /home/msatcsadmin/tis-drive/config/redis/redis.conf:/usr/local/etc/redis/redis.conf
+      - /home/msatcsadmin/tis-drive/data/redis:/data
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes
+    networks:
+      - netv3
+    healthcheck:
+      test: ["CMD", "redis-cli"]
+      interval: 15s
+      timeout: 10s
+      retries: 3 
+    deploy:
+      replicas: 1
+      labels:
+        feature.description: “redis”
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  mqtt:
+    image: emqx/emqx:latest
+    ports:
+      - "1883:1883"
+      - "8081:8081"
+      - "8083:8083"
+      - "8883:8883"
+      - "8084:8084"
+      - "18083:18083"
+    environment:
+    - "EMQX_NAME=emqx"
+    - "EMQX_HOST=emqx1"
+    networks:
+      - netv3
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:18083"]
+      interval: 15s
+      timeout: 10s
+      retries: 3 
+    volumes:
+      - /home/msatcsadmin/tis-drive/data/emqx:/opt/emqx/data
+      - /home/msatcsadmin/tis-drive/logs/emqx:/opt/emqx/log
+      - /home/msatcsadmin/tis-drive/config/emqx/certs:/etc/emqx/certs
+      - /home/msatcsadmin/tis-drive/config/emqx:/etc/emqx/config
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+networks:
+  netv3:
+    external: true
+
