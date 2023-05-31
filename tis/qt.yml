@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+
+  querytree:
+    image: 172.20.1.110:5000/querytree-itspe:latest
+    ports:
+      - "9090:80"
+    networks:
+      - netv3
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+networks:
+  netv3:
+    external: true

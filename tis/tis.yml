@@ -1,0 +1,298 @@
+version: "3.9"
+
+services:
+
+  web:
+    image: 172.20.1.110:5000/neptune-webserver:latest
+    environment:
+      - TZ=Asia/Kolkata
+    ports:
+      - "81:81"
+      - "25:25"
+      - "1443:1443"
+    volumes:
+      - /home/sctl/tis-drive/data/tis_neptune/www:/var/www/html:rw
+      - /home/sctl/tis-drive/config/tis_neptune/php/php.ini:/usr/local/etc/php/php.ini
+      - /home/sctl/tis-drive/config/tis_neptune/ssl:/etc/apache2/ssl
+      - /home/sctl/tis-drive/config/tis_neptune/vhosts:/etc/apache2/sites-enabled
+      - /home/sctl/tis-drive/logs/tis_neptune:/var/log/apache2
+      - /home/sctl/tis-drive/config/tis_neptune/config/ports.conf:/etc/apache2/ports.conf
+    environment:
+      - TZ=Asia/Kolkata
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.20.1.69"
+    deploy:
+      replicas: 1
+      placement: 
+        constraints: [node.labels.type == debug]
+      labels:
+        feature.description: “web”
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  api:
+    image: 172.20.1.110:5000/tis-api:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/sctl/tis-drive/config/itspe_logger:/usr/local/lib/python3.7/site-packages/itspelogger/config
+      - /home/sctl/tis-drive/config/tis_api:/itspe-configs
+      - /home/sctl/tis-drive/logs/tis_api:/itspe-logs
+      - /home/sctl/tis-drive/cache/tis_api:/cache
+      - /home/sctl/tis-drive/uploads:/uploads
+      - /home/sctl/tis-drive/supervisor/tis_api/supervisor.conf:/etc/supervisor.conf
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.20.1.69"
+    deploy:
+      replicas: 5
+      placement:
+        constraints: [node.labels.type == api]
+      labels:
+        feature.description: “api”
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  neptune_api:
+    image: 172.20.1.110:5000/neptune-api:latest
+    environment:
+      - TZ=Asia/Kolkata
+    ports:
+      - "8000:8000"
+      - "9000:9000"
+    volumes:
+      - /home/sctl/tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+      - /home/sctl/tis-drive/config/neptune_api:/itspe-configs
+      - /home/sctl/tis-drive/logs/neptune_api:/itspe-logs
+      - /home/sctl/tis-drive/supervisor/neptune_api/supervisor.conf:/etc/supervisor.conf
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.20.1.69"
+      - "psql_database:172.20.1.70"
+    deploy:
+      replicas: 15
+      placement:
+        constraints: [node.labels.type == api]
+      labels:
+        feature.description: “neptune_api”
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  algo_neptune_api:
+    image: 172.20.1.110:5000/neptune-api:latest
+    environment:
+      - TZ=Asia/Kolkata
+    ports:
+      - "8010:8010"
+    volumes:
+      - /home/sctl/tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+      - /home/sctl/tis-drive/config/algo_neptune_api:/itspe-configs
+      - /home/sctl/tis-drive/logs/algo_neptune_api:/itspe-logs
+      - /home/sctl/tis-drive/supervisor/algo_neptune_api/supervisor.conf:/etc/supervisor.conf
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.20.1.69"
+      - "psql_database:172.20.1.70"
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.type == api]
+      labels:
+        feature.description: “neptune_api”
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  pt_services:
+    image: 172.20.1.110:5000/pt-services:latest
+    environment:
+      - TZ=Asia/Kolkata
+    ports:
+      - "8005:8005"
+      - "9005:9005"
+    volumes:
+      - /home/sctl/tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+      - /home/sctl/tis-drive/config/pt_services:/itspe-configs
+      - /home/sctl/tis-drive/logs/pt_services:/itspe-logs
+      - /home/sctl/tis-drive/supervisor/pt_services/supervisor.conf:/etc/supervisor.conf
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.20.1.69"
+      - "psql_database:172.20.1.70"
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.hostname == its-app-srv-03]
+      labels:
+        feature.description: “pt_services”
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  pt_reports:
+    image: 172.20.1.110:5000/pt-reports:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/sctl/tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+      - /home/sctl/tis-drive/config/pt_reports:/itspe-configs
+      - /home/sctl/tis-drive/logs/pt_reports:/itspe-logs
+      - /home/sctl/tis-drive/supervisor/pt_reports/supervisor.conf:/etc/supervisor.conf
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.20.1.69"
+      - "psql_database:172.20.1.70"
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.hostname == its-app-srv-03]
+      labels:
+        feature.description: “pt_reports”
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  platform:
+    image: 172.20.1.110:5000/platform-algo-container:latest
+    environment:
+      - TZ=Asia/Kolkata
+    ports:
+      - "65432:65432"
+    volumes:
+      - /home/sctl/tis-drive/config/itspe_logger:/usr/local/lib/python3.7/site-packages/itspelogger/config
+      - /home/sctl/tis-drive/config/tis_platform:/itspe-configs
+      - /home/sctl/tis-drive/logs/tis_platform:/itspe-logs
+      - /home/sctl/tis-drive/cache/tis_platform:/tis-sqlite-cache
+      - /home/sctl/tis-drive/uploads:/uploads
+      - /home/sctl/tis-drive/backup:/backup
+      - /home/sctl/tis-drive/supervisor/tis_platform/supervisor.conf:/etc/supervisor.conf
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.20.1.69"
+    depends_on:
+      - api
+    deploy:
+      replicas: 5
+      placement:
+        constraints: [node.labels.type == api]
+      labels:
+        feature.description: “platform”
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  mqtt-listener:
+    image: 172.20.1.110:5000/platform-algo-container:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/sctl/tis-drive/config/itspe_logger:/usr/local/lib/python3.7/site-packages/itspelogger/config
+      - /home/sctl/tis-drive/config/tis_platform:/itspe-configs
+      - /home/sctl/tis-drive/logs/tis_platform:/itspe-logs
+      - /home/sctl/tis-drive/cache/tis_platform:/tis-sqlite-cache
+      - /home/sctl/tis-drive/uploads:/uploads
+      - /home/sctl/tis-drive/backup:/backup
+      - /home/sctl/tis-drive/supervisor/tis_platform/supervisor.conf:/etc/supervisor.conf
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.20.1.69"
+    depends_on:
+      - api
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.type == debug]
+      labels:
+        feature.description: “mqtt-listener”
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+#   atis_api:
+#    image: 172.20.1.110:5000/atis-api:latest
+#    environment:
+#      - TZ=Asia/Kolkata
+#    ports:
+#      - "7001:7001"
+#      - "50052:50052"
+#    volumes:
+#      - /home/sctl/tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+#      - /home/sctl/tis-drive/config/atis_api:/itspe-configs
+#      - /home/sctl/tis-drive/logs/atis_api:/itspe-logs
+#      - /home/sctl/tis-drive/supervisor/atis_api/supervisor.conf:/etc/supervisor.conf
+#    networks:
+#      - netv3
+#    extra_hosts:
+#      - "tis_database:172.20.1.69"
+#      - "psql_database:172.20.1.70"
+#    deploy:
+#      replicas: 1
+#      placement:
+#        constraints: [node.labels.type == api]
+#      labels:
+#        feature.description: “atis_api”
+#      update_config:
+#        parallelism: 1
+#        delay: 10s
+#      restart_policy:
+#        condition: on-failure
+
+
+#  algorithms_pt:
+#    image: 172.20.1.110:5000/algorithms-pt:latest
+#    environment:
+#      - TZ=Asia/Kolkata
+#    volumes:
+#      - /home/sctl/tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+#      - /home/sctl/tis-drive/config/algorithms_pt:/itspe-configs
+#      - /home/sctl/tis-drive/logs/algorithms_pt:/itspe-logs
+#      - /home/sctl/tis-drive/supervisor/algorithms_pt/supervisor.conf:/etc/supervisor.conf
+#    networks:
+#      - netv3
+#    extra_hosts:
+#      - "tis_database:172.20.1.69"
+#      - "psql_database:172.20.1.70"
+#    deploy:
+#      replicas: 1
+#      placement:
+#        constraints: [node.hostname == its-app-srv-04]
+#      labels:
+#        feature.description: “algorithms-pt”
+#      update_config:
+#        parallelism: 1
+#        delay: 10s
+#      restart_policy:
+#        condition: on-failure
+
+networks:
+  netv3:
+    external: true
+
