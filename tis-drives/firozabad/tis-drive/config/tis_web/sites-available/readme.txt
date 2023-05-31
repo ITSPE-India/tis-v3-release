@@ -1,1 +1,0 @@
-All environment related configuration files and the crontab file here. This directory tree should have the same structure as the background directory. All config files should be in matching directories.
