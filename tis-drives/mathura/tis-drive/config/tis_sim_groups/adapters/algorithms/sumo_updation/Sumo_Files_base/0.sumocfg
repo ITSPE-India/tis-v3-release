@@ -1,0 +1,30 @@
+<configuration>
+
+  <input>
+    <net-file value="network0.xml"/>
+    <route-files value ="Routes.Rou.xml"/>
+    <additional-files value ="UpdatedtlLogic.xml,edgedata.add.xml,vtypes.add.xml,e1.add.xml"/>
+    <gui-settings-file value="gui-settings.xml"/>
+    <xml-validation value="never"/>
+  </input>
+
+  <random_number>
+    <random value="true"/>
+  </random_number>
+
+  <time>
+    <begin value="0"/>
+    <end value="3600"/>
+  </time>
+
+  <processing>
+    <lateral-resolution value ="0.7"/>
+    <time-to-teleport value="-1"/>
+    <collision.action value="teleport"/>
+  </processing>
+
+  <gui>
+    <quit-on-end/>
+  </gui>
+
+</configuration>

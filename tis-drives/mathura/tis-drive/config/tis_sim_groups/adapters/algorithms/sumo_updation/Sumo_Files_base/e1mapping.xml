@@ -1,0 +1,23 @@
+<mapping xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/mapping_file.xsd">
+    <Edge id="J413_L01" detectors="J413_L01_01_X J413_L01_02_X"/>
+    <Edge id="J413_L02" detectors="J413_L02_01_X J413_L02_02_X"/>
+    <Edge id="J413_L03" detectors="J413_L03_01_X J413_L03_02_X"/>
+    <Edge id="J415_L01" detectors="J415_L01_01_X J415_L01_02_X"/>
+    <Edge id="J415_L02" detectors="J415_L02_01_X J415_L02_02_X"/>
+    <Edge id="J415_L03" detectors="J415_L03_01_X J415_L03_02_X"/>
+    <Edge id="J415_L04" detectors="J415_L04_01_X J415_L04_02_X"/>
+    <Edge id="J413_L01_IN" detectors="J413_L01_01_IN J413_L01_02_IN"/>
+    <Edge id="J413_L02_IN" detectors="J413_L02_01_IN J413_L02_02_IN"/>
+    <Edge id="J413_L03_IN" detectors="J413_L03_01_IN J413_L03_02_IN"/>
+    <Edge id="J415_L01_IN" detectors="J415_L01_01_IN J415_L01_02_IN"/>
+    <Edge id="J415_L02_IN" detectors="J415_L02_01_IN J415_L02_02_IN"/>
+    <Edge id="J415_L03_IN" detectors="J415_L03_01_IN J415_L03_02_IN"/>
+    <Edge id="J415_L04_IN" detectors="J415_L04_01_IN J415_L04_02_IN"/>
+    <Edge id="J413_L03_OUT" detectors="J413_L03_01_OUT J413_L03_02_OUT"/>
+    <Edge id="J413_L02_OUT" detectors="J413_L02_02_OUT J413_L02_01_OUT"/>
+    <Edge id="J413_L01_OUT" detectors="J413_L01_01_OUT J413_L01_02_OUT"/>
+    <Edge id="J415_L04_OUT" detectors="J415_L04_01_OUT J415_L04_02_OUT"/>
+    <Edge id="J415_L03_OUT" detectors="J415_L03_01_OUT J415_L03_02_OUT"/>
+    <Edge id="J415_L02_OUT" detectors="J415_L02_02_OUT J415_L02_01_OUT"/>
+    <Edge id="J415_L01_OUT" detectors="J415_L01_01_OUT J415_L01_02_OUT"/>
+</mapping>

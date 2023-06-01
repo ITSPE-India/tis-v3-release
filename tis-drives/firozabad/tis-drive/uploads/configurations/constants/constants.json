@@ -10,7 +10,11 @@
 			"ft": 0,
 			"ftva": 1,
 			"va": 2,
-			"sava": 3
+			"sava": 3,
+			"qflo": 4,
+			"qclr": 5,
+			"flo": 6,
+			"p0": 7
 		},
 		"tis_manual": 5,
 		"lft": 6

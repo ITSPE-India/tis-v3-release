@@ -21,6 +21,7 @@ services:
     extra_hosts:
       - "tis_database:100.65.170.139"
       - "tis_services_mqtt:100.65.170.17"
+      - "shahjahanpur_tis_web:172.16.243.4"
     networks:
       tis_net:
         ipv4_address: 172.16.243.2
@@ -44,6 +45,8 @@ services:
       - /mnt/data/tis-v3-release/tis-drives/shahjahanpur/tis-drive/config/tis_web/ports.conf:/etc/apache2/ports.conf
     links:
       - "app:tis_app"
+    extra_hosts:
+      - "shahjahanpur_tis_web:172.16.243.4"
     networks:
       tis_net:
         ipv4_address: 172.16.243.4
@@ -95,10 +98,36 @@ services:
       - "tis_database:100.65.170.139"
       - "tis_services_redis:100.65.170.17"
       - "tis_services_mqtt:100.65.170.17"
-      - "tis_api:172.16.243.5"
+#      - "tis_api:172.16.243.5"
     networks:
       tis_net:
         ipv4_address: 172.16.243.6
+
+  sumo-groups:
+    image: sumo-groups:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - /mnt/data/tis-v3-release/tis-drives/shahjahanpur/tis-drive/config/itspe_logger:/usr/local/lib/python3.7/site-packages/itspelogger/config
+      - /mnt/data/tis-v3-release/tis-drives/shahjahanpur/tis-drive/config/tis_sim_groups:/itspe-configs
+      - /mnt/data/tis-v3-release/tis-drives/shahjahanpur/tis-drive/logs/tis_sim_groups:/itspe-logs
+      - /mnt/data/tis-v3-release/tis-drives/shahjahanpur/tis-drive/cache/tis_sim_groups:/tis-sqlite-cache
+      - /mnt/data/tis-v3-release/tis-drives/shahjahanpur/tis-drive/uploads:/uploads
+      - /mnt/data/tis-v3-release/tis-drives/shahjahanpur/tis-drive/backup:/backup
+      - /mnt/data/tis-v3-release/tis-drives/shahjahanpur/tis-drive/supervisor/tis_sim_groups/supervisor.conf:/etc/supervisor.conf
+    depends_on:
+      - api
+    links:
+      - "api:tis_api"
+    extra_hosts:
+      - "tis_database:100.65.170.139"
+      - "tis_services_redis:100.65.170.17"
+      - "tis_services_mqtt:100.65.170.17"
+      - "tis_api:172.16.243.5"
+    networks:
+      tis_net:
+        ipv4_address: 172.16.243.8
+
 networks:
   tis_net:
     driver: bridge

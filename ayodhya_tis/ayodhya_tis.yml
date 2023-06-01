@@ -21,6 +21,7 @@ services:
     extra_hosts:
       - "tis_database:100.65.170.139"
       - "tis_services_mqtt:100.65.170.17"
+      - "tis_web:100.65.170.17"
     networks:
       tis_net:
         ipv4_address: 172.16.238.2
@@ -34,6 +35,8 @@ services:
     ports:
       - "81:81"
       - "1443:1443"
+    extra_hosts:
+      - "tis_web:100.65.170.17"
     volumes:
       - /mnt/data/tis-v3-release/tis-drives/ayodhya/tis-drive/logs/tis_web:/var/log/tisLog
       - /mnt/data/tis-v3-release/tis-drives/ayodhya/tis-drive/uploads:/var/www/html/tis-v2/uploads
@@ -98,6 +101,32 @@ services:
     networks:
       tis_net:
         ipv4_address: 172.16.238.6
+
+  sumo-groups:
+    image: sumo-groups:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - /mnt/data/tis-v3-release/tis-drives/ayodhya/tis-drive/config/itspe_logger:/usr/local/lib/python3.7/site-packages/itspelogger/config
+      - /mnt/data/tis-v3-release/tis-drives/ayodhya/tis-drive/config/tis_sim_groups:/itspe-configs
+      - /mnt/data/tis-v3-release/tis-drives/ayodhya/tis-drive/logs/tis_sim_groups:/itspe-logs
+      - /mnt/data/tis-v3-release/tis-drives/ayodhya/tis-drive/cache/tis_sim_groups:/tis-sqlite-cache
+      - /mnt/data/tis-v3-release/tis-drives/ayodhya/tis-drive/uploads:/uploads
+      - /mnt/data/tis-v3-release/tis-drives/ayodhya/tis-drive/backup:/backup
+      - /mnt/data/tis-v3-release/tis-drives/ayodhya/tis-drive/supervisor/tis_sim_groups/supervisor.conf:/etc/supervisor.conf
+    depends_on:
+      - api
+    links:
+      - "api:tis_api"
+    extra_hosts:
+      - "tis_database:100.65.170.139"
+      - "tis_services_redis:100.65.170.17"
+      - "tis_services_mqtt:100.65.170.17"
+      - "tis_api:172.16.238.5"
+    networks:
+      tis_net:
+        ipv4_address: 172.16.238.8
+
 networks:
   tis_net:
     driver: bridge
