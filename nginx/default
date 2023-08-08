@@ -1,0 +1,68 @@
+upstream web {
+    server 10.120.4.168:443;
+}
+
+    log_format stream_log '$remote_addr [$time_local] ';
+                         #'$protocol $status $bytes_sent $bytes_received '
+                         #'$session_time';
+
+server {
+    listen 443 ssl;
+
+    ssl_certificate /etc/nginx/ssl/fullchain1.pem;
+    ssl_certificate_key /etc/nginx/ssl/privkey1.pem;
+#    ssl_trusted_certificate /etc/nginx/ssl/chain1.pem;
+    server_name 10.120.4.164;
+
+
+    location / {
+      proxy_pass https://web$request_uri;
+      proxy_set_header Host $host;
+    }
+}
+
+server {
+    listen 8084 ssl;
+    server_name atcs.prayagrajsmartcity.org;
+    ssl_certificate /etc/nginx/ssl/fullchain1.pem;
+    ssl_certificate_key /etc/nginx/ssl/privkey1.pem;
+#    ssl_trusted_certificate /etc/nginx/ssl/chain1.pem;
+
+    location / {
+       proxy_pass http://10.120.4.168:8083$request_uri;
+       proxy_http_version 1.1;
+       proxy_set_header Upgrade $http_upgrade;
+       proxy_set_header Connection "Upgrade";
+       proxy_set_header Host $host;
+    }
+}
+
+server {
+    listen 7000 ssl;
+    server_name atcs.prayagrajsmartcity.org;
+    ssl_certificate /etc/nginx/ssl/fullchain1.pem;
+    ssl_certificate_key /etc/nginx/ssl/privkey1.pem;
+#    ssl_trusted_certificate /etc/nginx/ssl/chain1.pem;
+
+    location / {
+       proxy_pass http://10.120.4.168:7000$request_uri;
+       proxy_http_version 1.1;
+       proxy_set_header Upgrade $http_upgrade;
+       proxy_set_header Connection "Upgrade";
+       proxy_set_header Host $host;
+    }
+}
+
+
+server {
+    if ($host = 10.120.4.164) {
+        return 301 https://$host$request_uri;
+    } 
+
+
+    listen 80;
+
+    server_name 10.120.4.164;
+    return 404;
+}
+
