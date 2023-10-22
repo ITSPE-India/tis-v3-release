@@ -1,1 +1,15 @@
-
+tis-drive/logs/
+tis-drive/data/tis_neptune/
+tis-drive/data/otp/graphs/kerala/Graph.obj
+tis-drive/data/otp/graphs/kerala/kerala.pbf
+tis-drive/data/osrm-data/southindia.osm.pbf
+tis-drive/data/osrm-data/southindia.osrm.nbg_nodes
+tis-drive/data/osrm-data/southindia.osrm.ebg_nodes
+tis-drive/data/osrm-data/southindia.osrm.enw
+tis-drive/data/osrm-data/southindia.osrm.geometry
+tis-drive/data/osrm-data/southindia.osrm.mldgr
+tis-drive/data/osrm-data/southindia.osrm.fileIndex
+tis-drive/data/osrm-data/southindia.osrm.cell_metrics
+tis-drive/data/osrm-data/southindia.osrm.ebg
+tis-drive/data/osrm-data/southindia.osrm.edges
+tis-drive/data/osrm-data/southindia.osrm.turn_penalties_index

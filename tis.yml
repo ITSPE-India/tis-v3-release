@@ -1,0 +1,65 @@
+version: "3.9"
+
+services:
+
+  web:
+    image: neptune-webserver:latest
+    environment:
+      - TZ=Asia/Kolkata
+    ports:
+      - "81:81"
+      - "25:25"
+      - "1443:1443"
+    volumes:
+      - ./tis-drive/data/tis_neptune/www:/var/www/html:rw
+      - ./tis-drive/config/tis_neptune/gui/config.php:/var/www/html/neptune/gui/utils/config.php
+      - ./tis-drive/config/tis_neptune/gui/pt/config.php:/var/www/html/neptune/gui/utils/pt/config.php
+      - ./tis-drive/config/tis_neptune/php/php.ini:/usr/local/etc/php/php.ini
+      - ./tis-drive/config/tis_neptune/ssl:/etc/apache2/ssl
+      - ./tis-drive/config/tis_neptune/vhosts:/etc/apache2/sites-enabled
+      - ./tis-drive/logs/tis_neptune:/var/log/apache2
+      - ./tis-drive/config/tis_neptune/config/ports.conf:/etc/apache2/ports.conf
+      - ./tis-drive/config/tis_neptune/config/apache2.conf:/etc/apache2/apache2.conf
+    environment:
+      - TZ=Asia/Kolkata
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.16.67.76"
+
+  neptune_api:
+    image: neptune-api:latest
+    environment:
+      - TZ=Asia/Kolkata
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+      - "9000:9000"
+    volumes:
+      - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+      - ./tis-drive/config/neptune_api:/itspe-configs
+      - ./tis-drive/logs/neptune_api:/itspe-logs
+      - ./tis-drive/supervisor/neptune_api/supervisor.conf:/etc/supervisor.conf
+      - ./tis-drive/data/pis:/home
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.16.67.76"
+      - "psql_database:164.52.212.149"
+    deploy:
+      replicas: 3
+
+  place-finder:
+     image: place-finder-api
+     ports:
+        - 8082:8080
+     volumes:
+        - ./tis-drive/config/placefinder/config.json:/home/osm_place_finder/config.json
+        - ./tis-drive/config/placefinder/osm_names.tsv:/home/osm_place_finder/osm_names.tsv
+     networks:
+      - netv3
+
+
+networks:
+  netv3:
+    external: true

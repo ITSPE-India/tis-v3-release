@@ -1,0 +1,23 @@
+version: "3.9"
+services:
+  algorithms_pt:
+      image: algorithms-pt:latest
+      environment:
+        - TZ=Asia/Kolkata
+      volumes:
+              - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+              - ./tis-drive/config/algorithms_pt:/itspe-configs
+              - ./tis-drive/logs/algorithms_pt:/itspe-logs
+              - ./tis-drive/supervisor/algorithms_pt/supervisor.conf:/etc/supervisor.conf
+      extra_hosts:
+        - "tis_database:172.16.114.218"
+        - "psql_database:172.16.114.218"
+
+      networks:
+        - netv3
+      ports:
+         - 50053:50053
+
+networks:
+  netv3:
+    external: true

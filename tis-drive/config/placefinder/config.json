@@ -1,0 +1,9 @@
+{
+    "log_file": "error.log",
+    "data_file": "osm_names.tsv",
+    "port": 8080,
+    "name_field": "name",
+    "longitude_field": "lon",
+    "latitude_field": "lat",
+    "address_field": "display_name"
+}
