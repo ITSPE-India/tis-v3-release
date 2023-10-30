@@ -35,4 +35,9 @@ define('SCHEDULE_VARIABLE','Time Table');
 define('GPS_TRACKING_DIFFTIME','60');
 define('ATIS_API','https://atisapi.smarttvm.in:3046/atis');
 define('MAP_LOCATION','8.495008, 76.932157');
+define('ADHOC', 'http://grafana.itspe.co.in:3000');
+define('LOGO1', '/neptune/gui/images/logo.jpg');
+define('LOGO2', '/neptune/gui/images/ksrtc.png');
+define('LOGOURL1', 'https://smartcitytvm.in/');
+define('LOGOURL2', 'https://www.keralartc.com/main.html');
 ?>
