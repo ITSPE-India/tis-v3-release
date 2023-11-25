@@ -1,8 +1,8 @@
 <?php
 define('DB_USER','root');
 define('DB_PASSWORD','itspe');
-define('DB_HOST','172.16.67.76'); //10.120.4.171
-// define('DB_HOST','localhost');
+// define('DB_HOST','172.20.1.69'); //10.120.4.171
+define('DB_HOST','172.16.67.76');
 define('DB_DBNAME','htms');
 define('DB_DBNAME_BACKUP','htms_backup');
 define('CLIENT_EMAIL', 'naman.gupta@itspe.co.in');
@@ -25,19 +25,22 @@ define('CLIENTNAME','ITSPE');
 define('ATCS_MODEL_PATH','/home/itspe/atcs');
 define('REFERENCE_NUMBER','JN Number');
 define('NEPTUNE_API','http://tis_neptune_api:8000');
-define('ALGORITHM_PT','http://tis_neptune_api:9000');
+define('ALGORITHM_PT','http://tis_pt_services:8005');
 define('STAFF_VARIABLE','PEN');
+define('REGION_VARIABLE','Zone');
 define('TS_DATASOURCE', 'ETM,MODELLED,CMP,CTTS,TRAVEL SURVEY');
-define('BUS_VARIABLE','Bonnet Number');
-define('OTP_API','http://164.52.212.149:8082/otp/routers/default/index');
+define('BUS_VARIABLE','Vehicle ID');
+define('OTP_API','http://tis_services_otp:8080/otp/routers/default/index');
 define('BLOCK_VARIABLE','Schedule');
 define('SCHEDULE_VARIABLE','Time Table');
 define('GPS_TRACKING_DIFFTIME','60');
-define('ATIS_API','https://atisapi.smarttvm.in:3046/atis');
+define('ATIS_API','http://atis_atis-api:7001/atis');
+define('TISV2_API','http://tis_api:7000/atis');
 define('MAP_LOCATION','8.495008, 76.932157');
-define('ADHOC', 'http://grafana.itspe.co.in:3000');
-define('LOGO1', '/neptune/gui/images/logo.jpg');
-define('LOGO2', '/neptune/gui/images/ksrtc.png');
-define('LOGOURL1', 'https://smartcitytvm.in/');
+define('ADHOC', 'http://172.16.67.76:9000');
+define('LOGO1', '');
+define('LOGO2', 'https://itms.smarttvm.in:3035/neptune/gui/images/ksrtc.png');
+define('LOGOURL1', '');
 define('LOGOURL2', 'https://www.keralartc.com/main.html');
+define('JN_NUMBER','TRUE');
 ?>

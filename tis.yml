@@ -41,11 +41,19 @@ services:
       - ./tis-drive/logs/neptune_api:/itspe-logs
       - ./tis-drive/supervisor/neptune_api/supervisor.conf:/etc/supervisor.conf
       - ./tis-drive/data/pis:/home
+      - /home/itspe/tis/tis-drive/data/health-check/neptune-api/health-check.py:/opt/health-check.py
     networks:
       - netv3
     extra_hosts:
       - "tis_database:172.16.67.76"
       - "psql_database:164.52.212.149"
+
+        #   healthcheck:
+        #   heal    test: "python3 /opt/health-check.py"
+        #   heal    interval: 10s
+        #   heal    timeout: 30s
+        #   heal    retries: 2
+        #   heal    start_period: 5s
     deploy:
       replicas: 3
 

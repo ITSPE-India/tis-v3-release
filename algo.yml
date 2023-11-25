@@ -15,8 +15,6 @@ services:
 
       networks:
         - netv3
-      ports:
-         - 50053:50053
 
 networks:
   netv3:
