@@ -3,6 +3,8 @@ on:
   push:
     branches:
       - pt-sand
+env:
+  neptune-branch: 'v2.27.0'
 jobs:
 
   build:
@@ -21,4 +23,8 @@ jobs:
               sleep 6
               cd /home/itspe/tis
               git pull origin  pt-sand
+              cd /home/itspe/tis/tis-drive/data/tis_neptune/www/neptune/
+              git stash
+              git pull origin {{ env.neptune-branch }}
+              git stash pop --index
               docker stack deploy -c /home/itspe/tis/tis.yml tis
