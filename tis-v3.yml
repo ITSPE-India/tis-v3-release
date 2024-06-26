@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+
+  app:
+    image: tis-hhvm:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/itspe/tis/tis-drive/config/tis_app/config.ini:/var/www/html/tis-v2/config/config.ini
+      - /home/itspe/tis/tis-drive/config/tis_app/server.ini:/var/www/html/tis-v2/config/server.ini
+      - /home/itspe/tis/tis-drive/logs/tis-v2:/var/log/hhvm
+      - /home/itspe/tis/tis-drive/config/tis_app/itspelogger.cfg:/var/www/html/tis-v2/config/itspelogger/itspelogger.cfg
+      - /home/itspe/tis/tis-drive/uploads:/var/www/html/tis-v2/uploads
+    networks:
+      - netv3
+
+    ports:
+      - "83:83"
+#      - "443:443"
+    extra_hosts:
+      - "tis_database:172.16.67.76"
+    deploy:
+      replicas: 1
+      labels:
+        feature.description: “app”
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+networks:
+  netv3:
+    external: true
+

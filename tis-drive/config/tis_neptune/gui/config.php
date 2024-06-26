@@ -1,6 +1,6 @@
 <?php
 define('DB_USER','root');
-define('DB_PASSWORD','itspe');
+define('DB_PASSWORD','Itspe&Itspe');
 // define('DB_HOST','172.20.1.69'); //10.120.4.171
 define('DB_HOST','172.16.67.76');
 define('DB_DBNAME','htms');
@@ -36,11 +36,29 @@ define('SCHEDULE_VARIABLE','Time Table');
 define('GPS_TRACKING_DIFFTIME','60');
 define('ATIS_API','http://atis_atis-api:7001/atis');
 define('TISV2_API','http://tis_api:7000/atis');
-define('MAP_LOCATION','8.495008, 76.932157');
+define('MAP_LOCATION','26.850000, 80.949997');
 define('ADHOC', 'http://172.16.67.76:9000');
 define('LOGO1', '');
-define('LOGO2', 'https://itms.smarttvm.in:3035/neptune/gui/images/ksrtc.png');
+define('LOGO2', '/neptune/gui/images/ksrtc.png');
 define('LOGOURL1', '');
-define('LOGOURL2', 'https://www.keralartc.com/main.html');
+define('LOGOURL2', '');
 define('JN_NUMBER','TRUE');
+define('MQTT_IP','');
+define('BUS_GRAPH', 'https://analytics.smarttvm.in:3036/d/f68debb7-da37-4c8d-b60c-1865c5f22529/bus-report?orgId=2&from=1691539200000&to=1695945600000');
+define('BUS_SHEDDING_GRAPH', 'https://analytics.smarttvm.in:3036/d/c980a433-ff8b-4c59-a6d0-25d062ac91f1/bus-shedding-analysis?orgId=2&from=1701995254952&to=1702016854953');
+define('BUS_UTILISATION_GRAPH', 'https://analytics.smarttvm.in:3036/d/b31a9b6d-8e35-49dc-bd14-b8edbc27bf56/bus-utilisation-analysis?orgId=2&from=1703129029238&to=1703150629238');
+define('DEAD_KILOMETRE_GRAPH', 'https://analytics.smarttvm.in:3036/d/bf5c9cc9-bf03-434c-b8a0-1375814b454d/dead-kilometre-analysis?orgId=2&from=1691539200000&to=1700438400000');
+define('DISTANCE_TRAVELLED_GRAPH', 'https://analytics.smarttvm.in:3036/d/b3053a7f-c581-46e9-85c1-f2ffe8167c08/distance-travelled-analysis?orgId=2&from=1694390400000&to=1698710400000');
+define('ROUTE_DEVIATION_GRAPH', 'https://analytics.smarttvm.in:3036/d/b38e358e-38df-4f4f-8ad1-bbd8b017711b/route-deviation?orgId=2&from=1703129102601&to=1703150702601');
+define('SPEED_GRAPH', 'https://analytics.smarttvm.in:3036/d/acbe8d78-8dce-4d9b-a5a8-80241f0d1d20/speed-report?orgId=2&from=1703129125913&to=1703150725913');
+define('STAFF_UTILISATION_GRAPH', 'https://analytics.smarttvm.in:3036/d/eb1660a9-41f2-4ba7-b79f-6049abc09f26/staff-utilisation?orgId=2&from=1703129149656&to=1703150749656');
+define('STOP_PUNCTUALITY_GRAPH', 'https://analytics.smarttvm.in:3036/d/a6487406-458d-4638-b206-64cd1e4b3c74/stop-punctuality?orgId=2&from=1703129175295&to=1703150775295');
+define('STOP_SKIPPED_GRAPH', 'https://analytics.smarttvm.in:3036/d/fbe859f1-aa39-4f76-98be-7fa279031c61/stop-skipped-analysis?orgId=2&from=1703129194760&to=1703150794760');
+define('TIS_V3_HOST_URL', 'http://sand.itspe.co.in:83');
+define('PLACE_FINDER','http://sand.itspe.co.in:8094/placefinder');
+define('LIBIS_LINK','http://sand.itspe.co.in/libis/display.html');
+define('MQTT_WS_PORT', 8083);
+define('MQTT_WSS_PORT', 8084);
+define('AUTO_COMPLETE','http://sand.itspe.co.in:8082/autocomplete');
+define('PDF_LOGO_PATH', '../../images/upsrtc.png')
 ?>

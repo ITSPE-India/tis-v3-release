@@ -13,3 +13,6 @@ tis-drive/data/osrm-data/southindia.osrm.cell_metrics
 tis-drive/data/osrm-data/southindia.osrm.ebg
 tis-drive/data/osrm-data/southindia.osrm.edges
 tis-drive/data/osrm-data/southindia.osrm.turn_penalties_index
+tis-drive/uploads/
+tis-drive/data/
+tis-drive/cache/

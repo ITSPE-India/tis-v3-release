@@ -230,7 +230,7 @@ Women's B	76.9569728	8.498402			Thiruvananthapuram	Kerala	Women's ,Thiruvanantha
 YMA	76.9760839	8.5534209			Thiruvananthapuram	Kerala	YMA,Thiruvananthapuram,Kerala,India
 Vikas Bhavan	76.9488065	8.5077502			Thiruvananthapuram	Kerala	Vikas Bhavan, Thiruvananthapuram, Kerala, India
 Vikas Bhavan Bus Stand	76.9469661	8.5085586			Thiruvananthapuram	Kerala	Vikas Bhavan Bus Stand, Thiruvananthapuram, Kerala, India
-Thycadu Junction	76.9111733	8.6638642			Thiruvananthapuram	Kerala	Thycadu Junction, Thiruvananthapuram, Kerala, India
+Thycadu Junction	76.9612864541889	8.48933213814494			Thiruvananthapuram	Kerala	Thycadu Junction, Thiruvananthapuram, Kerala, India
 Govt Lower Primary School, Thycadu	76.9569853	8.4962486			Thiruvananthapuram	Kerala	Govt Lower Primary School, Thycadu, Thiruvananthapuram, Kerala, India
 Aristo Junction	76.9538521	8.4888071			Thiruvananthapuram	Kerala	Aristo Junction, Thiruvananthapuram, Kerala, India
 Statue Junction	76.948586	8.497546			Thiruvananthapuram	Kerala	Statue Junction, Thiruvananthapuram, Kerala, India
@@ -2531,10 +2531,10 @@ Thengilakkadavu	75.9319865	11.2616361			Kozhikode	Kerala	Thengilakkadavu, Kozhik
 Palakkadi	75.9387531	11.3007919			Kozhikode	Kerala	Palakkadi, Kozhikode, Kerala, India
 Nanminda 13th Mile	75.8315313	11.4216519			Kozhikode	Kerala	Nanminda 13th Mile, Kozhikode, Kerala, India
 Kakkur	75.8221821	11.3848379			Kozhikode	Kerala	Kakkur, Kozhikode, Kerala, India
-11/4	75.827444	11.3995552			Kozhikode	Kerala	11/4, Kozhikode, Kerala, India
+11-Apr	75.827444	11.3995552			Kozhikode	Kerala	11/4, Kozhikode, Kerala, India
 11	75.8245763	11.3925836			Kozhikode	Kerala	11, Kozhikode, Kerala, India
 Valanja 12	75.8312354	11.4034471			Kozhikode	Kerala	Valanja 12, Kozhikode, Kerala, India
-11/2	75.8258337	11.395774			Kozhikode	Kerala	11/2, Kozhikode, Kerala, India
+11-Feb	75.8258337	11.395774			Kozhikode	Kerala	11/2, Kozhikode, Kerala, India
 Mukkilangadi	75.919219	11.3599548			Kozhikode	Kerala	Mukkilangadi, Kozhikode, Kerala, India
 Madavoor Mukku	75.8845596	11.3590119			Kozhikode	Kerala	Madavoor Mukku, Kozhikode, Kerala, India
 Kacheri Mukku	75.8983628	11.3581824			Kozhikode	Kerala	Kacheri Mukku, Kozhikode, Kerala, India
@@ -3700,10 +3700,10 @@ Malaparamba	75.8011869	11.2872704		Kozhikode Municipal Corporation	Kozhikode	Ker
 Erenjippalam	75.7848617	11.2797645		Kozhikode Municipal Corporation	Kozhikode	Kerala	Erenjippalam, Kozhikode Municipal Corporation, Kozhikode, Kerala, India
 Perumpoyil	75.81306	11.3646393		Chelannur Village Panchayat	Kozhikode	Kerala	Perumpoyil, Chelannur Village Panchayat, Kozhikode, Kerala, India
 Ambalathu Kulangara	75.8101261	11.3399432		Chelannur Village Panchayat	Kozhikode	Kerala	Ambalathu Kulangara, Chelannur Village Panchayat, Kozhikode, Kerala, India
-8/2	75.8075771	11.3566544		Chelannur Village Panchayat	Kozhikode	Kerala	8/2, Chelannur Village Panchayat, Kozhikode, Kerala, India
-7/6	75.8091413	11.3476603		Chelannur Village Panchayat	Kozhikode	Kerala	7/6, Chelannur Village Panchayat, Kozhikode, Kerala, India
-7/4	75.8090154	11.3460085		Chelannur Village Panchayat	Kozhikode	Kerala	7/4, Chelannur Village Panchayat, Kozhikode, Kerala, India
-9/1	75.8143084	11.3694139		Chelannur Village Panchayat	Kozhikode	Kerala	9/1, Chelannur Village Panchayat, Kozhikode, Kerala, India
+08-Feb	75.8075771	11.3566544		Chelannur Village Panchayat	Kozhikode	Kerala	8/2, Chelannur Village Panchayat, Kozhikode, Kerala, India
+07-Jun	75.8091413	11.3476603		Chelannur Village Panchayat	Kozhikode	Kerala	7/6, Chelannur Village Panchayat, Kozhikode, Kerala, India
+07-Apr	75.8090154	11.3460085		Chelannur Village Panchayat	Kozhikode	Kerala	7/4, Chelannur Village Panchayat, Kozhikode, Kerala, India
+09-Jan	75.8143084	11.3694139		Chelannur Village Panchayat	Kozhikode	Kerala	9/1, Chelannur Village Panchayat, Kozhikode, Kerala, India
 8	75.8088987	11.3521965		Chelannur Village Panchayat	Kozhikode	Kerala	8, Chelannur Village Panchayat, Kozhikode, Kerala, India
 Peruvayal	75.9059636	11.2621811		Peruvayal Village Panchayat		Kerala	Peruvayal, Peruvayal Village Panchayat, Kerala, India
 Poovattuparamba	75.890915	11.2644302		Peruvayal Village Panchayat		Kerala	Poovattuparamba, Peruvayal Village Panchayat, Kerala, India
@@ -3752,7 +3752,7 @@ Thekkethu Padi	76.7688227	9.5380826		Chirakkadavu	Kottayam	Kerala	Thekkethu Padi
 Karipoyka	76.7727968	9.5389684		Chirakkadavu	Kottayam	Kerala	Karipoyka, Chirakkadavu, Kottayam, Kerala, India
 Thakidibhagam	76.7686171	9.5267042		Chirakkadavu	Kottayam	Kerala	Thakidibhagam, Chirakkadavu, Kottayam, Kerala, India
 Mungathra Kavala	76.7741026	9.5303276		Chirakkadavu	Kottayam	Kerala	Mungathra Kavala, Chirakkadavu, Kottayam, Kerala, India
-Pulimoodu	76.7662576	9.5318292		Chirakkadavu	Kottayam	Kerala	Pulimoodu, Chirakkadavu, Kottayam, Kerala, India
+Pulimoodu Chirakkadavu	76.7662576	9.5318292		Chirakkadavu	Kottayam	Kerala	Pulimoodu, Chirakkadavu, Kottayam, Kerala, India
 Malampuzha Fishery	76.6791856	10.8296645			Palghat	Kerala	Malampuzha Fishery, Palghat, Kerala, India
 Puthur	76.6613391	10.7907018			Palghat	Kerala	Puthur, Palghat, Kerala, India
 Manjakulam	76.6491469	10.769842			Palghat	Kerala	Manjakulam, Palghat, Kerala, India
@@ -13955,7 +13955,6 @@ Mettupalayam	77.6642827	11.2536017			Erode district	Tamil Nadu	Mettupalayam, Ero
 Chinna Thottipalayam	77.6657566	11.2166066			Erode district	Tamil Nadu	Chinna Thottipalayam, Erode district, Tamil Nadu, India
 Rayapalayam	77.666634	11.2069784			Erode district	Tamil Nadu	Rayapalayam, Erode district, Tamil Nadu, India
 Thalavumalai	77.6493937	11.1514627			Erode district	Tamil Nadu	Thalavumalai, Erode district, Tamil Nadu, India
-Mettukadai	77.6492579	11.2987903			Erode district	Tamil Nadu	Mettukadai, Erode district, Tamil Nadu, India
 Pasuvapatti	77.5980908	11.1479484			Erode district	Tamil Nadu	Pasuvapatti, Erode district, Tamil Nadu, India
 Pallalur	77.8424177	11.2048114			Erode district	Tamil Nadu	Pallalur, Erode district, Tamil Nadu, India
 Vengambur	77.8600092	11.1014691			Erode district	Tamil Nadu	Vengambur, Erode district, Tamil Nadu, India
@@ -14810,7 +14809,7 @@ Kondancheri	79.8377905	13.0360275			Thiruvallur	Tamil Nadu	Kondancheri, Thiruval
 Valarpuram	79.9740763	13.0214977			Thiruvallur	Tamil Nadu	Valarpuram, Thiruvallur, Thiruvallur district, Tamil Nadu, India
 Mevalurkuppam	80.007207	13.0280201			Thiruvallur	Tamil Nadu	Mevalurkuppam, Thiruvallur, Thiruvallur district, Tamil Nadu, India
 Narasingapuram	79.8150927	13.0354909			Thiruvallur	Tamil Nadu	Narasingapuram, Thiruvallur, Thiruvallur district, Tamil Nadu, India
-Mettukandigal	79.9919051	13.0951894			Thiruvallur	Tamil Nadu	Mettukandigal, Thiruvallur, Thiruvallur district, Tamil Nadu, India
+Mettukada Junction	76.9585319971199	8.49032812838944			Thiruvananthapuram	Kerala	Mettukada Junction, Mettukada, Thycaud, Thiruvananthapuram, Kerala
 Ex Servicemen's Colony	79.9913644	13.0872808			Thiruvallur	Tamil Nadu	Ex Servicemen's Colony, Thiruvallur, Thiruvallur district, Tamil Nadu, India
 Meyyur	79.9920596	13.064791			Thiruvallur	Tamil Nadu	Meyyur, Thiruvallur, Thiruvallur district, Tamil Nadu, India
 Kudapakkam	79.9943855	13.0756014			Thiruvallur	Tamil Nadu	Kudapakkam, Thiruvallur, Thiruvallur district, Tamil Nadu, India
@@ -17882,7 +17881,7 @@ Anna Main St	78.0939271	9.936652	Anna Main St	Madurai	Madurai district	Tamil Nad
 Balamurugan Street	78.0917379	9.9289883	Balamurugan Street	Madurai	Madurai district	Tamil Nadu	Balamurugan Street, Madurai, Madurai district, Tamil Nadu, India
 Alanganallur Police Station	78.089347	10.0453046	Alanganallur Police Station		Madurai district	Tamil Nadu	Alanganallur Police Station, Madurai district, Tamil Nadu, India
 Bharathiyar 2nd street	78.0877859	10.0471863	Bharathiyar 2nd street		Madurai district	Tamil Nadu	Bharathiyar 2nd street, Madurai district, Tamil Nadu, India
-Government General Hospital	78.0908636	10.0480787	Government General Hospital		Madurai district	Tamil Nadu	Government General Hospital, Madurai district, Tamil Nadu, India
+Government General Hospital Madurai	78.0908636	10.0480787	Government General Hospital		Madurai district	Tamil Nadu	Government General Hospital, Madurai district, Tamil Nadu, India
 Pentecostal church	78.084796	10.0435703	Pentecostal church		Madurai district	Tamil Nadu	Pentecostal church, Madurai district, Tamil Nadu, India
 Munishwarar Theatre Road	78.0893343	10.0479736	Munishwarar Theatre Road		Madurai district	Tamil Nadu	Munishwarar Theatre Road, Madurai district, Tamil Nadu, India
 Indian Bank	78.0888407	10.0467326	Indian Bank		Madurai district	Tamil Nadu	Indian Bank, Madurai district, Tamil Nadu, India
@@ -20690,7 +20689,7 @@ Atthipattan Street	80.2704816	13.0710693	Atthipattan Street	Corporation of Chenn
 Sivaprakasam Street	80.2718337	13.0711211	Sivaprakasam Street	Corporation of Chennai		Tamil Nadu	Sivaprakasam Street, Ward 81 Chintadripet, Zone 6 Triplicane, Corporation of Chennai, Tamil Nadu, India
 Anna Salai	80.2764967	13.0735595	Anna Salai	Corporation of Chennai		Tamil Nadu	Anna Salai, Ward 80 Nehru Nagar, Zone 6 Triplicane, Corporation of Chennai, Tamil Nadu, India
 Burial Ground Road	80.2762775	13.0780946	Burial Ground Road	Corporation of Chennai		Tamil Nadu	Burial Ground Road, Ward 80 Nehru Nagar, Zone 6 Triplicane, Corporation of Chennai, Tamil Nadu, India
-General Hospital Road	80.2750775	13.081547		Corporation of Chennai		Tamil Nadu	General Hospital Road, Ward 80 Nehru Nagar, Zone 6 Triplicane, Corporation of Chennai, Tamil Nadu, India
+General Hospital Road Chennai	80.2750775	13.081547		Corporation of Chennai		Tamil Nadu	General Hospital Road, Ward 80 Nehru Nagar, Zone 6 Triplicane, Corporation of Chennai, Tamil Nadu, India
 Muthuswamy Road	80.2812392	13.0819178		Corporation of Chennai		Tamil Nadu	Muthuswamy Road, Ward 80 Nehru Nagar, Zone 6 Triplicane, Corporation of Chennai, Tamil Nadu, India
 Pallavan Salai	80.2763407	13.0737982		Corporation of Chennai		Tamil Nadu	Pallavan Salai, Ward 80 Nehru Nagar, Zone 6 Triplicane, Corporation of Chennai, Tamil Nadu, India
 Periyar Bridge	80.2747267	13.0719521	Periyar Bridge	Corporation of Chennai		Tamil Nadu	Periyar Bridge, Ward 80 Nehru Nagar, Zone 6 Triplicane, Corporation of Chennai, Tamil Nadu, India
@@ -23436,7 +23435,6 @@ Onslow's Road	76.7066263	11.4056708	Onslow's Road		The Nilgiris district	Tamil N
 Main Bazaar	76.699393	11.4045223	Main Bazaar		The Nilgiris district	Tamil Nadu	Main Bazaar, The Nilgiris district, Tamil Nadu, India
 Kodappamund Canal	76.7059667	11.4082059			The Nilgiris district	Tamil Nadu	Kodappamund Canal, The Nilgiris district, Tamil Nadu, India
 Alms House Road	76.7013093	11.4088884	Alms House Road		The Nilgiris district	Tamil Nadu	Alms House Road, The Nilgiris district, Tamil Nadu, India
-Govt Arts College Road	76.7123932	11.4119417	Govt Arts College Road		The Nilgiris district	Tamil Nadu	Govt Arts College Road, The Nilgiris district, Tamil Nadu, India
 Tamilagam Road	76.7208606	11.3871436	Tamilagam Road		The Nilgiris district	Tamil Nadu	Tamilagam Road, The Nilgiris district, Tamil Nadu, India
 Mettupalayam to Bathirakaliamman Koil	76.9188383	11.3040865	Mettupalayam to Bathirakaliamman Koil		Coimbatore district	Tamil Nadu	Mettupalayam to Bathirakaliamman Koil, Coimbatore district, Tamil Nadu, India
 Periyathottam pudur road	77.0629808	11.3568507	Periyathottam pudur road		Coimbatore district	Tamil Nadu	Periyathottam pudur road, Coimbatore district, Tamil Nadu, India
@@ -26336,7 +26334,7 @@ rajaji street	77.9842495	9.8250229	rajaji street		Madurai district	Tamil Nadu	ra
 சிவகங்கை மாவட்ட சென்ட்ரல் கோ.	78.4864425	9.8516112	சிவகங்கை மாவட்ட சென்ட்ரல் கோ.		Sivagangai district	Tamil Nadu	சிவகங்கை மாவட்ட சென்ட்ரல் கோ., Sivagangai district, Tamil Nadu, India
 இசிசி வங்கி	78.4852313	9.8474534	இசிசி வங்கி		Sivagangai district	Tamil Nadu	இசிசி வங்கி, Sivagangai district, Tamil Nadu, India
 Watrap - Maharajapuram -Erichanatham- Alagapuri - Virudhunagar Road	77.8580859	9.6224152	Watrap - Maharajapuram -Erichanatham- Alagapuri - Virudhunagar Road		Virudhunagar district	Tamil Nadu	Watrap - Maharajapuram -Erichanatham- Alagapuri - Virudhunagar Road, Virudhunagar district, Tamil Nadu, India
-- Tiruchuli - Narikudi - Parthibanoor Road	77.9427851	9.5837564	- Tiruchuli - Narikudi - Parthibanoor Road		Virudhunagar district	Tamil Nadu	- Tiruchuli - Narikudi - Parthibanoor Road, Virudhunagar district, Tamil Nadu, India
+#NAME?	77.9427851	9.5837564	#NAME?		Virudhunagar district	Tamil Nadu	#NAME?
 Pullalakottai road	77.9504594	9.5951879	Pullalakottai road		Virudhunagar district	Tamil Nadu	Pullalakottai road, Virudhunagar district, Tamil Nadu, India
 Ramamoorthy Road	77.958831	9.5894556	Ramamoorthy Road		Virudhunagar district	Tamil Nadu	Ramamoorthy Road, Virudhunagar district, Tamil Nadu, India
 Vadiyan St	77.9576214	9.5839058	Vadiyan St		Virudhunagar district	Tamil Nadu	Vadiyan St, Virudhunagar district, Tamil Nadu, India
@@ -31143,9 +31141,9 @@ II A Main	77.5532428	13.0719206	II A Main		Bangalore Urban	Karnataka	II A Main, 
 9th Cross Road	77.6239699	13.0116263	9th Cross Road		Bangalore Urban	Karnataka	9th Cross Road, Bangalore Urban, Karnataka, India
 Wheeler Road Extension Cross	77.6260859	13.0052808	Wheeler Road Extension Cross		Bangalore Urban	Karnataka	Wheeler Road Extension Cross, Bangalore Urban, Karnataka, India
 Hutchins 5th Cross	77.6235107	13.0066732	Hutchins 5th Cross		Bangalore Urban	Karnataka	Hutchins 5th Cross, Bangalore Urban, Karnataka, India
-Hutchins 5th Cross "A" Street	77.6244014	13.0065582	Hutchins 5th Cross "A" Street		Bangalore Urban	Karnataka	Hutchins 5th Cross "A" Street, Bangalore Urban, Karnataka, India
-Hutchins 5th Cross "C" Street	77.6247916	13.0056244	Hutchins 5th Cross "C" Street		Bangalore Urban	Karnataka	Hutchins 5th Cross "C" Street, Bangalore Urban, Karnataka, India
-Hutchins 5th Cross "B" Street	77.6245361	13.0059824	Hutchins 5th Cross "B" Street		Bangalore Urban	Karnataka	Hutchins 5th Cross "B" Street, Bangalore Urban, Karnataka, India
+Hutchins 5th Cross A Street	77.6244014	13.0065582	Hutchins 5th Cross A Street		Bangalore Urban	Karnataka	Hutchins 5th Cross A Street, Bangalore Urban, Karnataka, India
+Hutchins 5th Cross C Street	77.6247916	13.0056244	Hutchins 5th Cross C Street		Bangalore Urban	Karnataka	Hutchins 5th Cross C Street, Bangalore Urban, Karnataka, India
+Hutchins 5th Cross B Street	77.6245361	13.0059824	Hutchins 5th Cross B Street		Bangalore Urban	Karnataka	Hutchins 5th Cross B Street, Bangalore Urban, Karnataka, India
 Muddappa	77.6333634	13.0028399	Muddappa		Bangalore Urban	Karnataka	Muddappa, Bangalore Urban, Karnataka, India
 Mariamma Koil Street	77.6316348	13.0031958	Mariamma Koil Street		Bangalore Urban	Karnataka	Mariamma Koil Street, Bangalore Urban, Karnataka, India
 B Street	77.6293065	13.00229	B Street		Bangalore Urban	Karnataka	B Street, Bangalore Urban, Karnataka, India
@@ -32851,7 +32849,7 @@ walking path	77.6318272	12.9339924	walking path		Bangalore Urban	Karnataka	walki
 Golf Avenue	77.6475017	12.9531298	Golf Avenue		Bangalore Urban	Karnataka	Golf Avenue, Bangalore Urban, Karnataka, India
 Sevice Road	77.6910342	12.9351071	Sevice Road		Bangalore Urban	Karnataka	Sevice Road, Bangalore Urban, Karnataka, India
 Sarjapur Road Exit	77.6656016	12.9205743	Sarjapur Road Exit		Bangalore Urban	Karnataka	Sarjapur Road Exit, Bangalore Urban, Karnataka, India
-6b,"Adarsh Palm Retreat "	77.6824443	12.9204266	6b,"Adarsh Palm Retreat "		Bangalore Urban	Karnataka	6b,"Adarsh Palm Retreat ", Bangalore Urban, Karnataka, India
+6b,Adarsh Palm Retreat 	77.6824443	12.9204266	6b,Adarsh Palm Retreat 		Bangalore Urban	Karnataka	6b,Adarsh Palm Retreat , Bangalore Urban, Karnataka, India
 Embassy Techvillage Rd	77.6894218	12.9334384	Embassy Techvillage Rd		Bangalore Urban	Karnataka	Embassy Techvillage Rd, Bangalore Urban, Karnataka, India
 RMZ Ecospace, Internal Rd	77.6811283	12.9261305	RMZ Ecospace, Internal Rd		Bangalore Urban	Karnataka	RMZ Ecospace, Internal Rd, Bangalore Urban, Karnataka, India
 RMZ internal road circle	77.6813313	12.9245345	RMZ internal road circle		Bangalore Urban	Karnataka	RMZ internal road circle, Bangalore Urban, Karnataka, India
@@ -32886,3 +32884,36 @@ Gopal Reddy complex	77.6540464	12.850463	Gopal Reddy complex	Gopal Reddy Buildin
 Alliance University Service Road	77.7090824	12.7300373	Alliance University Service Road		Bangalore Urban	Karnataka	Alliance University Service Road, Bangalore Urban, Karnataka, India
 Bangalore City Exit	77.4807222	12.9101142	Bangalore City Exit		Bangalore Urban	Karnataka	Bangalore City Exit, Bangalore Urban, Karnataka, India
 PSN Podium walkway	77.7305494	12.9943081	PSN Podium walkway		Bangalore Urban	Karnataka	PSN Podium walkway, Bangalore Urban, Karnataka, India
+Felicity Square Palayam	76.9484487	8.4993583			Thiruvananthapuram	Kerala	Felicity Square, Palayam, Thirvananthapuram
+Kachani	76.9948845	8.555171			Thiruvananthapuram	Kerala	kachani, Aruvikara Road, karakulam, Nedumangad, Thiruvananthapuram
+Kanjirampara	76.97725824	8.517130168			Thiruvananthapuram	Kerala	Kanjirampara, Thiruvananthapuram, Kerala
+Kumarapuram	76.9252548	8.511818906			Thiruvananthapuram	Kerala	Kumarapuram, Thiruvananthapuram, Kerala
+Nettayam	76.9902275839086	8.54034075808042			Thiruvananthapuram	Kerala	Nettayam, Thiruvananthapuram, Kerala
+Nettayam Junction	76.9895812934	8.54083254337793			Thiruvananthapuram	Kerala	Nettayam Junction, Nettayam, Thiruvananthapuram, Kerala
+Nemom	76.9993695432551	8.45789669972271			Thiruvananthapuram	Kerala	Nemom, Thiruvananthapuram, Kerala
+Nemom Railway Station	77.011399591558	8.45260978742189			Thiruvananthapuram	Kerala	Nemom Railway Station, Thiruvannthapuram, Kerala
+General Hospital Trivandrum	76.94300612564	8.4996395244496			Thiruvananthapuram	Kerala	General Hospital Trivandrum, Red Cross Road, Thiruvananthapuram, Kerala
+Kerala University Stadium	76.9511857619331	8.50785110329848			Thiruvananthapuram	Kerala	Kerala University Stadium, GV Raja Pavilion, Palayam PMG Road, University of Kerala Senate House Campus, Palayam, Thiruvananthapuram, Kerala
+Oolampara	76.9686191981152	8.52752107249265			Thiruvananthapuram	Kerala	Oolampara, Thiruvananthapuram, Kerala
+Kanakakunnu Palace Rd	76.958557968512	8.50984526535914			Thiruvananthapuram	Kerala	Kanakakunnu Palace Rd, Kanaka Nagar, Nanthancodu, Thiruvananthapuram, Kerala
+TB Junction-Hospital Jct Rd	77.0836065211459	8.40666585709024			Thiruvananthapuram	Kerala	TB Junction-Hospital Jct Rd, Neyyattinkara, Kerala
+Vazhimukku Balaramapuram	77.0525163673919	8.41989925911494			Thiruvananthapuram	Kerala	Vazhimukku, Balaramapuram - Poovar Rd, Thadathilkulam, Kanjiramkulam, Athiyannur, Kerala
+Kariyam	76.9225085745086	8.55821544153615			Thiruvananthapuram	Kerala	Kariyam, Thiruvananthapuram, Kerala
+Karimanal	76.887190738424	8.52544855092809			Thiruvananthapuram	Kerala	Karimanal, Kulathoor, Thiruvananthapuram, Kerala
+Russelpuram	77.0578561049632	8.43924152519081			Thiruvananthapuram	Kerala	Russelpuram, Balaramapuram, Kerala
+Kannettumukku junction	76.9612247236053	8.49145992769521			Thiruvananthapuram	Kerala	Kannettumukku junction, Thycaud, Thiruvananthapuram, Kerala 
+Government Arts College Thycaud	76.9554861087879	8.49346615884438			Thiruvananthapuram	Kerala	Government Arts College, Gandhi Bhavan Rd, Housing Board, Thycaud, Thiruvananthapuram, Kerala 
+Pulimoodu 	76.9491709604807	8.49263161314003			Thiruvananthapuram	Kerala	Pulimoodu, Thiruvananthapuram, Kerala
+Maruthankuzhi	76.9926355754165	8.53154685151144			Thiruvananthapuram	Kerala	Maruthankuzhi, Thiruvananthapuram, Kerala 
+Karakonam	77.1686264854327	8.39061943539995			Thiruvananthapuram	Kerala	Karakonam, Parassala, Kerala 
+Neduvanvila	77.1640865742397	8.35327028337276			Thiruvananthapuram	Kerala	Neduvanvila Junction, Neduvanvila, Parassala, Kerala
+Vellarada	77.1956950823172	8.44971694244034			Thiruvananthapuram	Kerala	Vellarada, Kerala
+Aruviyodu	77.1584053514085	8.4196190466161			Thiruvananthapuram	Kerala	Aruviyodu, Kerala
+Kollayil	77.1376586643045	8.40317255202501			Thiruvananthapuram	Kerala	Kollayil, Kerala
+Dhanuvachapuram	77.1284352823155	8.38398559777209			Thiruvananthapuram	Kerala	Dhanuvachapuram, Kerala
+Kottamom	77.1340915382007	8.3733830383848			Thiruvananthapuram	Kerala	Kottamom, Kerala
+Ayira	77.1341436864788	8.3358461974722			Thiruvananthapuram	Kerala	Ayira, Kerala
+Amaravila	77.105364752416	8.38852198855142			Thiruvananthapuram	Kerala	Amaravila, Kerala
+College of Engineering Trivandrum (CET)	76.906331116146	8.54586048209969			Thiruvananthapuram	Kerala	College of Engineering Trivandrum (CET), Engineering College, Sreekaryam - Kulathoor Rd, P.O, Sreekariyam, Thiruvananthapuram, Kerala 
+Beemapally	76.9398234413224	8.45139354803287			Thiruvananthapuram	Kerala	Beemapally, Thiruvananthapuram, Kerala
+Valiyathura	76.9275552380245	8.46462083222495			Thiruvananthapuram	Kerala	Valiyathura, Thiruvananthapuram, Kerala

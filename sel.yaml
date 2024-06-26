@@ -3,15 +3,19 @@ version: '3.8'
 services:
   selenium-chrome:
     image: selenium/standalone-chrome:latest
+    environment:
+      - SE_NODE_OVERRIDE_MAX_SESSIONS= true
+      - SE_NODE_MAX_SESSIONS= 4
     ports:
       - "4444:4444"
     deploy:
-      replicas: 1
       placement:
         constraints:
           - node.role == manager
     networks:
       - netv3
+    volumes:
+      - /dev/shm:/dev/shm
 networks:
   netv3:
     external: true

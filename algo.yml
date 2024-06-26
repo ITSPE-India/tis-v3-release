@@ -4,10 +4,12 @@ services:
       image: algorithms-pt:latest
       environment:
         - TZ=Asia/Kolkata
+      ports:
+        - "50054:50053"
       volumes:
               - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
-              - ./tis-drive/config/algorithms_pt:/itspe-configs
               - ./tis-drive/logs/algorithms_pt:/itspe-logs
+              - ./tis-drive/config/algorithms_pt/adapters/config.ini:/itspe-configs/adapters/config.ini
               - ./tis-drive/supervisor/algorithms_pt/supervisor.conf:/etc/supervisor.conf
       extra_hosts:
         - "tis_database:172.16.114.218"

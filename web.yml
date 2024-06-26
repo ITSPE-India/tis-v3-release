@@ -12,8 +12,8 @@ services:
       - "1443:1443"
     volumes:
       - ./tis-drive/data/tis_neptune/www:/var/www/html:rw
-      - ./tis-drive/config/tis_neptune/gui/config.php:/var/www/html/neptune/gui/utils/config.php
-      - ./tis-drive/config/tis_neptune/gui/pt/config.php:/var/www/html/neptune/gui/utils/pt/config.php
+        #      - ./tis-drive/config/tis_neptune/gui/config.php:/var/www/html/neptune/gui/utils/config.php
+        #      - ./tis-drive/config/tis_neptune/gui/pt/config.php:/var/www/html/neptune/gui/utils/pt/config.php
       - ./tis-drive/config/tis_neptune/php/php.ini:/usr/local/etc/php/php.ini
       - ./tis-drive/config/tis_neptune/ssl:/etc/apache2/ssl
       - ./tis-drive/config/tis_neptune/vhosts:/etc/apache2/sites-enabled

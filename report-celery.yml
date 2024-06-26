@@ -1,0 +1,60 @@
+version: "3.9"
+
+services:
+
+  pt-reports-worker:
+    image: pt-reports:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+      - /home/itspe/tis/tis-drive/config/pt_reports/adapters/config.ini:/itspe-configs/adapters/config.ini
+      - /home/itspe/tis/tis-drive/logs/pt_reports:/itspe-logs
+        #command: ["sleep","10000000000"]
+    command: ["celery", "-A", "celery_worker", "worker", "--loglevel=info", "--concurrency=1"]
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.16.67.76"
+    deploy:
+      replicas: 1
+
+  pt-reports-beat:
+    image: pt-reports:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+      - /home/itspe/tis/tis-drive/config/pt_reports/adapters/config.ini:/itspe-configs/adapters/config.ini
+      - /home/itspe/tis/tis-drive/logs/pt_reports:/itspe-logs
+    command: ["celery", "-A", "celery_beat_scheduler", "beat", "--loglevel=info"]
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.16.67.76"
+    deploy:
+      replicas: 1
+
+
+  pt-reports-flower:
+    image: pt-reports:latest
+    ports:
+         - 5555:5555
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+      - /home/itspe/tis/tis-drive/config/pt_reports/adapters/config.ini:/itspe-configs/adapters/config.ini
+      - /home/itspe/tis/tis-drive/logs/pt_reports:/itspe-logs
+    command: ["celery", "-A", "celery_worker","flower"]
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.16.67.76"
+    deploy:
+      replicas: 1
+
+
+networks:
+  netv3:
+    external: true
