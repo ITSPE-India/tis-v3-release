@@ -6,7 +6,7 @@ on:
 jobs:
 
   build:
-    name: Build
+    name: release
     runs-on: self-hosted
     steps:
     - name: executing remote ssh commands using password
@@ -16,4 +16,9 @@ jobs:
         username: ${{ secrets.USERNAME }}
         key: ${{ secrets.KEY }}
         port: ${{ secrets.PORT }}
-        script: whoami
+        script: |
+              docker stack rm tis
+              sleep 6
+              cd /home/itspe/tis
+              git pull origin  pt-sand
+              docker stack deploy -c /home/itspe/tis/tis.yml tis
