@@ -27,4 +27,6 @@ jobs:
               git stash
               git pull origin {{ env.neptune-branch }}
               git stash pop --index
-              docker stack deploy -c /home/itspe/tis/tis.yml tis
+              docker stack deploy --with-registry-auth  -c /home/itspe/tis/tis.yml tis
+              docker stack deploy  --with-registry-auth -c /home/itspe/atis/atis.yml atis
+              sleep 5
