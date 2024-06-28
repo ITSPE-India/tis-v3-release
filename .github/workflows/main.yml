@@ -19,13 +19,11 @@ jobs:
         key: ${{ secrets.KEY }}
         port: ${{ secrets.PORT }}
         script: |
-              docker stack rm tis
-              sleep 6
               cd /home/itspe/tis
               git pull origin  pt-sand
               cd /home/itspe/tis/tis-drive/data/tis_neptune/www/neptune/
               git stash
-              git pull origin {{ env.neptune-branch }}
+              git pull origin v2.27.0
               git stash pop --index
               docker stack deploy --with-registry-auth  -c /home/itspe/tis/tis.yml tis
               docker stack deploy  --with-registry-auth -c /home/itspe/atis/atis.yml atis
