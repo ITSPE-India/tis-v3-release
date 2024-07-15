@@ -2,7 +2,7 @@ version: "3.9"
 services:
 
   pluto:
-     image: release.itspe.co.in/pluto:v2.31.0.1
+     image: release.itspe.co.in/pluto:v2.32.0.0
      ports:
         - 8094:8080
      volumes:

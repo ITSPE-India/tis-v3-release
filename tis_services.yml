@@ -66,6 +66,18 @@ services:
     networks:
       - netv3
 
+  rqlite:
+    image: rqlite/rqlite:latest
+    command: ["-http-addr", "0.0.0.0:4001", "-raft-addr", "0.0.0.0:4002"]
+    ports:
+      - "4001:4001"
+      - "4002:4002"
+    volumes:
+      - ./tis-drive/data/rqlite:/rqlite/file/data
+    networks:
+      - netv3
+
+
 
 networks:
   netv3:
