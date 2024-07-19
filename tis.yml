@@ -58,7 +58,7 @@ services:
       - "tis_database:172.16.67.76"
 
   neptune_api:
-    image: release.itspe.co.in/neptune-api:v2.32.0.0
+    image: release.itspe.co.in/neptune-api:v2.32.1.2
     environment:
       - TZ=Asia/Kolkata
     ports:
@@ -101,7 +101,7 @@ services:
       - netv3
 
   api:
-    image:  release.itspe.co.in/tis-api:v3.32.0.0
+    image:  release.itspe.co.in/tis-api:v3.32.0.3
     environment:
       - TZ=Asia/Kolkata
     volumes:
@@ -140,8 +140,7 @@ services:
       replicas: 1
 
   service_api:
-    #image: 172.20.1.110:5000/services-api:v2.19.0.0
-    image: services-api
+    image: release.itspe.co.in/services-api:v2.28.0.1
     environment:
       - TZ=Asia/Kolkata
     ports:
@@ -162,7 +161,7 @@ services:
 
 
   gps_listner:
-    image: tis-gps-listner:latest
+    image: release.itspe.co.in/tis-gps-listener:v2.28.0.1 
     environment:
       - TZ=Asia/Kolkata
     ports:

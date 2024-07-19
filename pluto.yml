@@ -8,6 +8,7 @@ services:
      volumes:
         - /home/itspe/tis/tis-drive/config/pluto/config.ini:/app/config.ini
         - /home/itspe/tis/tis-drive/data/pluto:/app/data
+        - /home/itspe/tis/tis-drive/logs/pluto/error.log:/app/error.log
      extra_hosts:
       - "tis_database:172.16.67.76"
      networks:
