@@ -4,7 +4,7 @@ version: "3.9"
 services:
 
   app:
-    image: release.itspe.co.in/tis-hhvm:v3.32.0.0
+    image: release.itspe.co.in/tis-hhvm:v3.33.0.0
     environment:
       - TZ=Asia/Kolkata
     volumes:
@@ -58,7 +58,7 @@ services:
       - "tis_database:172.16.67.76"
 
   neptune_api:
-    image: release.itspe.co.in/neptune-api:v2.32.1.2
+    image: release.itspe.co.in/neptune-api:v2.33.0.0
     environment:
       - TZ=Asia/Kolkata
     ports:
