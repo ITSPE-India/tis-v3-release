@@ -1,0 +1,83 @@
+version: "3.9"
+services:
+
+
+  beat:
+    image: release.itspe.co.in/platform-algo-container:v3.47.0.0
+    command: ["celery","-A","itspe_adapters.home.beat_patrol.celery_beat_scheduler","beat","--loglevel=info"]
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+      - ./tis-drive/config/tis_platform:/itspe-configs
+      - ./tis-drive/logs/tis_platform:/itspe-logs
+        #- ./tis-drive/cache/tis_platform:/tis-sqlite-cache
+      - ./tis-drive/uploads:/uploads
+      - ./tis-drive/backup:/backup
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.16.67.76"
+    deploy:
+      replicas: 1
+
+  edit_beat_dynamic:
+    image: release.itspe.co.in/platform-algo-container:v3.47.0.0
+    command: ["celery","-A","itspe_adapters.home.beat_patrol.celery_worker","worker","--loglevel=info","--queues=edit_beat_dynamic"]
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+      - ./tis-drive/config/tis_platform:/itspe-configs
+      - ./tis-drive/logs/tis_platform:/itspe-logs
+        #- ./tis-drive/cache/tis_platform:/tis-sqlite-cache
+      - ./tis-drive/uploads:/uploads
+      - ./tis-drive/backup:/backup
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.16.67.76"
+    deploy:
+      replicas: 1
+
+  add_beat_dynamic:
+    image: release.itspe.co.in/platform-algo-container:v3.47.0.0
+    command: ["celery","-A","itspe_adapters.home.beat_patrol.celery_worker","worker","--loglevel=info","--queues=add_beat_dynamic"]
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+      - ./tis-drive/config/tis_platform:/itspe-configs
+      - ./tis-drive/logs/tis_platform:/itspe-logs
+        #- ./tis-drive/cache/tis_platform:/tis-sqlite-cache
+      - ./tis-drive/uploads:/uploads
+      - ./tis-drive/backup:/backup
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.16.67.76"
+    deploy:
+      replicas: 1
+
+  beat_duty:
+    image: release.itspe.co.in/platform-algo-container:v3.47.0.0
+    command: ["celery","-A","itspe_adapters.home.beat_patrol.celery_worker","worker","--loglevel=info","--queues=beat_duty"]
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+      - ./tis-drive/config/tis_platform:/itspe-configs
+      - ./tis-drive/logs/tis_platform:/itspe-logs
+        #- ./tis-drive/cache/tis_platform:/tis-sqlite-cache
+      - ./tis-drive/uploads:/uploads
+      - ./tis-drive/backup:/backup
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:172.16.67.76"
+    deploy:
+      replicas: 1
+
+networks:
+  netv3:
+    external: true

@@ -1,0 +1,76 @@
+version: "3.9"
+services:
+
+ api:
+    image: release.itspe.co.in/sumo-api
+    environment:
+      - TZ=Asia/Kolkata
+    ports:
+       - 8002:8000
+    command: ["/usr/local/bin/sumo-api-web"]
+    volumes:
+       - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+       - ./tis-drive/logs/sumo-api:/itspe-logs
+       - ./tis-drive/config/sumo-api/config.ini:/itspe-configs/config.ini
+       - ./tis-drive/cache/sumo-api:/opt
+       - ./tis-drive/uploads:/uploads
+    extra_hosts:
+      - "tis_database:164.52.223.59"
+
+    networks:
+      - netv3
+
+
+ beat:
+   image: release.itspe.co.in/sumo-api
+   environment:
+     - TZ=Asia/Kolkata
+     - PYTHONPATH=/usr/local/lib/python3.9/site-packages
+   command: ["celery","-A","celery_worker","beat","--loglevel=info"]
+   volumes:
+       - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+       - ./tis-drive/logs/sumo-api:/itspe-logs
+       - ./tis-drive/config/sumo-api/config.ini:/itspe-configs/config.ini
+       - ./tis-drive/cache/sumo-api:/opt
+       - ./tis-drive/uploads:/uploads
+   extra_hosts:
+      - "tis_database:164.52.223.59"
+    # logging:
+    #     driver: loki
+    #     options:
+    #       loki-url: http://139.5.189.239:3100/loki/api/v1/push
+    #       loki-retries: "5"
+    #       loki-batch-size: "400"
+    #       loki-external-labels: "servicename=int-predex-api"
+   networks:
+      - netv3
+
+
+ predex_worker:
+   image: release.itspe.co.in/sumo-api
+   environment:
+     - TZ=Asia/Kolkata
+     - PYTHONPATH=/usr/local/lib/python3.9/site-packages
+   command: ["celery","-A","celery_worker","worker","--loglevel=info"]
+   volumes:
+       - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+       - ./tis-drive/logs/sumo-api:/itspe-logs
+       - ./tis-drive/config/sumo-api/config.ini:/itspe-configs/config.ini
+       - ./tis-drive/cache/sumo-api:/opt
+       - ./tis-drive/uploads:/uploads
+   extra_hosts:
+      - "tis_database:164.52.223.59"
+    # logging:
+    #     driver: loki
+    #     options:
+    #       loki-url: http://139.5.189.239:3100/loki/api/v1/push
+    #       loki-retries: "5"
+    #       loki-batch-size: "400"
+    #       loki-external-labels: "servicename=int-predex-api"
+   networks:
+      - netv3
+
+
+networks:
+  netv3:
+    external: true

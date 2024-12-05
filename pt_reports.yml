@@ -1,0 +1,48 @@
+version: "3.9"
+
+services:
+
+  api:
+    image: release.itspe.co.in/pt-reports:v2.48.0.0
+    environment:
+      - TZ=Asia/Kolkata
+    ports:
+      - 8008:8000
+    volumes:
+      - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+      - /home/itspe/tis/tis-drive/config/pt_reports/adapters/config.ini:/itspe-configs/adapters/config.ini
+      - /home/itspe/tis/tis-drive/logs/pt_reports:/itspe-logs
+      - /home/itspe/tis/tis-drive/uploads:/uploads
+
+    command: ["/usr/local/bin/itspe-fast-api"]
+        #command: ["/usr/local/bin/itspe-fast-api"]
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:139.5.190.63"
+    deploy:
+      replicas: 1
+
+   
+  worker:
+    image: release.itspe.co.in/pt-reports:v2.48.0.0
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
+      - /home/itspe/tis/tis-drive/config/pt_reports/adapters/config.ini:/itspe-configs/adapters/config.ini
+      - /home/itspe/tis/tis-drive/logs/pt_reports:/itspe-logs
+      - /home/itspe/tis/tis-drive/uploads:/uploads
+    command: ["env", "PYTHONPATH=/usr/local/lib/python3.12/site-packages", "celery", "-A", "algorithms_pt.master_data_uploader.worker_files.cel_worker", "worker", "--loglevel=info"]
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:139.5.190.63"
+    deploy:
+      replicas: 1
+
+
+
+networks:
+  netv3:
+    external: true

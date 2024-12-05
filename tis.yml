@@ -4,7 +4,7 @@ version: "3.9"
 services:
 
   app:
-    image: release.itspe.co.in/tis-hhvm:v3.33.0.0
+    image: release.itspe.co.in/tis-hhvm:latest
     environment:
       - TZ=Asia/Kolkata
     volumes:
@@ -34,7 +34,7 @@ services:
 
 
   web:
-    image: neptune-webserver:latest
+    image: release.itspe.co.in/neptune-webserver:test
     ports:
       - "81:81"
       - "25:25"
@@ -58,12 +58,11 @@ services:
       - "tis_database:172.16.67.76"
 
   neptune_api:
-    image: release.itspe.co.in/neptune-api:v2.33.0.0
+    image: release.itspe.co.in/neptune-api:v2.52.0.0
     environment:
       - TZ=Asia/Kolkata
     ports:
-      - "8000:8000"
-      - "8001:8001"
+      - "8003:8000"
       - "9000:9000"
     volumes:
       - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
@@ -90,18 +89,8 @@ services:
     deploy:
       replicas: 1
 
-  place-finder:
-     image: place-finder-api
-     ports:
-        - 8082:8080
-     volumes:
-        - ./tis-drive/config/placefinder/config.json:/home/osm_place_finder/config.json
-        - ./tis-drive/config/placefinder/osm_names.tsv:/home/osm_place_finder/osm_names.tsv
-     networks:
-      - netv3
-
   api:
-    image:  release.itspe.co.in/tis-api:v3.32.0.3
+    image:  release.itspe.co.in/tis-api:v3.51.0.0
     environment:
       - TZ=Asia/Kolkata
     volumes:
@@ -111,9 +100,17 @@ services:
       - ./tis-drive/cache/tis_api:/cache
       - ./tis-drive/uploads:/uploads
       - ./tis-drive/supervisor/tis_api/supervisor.conf:/etc/supervisor.conf
+      - /home/itspe/tis/tis-drive/data/health-check/tis_api/helth-check.py:/opt/helth-check.py
     ports:
        - "7000:7000"
        - "50051:50051"
+    healthcheck:
+     test: "python3 /opt/helth-check.py"
+     interval: 10s
+     timeout: 30s
+     retries: 2
+     start_period: 5s
+
     networks:
       - netv3
     extra_hosts:
@@ -121,7 +118,7 @@ services:
 
 
   platform:
-    image: platform-algo-container:latest
+    image: release.itspe.co.in/platform-algo-container:v3.51.0.0
     environment:
       - TZ=Asia/Kolkata
     volumes:
@@ -140,7 +137,7 @@ services:
       replicas: 1
 
   service_api:
-    image: release.itspe.co.in/services-api:v2.28.0.1
+    image: release.itspe.co.in/services-api:v2.42.0.1
     environment:
       - TZ=Asia/Kolkata
     ports:
@@ -161,7 +158,7 @@ services:
 
 
   gps_listner:
-    image: release.itspe.co.in/tis-gps-listener:v2.28.0.1 
+    image: release.itspe.co.in/tis-gps-listener:v2.50.0.0 
     environment:
       - TZ=Asia/Kolkata
     ports:
@@ -175,23 +172,6 @@ services:
       - "tis_database:172.16.67.76"
     deploy:
       replicas: 1
-
-  incident_model:
-    image: sumo-api
-    environment:
-      - TZ=Asia/Kolkata
-    ports:
-       - 8002:8002
-    volumes:
-       - /home/itspe/tis/tis-drive/config/itspe_logger:/usr/local/lib/python3.9/site-packages/itspelogger/config
-       - ./tis-drive/logs/sumo-api:/itspe-logs
-       - ./tis-drive/supervisor/sumo-api/supervisor.conf:/etc/supervisor.conf
-       - ./tis-drive/config/sumo-api/config.ini:/itspe-configs/config.ini
-       - ./tis-drive/cache/sumo-api/sumo_api.db:/opt/sumo_api.db
-       - ./tis-drive/uploads:/uploads
-    extra_hosts:
-      - "tis_database:172.16.67.76"
-      - "psql_database:172.16.67.76"
 
 configs:
   neptune-api-config:

@@ -78,6 +78,21 @@ services:
       - netv3
 
 
+  health:
+    image: release.itspe.co.in/tis-services-health
+    environment:
+      - CITY=SAND
+      - PROJECT=PT
+      - MQTT_URL=tcp://172.16.67.76:1883
+      - RQLITE_URL=http://172.16.67.76:4001
+      #- REDIS_ADDRESS=<redis-ip>:6379
+      - REDIS_ADDRESS=172.16.67.76:6000,172.16.67.76:6001,172.16.67.76:6002
+      - REDIS_CLUSTER_ENABLE=true
+      - REDIS_PASSWORD=
+      - ONCALL_URL=http://grafana.itspe.co.in:8080/alerts/
+    networks:
+      - netv3
+
 
 networks:
   netv3:

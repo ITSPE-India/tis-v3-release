@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+
+  fast_api:
+    image: itspe-fast
+    command: ["/bin/sh", "-c", "/usr/local/bin/fast_api 2>&1 | tee -a /itspe-logs/api.log"]
+    ports:
+      - 8005:8000
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+       - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+       - ./tis-drive/logs/itspe-fast:/itspe-logs
+       - ./tis-drive/config/itspe-fast/config.ini:/itspe-configs/config.ini
+       - ./tis-drive/uploads:/uploads
+
+    extra_hosts:
+      - "tis_database:172.16.67.76"
+
+    networks:
+      - netv3
+
+networks:
+  netv3:
+    external: true
