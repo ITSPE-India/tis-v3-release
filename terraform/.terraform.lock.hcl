@@ -3,7 +3,7 @@
 
 provider "registry.terraform.io/bpg/proxmox" {
   version     = "0.83.0"
-  constraints = "~> 0.66"
+  constraints = "0.83.0"
   hashes = [
     "h1:zLWNxKUwarsgb2SKUX/0ykKveXl8MuO4snueCqf37Wo=",
     "zh:0d05a9c8fc540b8866d8923d31b99d2541ef218072c865fbf37699037119eb41",
