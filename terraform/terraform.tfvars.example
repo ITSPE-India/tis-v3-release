@@ -1,0 +1,23 @@
+# vm1
+vm1_name   = "test-ubuntu1"
+vm1_node_name = "cepl-proxmox-server2"
+vm1_ip = "192.168.1.10"
+vm1_gateway = "192.168.1.1"
+vm1_username = "ubuntu"
+vm1_password = "itspe"
+vm1_dns = ["8.8.8.8","1.1.1.1"]
+vm1_datastore_id =  "sdc-storage"
+vm1_cpu_core = 2
+vm1_memory = 2048
+
+#vm2
+vm2_name   = "test-ubuntu2"
+vm2_node_name = "cepl-proxmox-server2"
+vm2_ip = "192.168.1.12"
+vm2_gateway = "192.168.1.1"
+vm2_username = "ubuntu"
+vm2_password = "itspe"
+vm2_dns = ["8.8.8.8","1.1.1.1"]
+vm2_datastore_id =  "sdc-storage"
+vm2_cpu_core = 2
+vm2_memory = 2048

@@ -1,80 +1,53 @@
-terraform {
-  required_providers {
-    proxmox = {
-      source = "bpg/proxmox"
-      version = "0.83.0"
-    }
+# VM1
+module "vm1" {
+  source = "./modules/vm"
+  providers = {
+    proxmox = proxmox
   }
+
+  name                = var.vm1_name
+  node_name           = var.vm1_node_name
+  ip_address          = var.vm1_ip
+  gateway             = var.vm1_gateway
+  username            = var.vm1_username
+  password            = var.vm1_password
+  dns_servers         = var.vm1_dns
+  vendor_data_file_id = proxmox_virtual_environment_file.cloud_config.id
+  datastore_id        = var.vm1_datastore_id
+  import_from         = proxmox_virtual_environment_download_file.ubuntu_cloud_image.id
+  cpu_cores           = var.vm1_cpu_core
+  memory              = var.vm1_memory
+
+  depends_on = [
+    proxmox_virtual_environment_download_file.ubuntu_cloud_image,
+    proxmox_virtual_environment_file.cloud_config
+  ]
 }
 
-provider "proxmox" {
-  endpoint = "https://192.168.1.5:8006"
-  api_token = "root@pam!itspe=0e9ee126-21e5-478d-979d-4b21490fb026"
-  insecure = true
-  ssh {
-    agent    = true
-    username = "root"
-    password = "itspe@123"
-  }
-}
-
-resource "proxmox_virtual_environment_vm" "test_vm" {
-  name      = "test-ubuntu"
-  node_name = "cepl-proxmox-server2"
-
-  agent {
-    # read 'Qemu guest agent' section, change to true only when ready
-    enabled = true
+# VM2
+module "vm2" {
+  source = "./modules/vm"
+  providers = {
+    proxmox = proxmox
   }
 
+  name                = var.vm2_name
+  node_name           = var.vm2_node_name
+  ip_address          = var.vm2_ip
+  gateway             = var.vm2_gateway
+  username            = var.vm2_username
+  password            = var.vm2_password
+  dns_servers         = var.vm2_dns
+  vendor_data_file_id = proxmox_virtual_environment_file.cloud_config.id
+  datastore_id        = var.vm2_datastore_id
+  import_from         = proxmox_virtual_environment_download_file.ubuntu_cloud_image.id
+  cpu_cores           = var.vm2_cpu_core
+  memory              = var.vm2_memory
 
-
-  #should be true if qemu agent is not installed / enabled on the VM
-  #stop_on_destroy = true
-
-  initialization {
-    ip_config {
-      ipv4 {
-        address = "192.168.1.10/24"
-        gateway = "192.168.1.1"
-      }
-    }
-
-    user_account {
-      username = "ubuntu"
-      password = "itspe"
-    }
-
-    dns {
-      servers = ["8.8.8.8", "1.1.1.1"]
-    }
-
-    vendor_data_file_id = proxmox_virtual_environment_file.cloud_config.id
-  }
-
-  disk {
-    datastore_id = "sdc-storage"
-    import_from  = proxmox_virtual_environment_download_file.ubuntu_cloud_image.id
-    interface    = "virtio0"
-    iothread     = true
-    discard      = "on"
-    size         = 20
-  }
-
-  network_device {
-    bridge = "vmbr0"
-  }
-
-  cpu {
-    cores        = 2
-    type         = "x86-64-v2-AES"  # recommended for modern CPUs
-  }
-
-  memory {
-    dedicated = 2048
-    floating  = 2048 # set equal to dedicated to enable ballooning
-  }
-
+  depends_on = [
+    proxmox_virtual_environment_download_file.ubuntu_cloud_image,
+    proxmox_virtual_environment_file.cloud_config
+  ]
 }
 
 resource "proxmox_virtual_environment_download_file" "ubuntu_cloud_image" {
