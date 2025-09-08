@@ -1,0 +1,156 @@
+---
+- name: Install and configure MicroK8s cluster
+  hosts: all
+  become: yes
+  tags: install
+  vars_files:
+    - ../group_vars/all.yml
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+      when: ansible_os_family == "Debian"
+
+    - name: Install snapd
+      apt:
+        name: snapd
+        state: present
+
+    - name: Install MicroK8s
+      snap:
+        name: microk8s
+        classic: yes
+        channel: "{{ microk8s_version }}"
+      register: microk8s_install
+      retries: 3
+      delay: 5
+      until: microk8s_install is success
+
+    - name: Add ubuntu user to microk8s group
+      user:
+        name: "{{ ansible_user }}"
+        groups: microk8s
+        append: yes
+
+    - name: Ensure MicroK8s is running
+      command: microk8s status --wait-ready
+      changed_when: false
+      retries: 5
+      delay: 10
+      register: microk8s_status
+      until: microk8s_status.rc == 0
+
+    - name: Install kubectl
+      snap:
+        name: kubectl
+        classic: yes
+        state: present
+      when: inventory_hostname == 'master1'
+
+    - name: Get MicroK8s kubeconfig
+      command: microk8s config
+      register: microk8s_kubeconfig
+
+    - name: Create .kube directory for cepl user
+      file:
+        path: "/home/{{ ansible_user }}/.kube"
+        state: directory
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: '0700'
+
+    - name: Write kubeconfig to ~/.kube/config
+      copy:
+        content: "{{ microk8s_kubeconfig.stdout }}"
+        dest: "/home/{{ ansible_user }}/.kube/config"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: '0600'
+
+    - name: Install k9s
+      snap:
+        name: k9s
+        classic: yes
+        state: present
+      when: inventory_hostname == 'master1'
+    - name: Create symlink for k9s if not already present
+      file:
+        src: /snap/k9s/155/bin/k9s
+        dest: /snap/bin/k9s
+        state: link
+        force: yes
+      become: true
+      when: inventory_hostname == groups['masters'][0]
+
+
+- name: Configure MicroK8s master nodes
+  hosts: masters
+  become: yes
+  tags: master_join
+  vars_files:
+    - ../group_vars/all.yml
+  tasks:
+    - name: Enable MicroK8s HA and addons
+      command: microk8s enable ha-cluster dns dashboard rbac
+      when: inventory_hostname == groups['masters'][0]
+      changed_when: true
+      run_once: true
+  
+    - name: Generate join command for additional master nodes
+      command: microk8s add-node
+      register: join_command
+      when: inventory_hostname == groups['masters'][0]
+      run_once: true
+  
+    - name: Extract join token for masters
+      set_fact:
+        master_join_token: "{{ join_command.stdout | regex_search('microk8s join\\s+\\S+:\\d+/\\S+/\\S+') }}"
+      delegate_to: "{{ groups['masters'][0] }}"
+      run_once: true
+  
+    - name: Share master join token with other hosts
+      set_fact:
+        master_join_token: "{{ hostvars[groups['masters'][0]]['master_join_token'] }}"
+      when: inventory_hostname != groups['masters'][0]
+  
+    - name: Check if master node is already part of the cluster
+      command: microk8s kubectl get nodes -o name
+      register: existing_nodes
+      failed_when: false
+      changed_when: false
+      when: inventory_hostname != groups['masters'][0]
+  
+    - name: Set fact whether master is already joined
+      set_fact:
+        already_joined: "{{ existing_nodes.stdout is search(inventory_hostname) }}"
+      when: inventory_hostname != groups['masters'][0]
+  
+    - name: Join additional master nodes to the cluster
+      command: "{{ master_join_token }}"
+      when:
+        - inventory_hostname != groups['masters'][0]
+        - not already_joined
+      changed_when: true
+
+
+- name: Configure MicroK8s worker nodes
+  hosts: workers
+  become: yes
+  serial: 1  # run one worker at a time
+  tags: worker_join
+  vars_files:
+    - ../group_vars/all.yml
+
+  tasks:
+    - name: Generate join command for this worker node
+      command: microk8s add-node
+      register: join_command
+      delegate_to: "{{ groups['masters'][0] }}"
+
+    - name: Extract worker join token for this host
+      set_fact:
+        worker_join_token: "{{ join_command.stdout | regex_search('microk8s join\\s+\\S+:\\d+/\\S+/\\S+') + ' --worker' }}"
+
+    - name: Join this worker node to the cluster
+      command: "{{ worker_join_token }}"
+      changed_when: true

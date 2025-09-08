@@ -1,0 +1,4 @@
+---
+ansible_user: cepl
+ansible_ssh_pass: cepl123
+microk8s_version: "1.34/stable"
