@@ -1,22 +1,23 @@
-# VM1
-module "vm1" {
+# master1
+module "master1" {
   source = "./modules/vm"
   providers = {
     proxmox = proxmox
   }
 
-  name                = var.vm1_name
-  node_name           = var.vm1_node_name
-  ip_address          = var.vm1_ip
-  gateway             = var.vm1_gateway
-  username            = var.vm1_username
-  password            = var.vm1_password
-  dns_servers         = var.vm1_dns
+  name                = var.master1_name
+  node_name           = var.master1_node_name
+  ip_address          = var.master1_ip
+  gateway             = var.master1_gateway
+  username            = var.master1_username
+  password            = var.master1_password
+  dns_servers         = var.master1_dns
   vendor_data_file_id = proxmox_virtual_environment_file.cloud_config.id
-  datastore_id        = var.vm1_datastore_id
+  datastore_id        = var.master1_datastore_id
   import_from         = proxmox_virtual_environment_download_file.ubuntu_cloud_image.id
-  cpu_cores           = var.vm1_cpu_core
-  memory              = var.vm1_memory
+  cpu_cores           = var.master1_cpu_core
+  memory              = var.master1_memory
+  disk_size           = var.master1_storage
 
   depends_on = [
     proxmox_virtual_environment_download_file.ubuntu_cloud_image,
@@ -24,31 +25,89 @@ module "vm1" {
   ]
 }
 
-# VM2
-module "vm2" {
+# master2
+module "master2" {
   source = "./modules/vm"
   providers = {
     proxmox = proxmox
   }
 
-  name                = var.vm2_name
-  node_name           = var.vm2_node_name
-  ip_address          = var.vm2_ip
-  gateway             = var.vm2_gateway
-  username            = var.vm2_username
-  password            = var.vm2_password
-  dns_servers         = var.vm2_dns
+  name                = var.master2_name
+  node_name           = var.master2_node_name
+  ip_address          = var.master2_ip
+  gateway             = var.master2_gateway
+  username            = var.master2_username
+  password            = var.master2_password
+  dns_servers         = var.master2_dns
   vendor_data_file_id = proxmox_virtual_environment_file.cloud_config.id
-  datastore_id        = var.vm2_datastore_id
+  datastore_id        = var.master2_datastore_id
   import_from         = proxmox_virtual_environment_download_file.ubuntu_cloud_image.id
-  cpu_cores           = var.vm2_cpu_core
-  memory              = var.vm2_memory
+  cpu_cores           = var.master2_cpu_core
+  memory              = var.master2_memory
+  disk_size           = var.master2_storage
 
   depends_on = [
     proxmox_virtual_environment_download_file.ubuntu_cloud_image,
     proxmox_virtual_environment_file.cloud_config
   ]
 }
+
+
+# worker1
+module "worker1" {
+  source = "./modules/vm"
+  providers = {
+    proxmox = proxmox
+  }
+
+  name                = var.worker1_name
+  node_name           = var.worker1_node_name
+  ip_address          = var.worker1_ip
+  gateway             = var.worker1_gateway
+  username            = var.worker1_username
+  password            = var.worker1_password
+  dns_servers         = var.worker1_dns
+  vendor_data_file_id = proxmox_virtual_environment_file.cloud_config.id
+  datastore_id        = var.worker1_datastore_id
+  import_from         = proxmox_virtual_environment_download_file.ubuntu_cloud_image.id
+  cpu_cores           = var.worker1_cpu_core
+  memory              = var.worker1_memory
+  disk_size           = var.worker1_storage
+
+  depends_on = [
+    proxmox_virtual_environment_download_file.ubuntu_cloud_image,
+    proxmox_virtual_environment_file.cloud_config
+  ]
+}
+
+# worker2
+module "worker2" {
+  source = "./modules/vm"
+  providers = {
+    proxmox = proxmox
+  }
+
+  name                = var.worker2_name
+  node_name           = var.worker2_node_name
+  ip_address          = var.worker2_ip
+  gateway             = var.worker2_gateway
+  username            = var.worker2_username
+  password            = var.worker2_password
+  dns_servers         = var.worker2_dns
+  vendor_data_file_id = proxmox_virtual_environment_file.cloud_config.id
+  datastore_id        = var.worker2_datastore_id
+  import_from         = proxmox_virtual_environment_download_file.ubuntu_cloud_image.id
+  cpu_cores           = var.worker2_cpu_core
+  memory              = var.worker2_memory
+  disk_size           = var.worker2_storage
+
+  depends_on = [
+    proxmox_virtual_environment_download_file.ubuntu_cloud_image,
+    proxmox_virtual_environment_file.cloud_config
+  ]
+}
+
+
 
 resource "proxmox_virtual_environment_download_file" "ubuntu_cloud_image" {
   content_type = "import"

@@ -1,107 +1,239 @@
 # --------------------
-# VM1 Variables
+# master1 Variables
 # --------------------
-variable "vm1_name" {
-  description = "Name of VM1"
+variable "master1_name" {
+  description = "Name of master1"
   type        = string
 }
 
-variable "vm1_node_name" {
-  description = "Node name for VM1"
+variable "master1_node_name" {
+  description = "Node name for master1"
   type        = string
 }
 
-variable "vm1_ip" {
-  description = "IP address of VM1"
+variable "master1_ip" {
+  description = "IP address of master1"
   type        = string
 }
 
-variable "vm1_gateway" {
-  description = "Gateway for VM1"
+variable "master1_gateway" {
+  description = "Gateway for master1"
   type        = string
 }
 
-variable "vm1_username" {
-  description = "Username for VM1"
+variable "master1_username" {
+  description = "Username for master1"
   type        = string
 }
 
-variable "vm1_password" {
-  description = "Password for VM1"
+variable "master1_password" {
+  description = "Password for master1"
   type        = string
   sensitive   = true
 }
 
-variable "vm1_dns" {
-  description = "DNS servers for VM1"
+variable "master1_dns" {
+  description = "DNS servers for master1"
   type        = list(string)
 }
 
-variable "vm1_datastore_id" {
-  description = "Datastore ID for VM1"
+variable "master1_datastore_id" {
+  description = "Datastore ID for master1"
   type        = string
 }
 
-variable "vm1_cpu_core" {
-  description = "CPU cores for VM1"
+variable "master1_cpu_core" {
+  description = "CPU cores for master1"
   type        = number
 }
 
-variable "vm1_memory" {
-  description = "Memory (MB) for VM1"
+variable "master1_memory" {
+  description = "Memory (MB) for master1"
   type        = number
 }
 
+variable "master1_storage" {
+  description = "storage for master1"
+  type        = number
+}
+
+
 # --------------------
-# VM2 Variables
+# master2 Variables
 # --------------------
-variable "vm2_name" {
-  description = "Name of VM2"
+variable "master2_name" {
+  description = "Name of master2"
   type        = string
 }
 
-variable "vm2_node_name" {
-  description = "Node name for VM2"
+variable "master2_node_name" {
+  description = "Node name for master2"
   type        = string
 }
 
-variable "vm2_ip" {
-  description = "IP address of VM2"
+variable "master2_ip" {
+  description = "IP address of master2"
   type        = string
 }
 
-variable "vm2_gateway" {
-  description = "Gateway for VM2"
+variable "master2_gateway" {
+  description = "Gateway for master2"
   type        = string
 }
 
-variable "vm2_username" {
-  description = "Username for VM2"
+variable "master2_username" {
+  description = "Username for master2"
   type        = string
 }
 
-variable "vm2_password" {
-  description = "Password for VM2"
+variable "master2_password" {
+  description = "Password for master2"
   type        = string
   sensitive   = true
 }
 
-variable "vm2_dns" {
-  description = "DNS servers for VM2"
+variable "master2_dns" {
+  description = "DNS servers for master2"
   type        = list(string)
 }
 
-variable "vm2_datastore_id" {
-  description = "Datastore ID for VM2"
+variable "master2_datastore_id" {
+  description = "Datastore ID for master2"
   type        = string
 }
 
-variable "vm2_cpu_core" {
-  description = "CPU cores for VM2"
+variable "master2_cpu_core" {
+  description = "CPU cores for master2"
   type        = number
 }
 
-variable "vm2_memory" {
-  description = "Memory (MB) for VM2"
+variable "master2_memory" {
+  description = "Memory (MB) for master2"
+  type        = number
+}
+
+variable "master2_storage" {
+  description = "storage for master2"
+  type        = number
+}
+
+
+# --------------------
+# worker1 Variables
+# --------------------
+variable "worker1_name" {
+  description = "Name of worker1"
+  type        = string
+}
+
+variable "worker1_node_name" {
+  description = "Node name for worker1"
+  type        = string
+}
+
+variable "worker1_ip" {
+  description = "IP address of worker1"
+  type        = string
+}
+
+variable "worker1_gateway" {
+  description = "Gateway for worker1"
+  type        = string
+}
+
+variable "worker1_username" {
+  description = "Username for worker1"
+  type        = string
+}
+
+variable "worker1_password" {
+  description = "Password for worker1"
+  type        = string
+  sensitive   = true
+}
+
+variable "worker1_dns" {
+  description = "DNS servers for worker1"
+  type        = list(string)
+}
+
+variable "worker1_datastore_id" {
+  description = "Datastore ID for worker1"
+  type        = string
+}
+
+variable "worker1_cpu_core" {
+  description = "CPU cores for worker1"
+  type        = number
+}
+
+variable "worker1_memory" {
+  description = "Memory (MB) for worker1"
+  type        = number
+}
+
+variable "worker1_storage" {
+  description = "storage for worker1"
+  type        = number
+}
+
+
+
+# --------------------
+# worker2 Variables
+# --------------------
+variable "worker2_name" {
+  description = "Name of worker2"
+  type        = string
+}
+
+variable "worker2_node_name" {
+  description = "Node name for worker2"
+  type        = string
+}
+
+variable "worker2_ip" {
+  description = "IP address of worker2"
+  type        = string
+}
+
+variable "worker2_gateway" {
+  description = "Gateway for worker2"
+  type        = string
+}
+
+variable "worker2_username" {
+  description = "Username for worker2"
+  type        = string
+}
+
+variable "worker2_password" {
+  description = "Password for worker2"
+  type        = string
+  sensitive   = true
+}
+
+variable "worker2_dns" {
+  description = "DNS servers for worker2"
+  type        = list(string)
+}
+
+variable "worker2_datastore_id" {
+  description = "Datastore ID for worker2"
+  type        = string
+}
+
+variable "worker2_cpu_core" {
+  description = "CPU cores for worker2"
+  type        = number
+}
+
+variable "worker2_memory" {
+  description = "Memory (MB) for worker2"
+  type        = number
+}
+
+variable "worker2_storage" {
+  description = "storage for worker2"
   type        = number
 }

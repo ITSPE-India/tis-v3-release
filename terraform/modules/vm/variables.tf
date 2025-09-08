@@ -58,3 +58,8 @@ variable "memory" {
   type        = number
   default     = 2048
 }
+
+variable "disk_size" {
+   type = number 
+   default = 30
+}

@@ -38,7 +38,7 @@ resource "proxmox_virtual_environment_vm" "this" {
     interface    = "virtio0"
     iothread     = true
     discard      = "on"
-    size         = 20
+    size         = var.disk_size
   }
 
   network_device {
