@@ -8,6 +8,11 @@
 
 - Server View > Select server > Disks > LVM-Thin > Create Thinpool > select disk > Name disk > click create button
 
-## Create base template for VM
+### Setup Ubuntu Server (WorkDir terraform/k8s-server-setup)
 
-- check proxmox/template-create.md
+- terraform apply
+
+### Setup microK8s (WorkDir /mnt/cepl/ansible-playbook)
+- ansible-playbook playbooks/install_microk8s.yml
+
+### Install tis services using helm

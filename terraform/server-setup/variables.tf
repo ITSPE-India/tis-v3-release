@@ -237,3 +237,65 @@ variable "worker2_storage" {
   description = "storage for worker2"
   type        = number
 }
+
+
+
+# --------------------
+# prometheus Variables
+# --------------------
+variable "prometheus_name" {
+  description = "Name of prometheus"
+  type        = string
+}
+
+variable "prometheus_node_name" {
+  description = "Node name for prometheus"
+  type        = string
+}
+
+variable "prometheus_ip" {
+  description = "IP address of prometheus"
+  type        = string
+}
+
+variable "prometheus_gateway" {
+  description = "Gateway for prometheus"
+  type        = string
+}
+
+variable "prometheus_username" {
+  description = "Username for prometheus"
+  type        = string
+}
+
+variable "prometheus_password" {
+  description = "Password for prometheus"
+  type        = string
+  sensitive   = true
+}
+
+variable "prometheus_dns" {
+  description = "DNS servers for prometheus"
+  type        = list(string)
+}
+
+variable "prometheus_datastore_id" {
+  description = "Datastore ID for prometheus"
+  type        = string
+}
+
+variable "prometheus_cpu_core" {
+  description = "CPU cores for prometheus"
+  type        = number
+}
+
+variable "prometheus_memory" {
+  description = "Memory (MB) for prometheus"
+  type        = number
+}
+
+variable "prometheus_storage" {
+  description = "storage for prometheus"
+  type        = number
+}
+

@@ -1,0 +1,85 @@
+---
+- name: Deploy SFP RX script to PTZ switches
+  hosts:
+    - ptz_switch
+    - vids_switch
+    - vms_switch
+    - atcc_switch
+    - vasd_switch
+  gather_facts: no
+  vars_files:
+    - ../group_vars/switch.yml
+  tasks:
+    - name: Ensure target directory exists
+      ansible.builtin.raw: mkdir -p /tmp/sfp-test
+
+    - name: Upload sfp-rx.sh script content using raw echo
+      ansible.builtin.raw: |
+        cat << 'EOF' > /tmp/sfp-test/sfp-rx.sh
+        #!/bin/sh
+
+        # Variables
+        SWITCH_CHAINAGE="{{ chainage }}"
+        DEVICE_TYPE="{{ device_type }}"
+        SWITCH_IP="{{ ansible_host }}"
+        DEVICE_IP="{{ device_ip }}"
+        RING="{{ ring }}"
+        RING_POSITION_NUMBER="{{ ring_position_number }}"
+        PUSHGATEWAY_URL="http://192.168.1.44:9091/metrics/job/${SWITCH_CHAINAGE}_device_status_metrics"
+
+        # Temporary file for metrics
+        METRICS_FILE=$(mktemp)
+
+        # Function to check device status
+        check_device_status() {
+            ping -c 1 -W 2 "$DEVICE_IP" >/dev/null 2>&1
+            if [ $? -eq 0 ]; then
+                DEVICE_STATUS=1
+            else
+                DEVICE_STATUS=0
+            fi
+        }
+
+        # Check device status
+        check_device_status
+
+        # Initialize RX values for sfp1 and sfp2
+        SFP1_RX_DBM="NaN"
+        SFP2_RX_DBM="NaN"
+
+        # Get RX power for sfp1 and sfp2
+        if command -v ethtool >/dev/null 2>&1; then
+            # Extract RX power for each SFP port
+            SFP1_RX_DBM=$(ethtool -m sfp1 2>/dev/null | grep 'Receiver signal average optical power' | awk -F'/' '{print $2}' | awk '{print $1}')
+            SFP2_RX_DBM=$(ethtool -m sfp2 2>/dev/null | grep 'Receiver signal average optical power' | awk -F'/' '{print $2}' | awk '{print $1}')
+
+            # Fallback if no data (keep -Inf as is, only replace empty values with NaN)
+            [ -z "$SFP1_RX_DBM" ] && SFP1_RX_DBM="NaN"
+            [ -z "$SFP2_RX_DBM" ] && SFP2_RX_DBM="NaN"
+        else
+            echo "ethtool not installed, cannot read SFP power"
+            exit 1
+        fi
+
+        # Write metric with RX power labels and device status value
+        echo "junction_device_status{chainage=\"${SWITCH_CHAINAGE}\",device_type=\"${DEVICE_TYPE}\",switch_ip=\"${SWITCH_IP}\",device_ip=\"${DEVICE_IP}\",ring=\"${RING}\",sfp1=\"${SFP1_RX_DBM}\",sfp2=\"${SFP2_RX_DBM}\",ring_position=\"${RING_POSITION_NUMBER}\"} ${DEVICE_STATUS}" >> $METRICS_FILE
+
+        # Debug output (optional)
+        echo "Metric being pushed to Prometheus:"
+        cat $METRICS_FILE
+
+        # Push metrics to Prometheus Pushgateway
+        curl -v --data-binary @$METRICS_FILE $PUSHGATEWAY_URL
+
+        # Cleanup
+        rm -f $METRICS_FILE
+        EOF
+
+    - name: Set executable permission on script
+      ansible.builtin.raw: chmod +x /tmp/sfp-test/sfp-rx.sh
+
+    - name: Add cron job to run sfp-rx.sh every minute (if not exists)
+      ansible.builtin.raw: |
+        crontab -l 2>/dev/null | grep -Fq '/tmp/sfp-test/sfp-rx.sh' || \
+        (crontab -l 2>/dev/null; echo "* * * * * /tmp/sfp-test/sfp-rx.sh") | crontab -
+

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: itspe-logger-config
+data:
+  itspelogger.cfg: |
+{{ .Files.Get "configs/itspe-logger/itspelogger.cfg" | indent 4 }}

@@ -67,6 +67,12 @@
         group: "{{ ansible_user }}"
         mode: '0600'
 
+    - name: Fetch kubeconfig from remote to local machine
+      fetch:
+        src: "/home/{{ ansible_user }}/.kube/config"
+        dest: "~/.kube/config"
+        flat: yes
+
     - name: Install k9s
       snap:
         name: k9s
@@ -91,7 +97,7 @@
     - ../group_vars/all.yml
   tasks:
     - name: Enable MicroK8s HA and addons
-      command: microk8s enable ha-cluster dns dashboard rbac
+      command: microk8s enable ha-cluster dns rbac
       when: inventory_hostname == groups['masters'][0]
       changed_when: true
       run_once: true

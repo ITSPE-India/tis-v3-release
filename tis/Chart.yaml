@@ -1,0 +1,4 @@
+apiVersion: v2
+name: tis
+description: Helm chart for the TIS application stack
+version: 2.69.0

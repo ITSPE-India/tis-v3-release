@@ -1,0 +1,17 @@
+{{- if .Values.stackEnabled.neptune }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: neptune-web-config
+data:
+  config.php: |
+{{ tpl (.Files.Get "configs/neptune-web/config.php") . | indent 4 }}
+  pt-config.php: |
+{{ tpl (.Files.Get "configs/neptune-web/pt/config.php") . | indent 4 }}
+  default.conf: |
+{{ .Files.Get "configs/neptune-web/default.conf" | indent 4 }}
+  php.ini: |
+{{ .Files.Get "configs/neptune-web/php.ini" | indent 4 }}
+  security.conf: |
+{{ .Files.Get "configs/neptune-web/security.conf" | indent 4 }}
+{{- end }}

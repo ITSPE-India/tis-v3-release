@@ -1,0 +1,363 @@
+{
+    "ROADWORK": {
+        "CENTRAL RESERVATION WORK":{
+        "type":"ROAD_CLOSED",
+        "subtype":"ROAD_CLOSED_CONSTRUCTION"
+        },
+        "GENERAL":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "OVERHEAD":{
+        "type":"ROAD_CLOSED",
+        "subtype":"ROAD_CLOSED_HAZARD"
+        },
+        "SURFACE":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "VERGE":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_SHOULDER"
+        },
+        "WATER MAIN WORK":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_CONSTRUCTION"
+        },
+        "ROAD CLOSURE":{
+        "type":"ROAD_CLOSED",
+        "subtype":"ROAD_CLOSED_CONSTRUCTION"
+        },
+        "LANE CLOSURE":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_LANE_CLOSED"
+        },
+        "LANE CLOSURE WITH PORTABLE SIGNALS":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_LANE_CLOSED"
+        }
+    },
+
+    "INCIDENT": {
+        "ABNORMAL LOAD(S)":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "AIR CRASH":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "AIR RAID":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "ANIMALS ON THE ROAD":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_SHOULDER_ANIMALS"
+        },
+        "ATTACK ON THE VEHICLE":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "AVALANCHES":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_WEATHER_HEAVY_SNOW"
+        },
+        "BLASTING WORK":{
+        "type":"ROAD_CLOSED",
+        "subtype":"ROAD_CLOSED_CONSTRUCTION"
+        },
+        "BRIDGE BLOCKED":{
+        "type":"ROAD_CLOSED",
+        "subtype":"ROAD_CLOSED_EVENT"
+        },
+        "BRIDGE CLOSED":{
+        "type":"ROAD_CLOSED",
+        "subtype":"ROAD_CLOSED_EVENT"
+        },
+        "BRIDGE DEMOLITION WORK":{
+        "type":"ROAD_CLOSED",
+        "subtype":"ROAD_CLOSED_CONSTRUCTION"
+        },
+        "BRIDGE MAINTENANCE WORK":{
+        "type":"ROAD_CLOSED",
+        "subtype":"ROAD_CLOSED_CONSTRUCTION"
+        },
+        "BRIDGE OPENING":{
+        "type":"ROAD_CLOSED",
+        "subtype":"ROAD_CLOSED_CONSTRUCTION"
+        },
+        "BROKEN DOWN BUS(ES)":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_CAR_STOPPED"
+        },
+        "BROKEN DOWN HEAVY LORRY(IES)":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_CAR_STOPPED"
+        },
+        "BROKEN DOWN VEHICLE(S)":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_CAR_STOPPED"
+        },
+        "BURST PIPE":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "BURST WATER MAIN":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "BUS DISRUPTION":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_CAR_STOPPED"
+        },
+        "BUS LANE BLOCKED":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_LANE_CLOSED"
+        },
+        "BUS LANE CLOSED":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_LANE_CLOSED"
+        },
+        "CENTRE LANE(S) BLOCKED":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_LANE_CLOSED"
+        },
+        "CENTRE LANE(S) CLOSED":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_LANE_CLOSED"
+        },
+        "CHEMICAL SPILLAGE ACCIDENT(S)":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_OIL"
+        },
+        "CHILDREN ON ROADWAY":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "CIVIL EMERGENCY":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_EMERGENCY_VEHICLE"
+        },
+        "CIVIL EMERGENCY CANCELLED":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "CLOSED DUE TO SMOG ALERT":{
+        "type":"ROAD_CLOSED",
+        "subtype":"ROAD_CLOSED_HAZARD"
+        },
+        "CONGESTION":{
+        "type":"JAM",
+        "subtype":"JAM_HEAVY_TRAFFIC"
+        },
+        "CONTRAFLOW":{
+        "type":"JAM",
+        "subtype":"JAM_MODERATE_TRAFFIC"
+        },
+        "CONVOY(S)":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_EMERGENCY_VEHICLE"
+        },
+        "CROWD":{
+        "type":"JAM",
+        "subtype":"JAM_HEAVY_TRAFFIC"
+        },
+        "CYCLISTS ON ROADWAY":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_SHOULDER"
+        },
+        "DIVERSION":{
+        "type":"ROAD_CLOSED",
+        "subtype":"ROAD_CLOSED_EVENT"
+        },
+        "EMERGENCY ALERT (EXTRA GENERATED TRAFFIC)":{
+        "type":"JAM",
+        "subtype":"JAM_STAND_STILL_TRAFFIC"
+        },
+        "FACILITIES CLOSED":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "FAULT":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_TRAFFIC_LIGHT_FAULT"
+        },
+        "FIRE":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "FLOOD":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_WEATHER_FLOOD"
+        },
+        "FLOW":{
+        "type":"JAM",
+        "subtype":"JAM_MODERATE_TRAFFIC"
+        },
+        "FOG":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_WEATHER_FOG"
+        },
+        "GAWKING TRAFFIC - RUBBER NECKERS":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_CAR_STOPPED"
+        },
+        "GUNFIRE ON ROADWAY":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_ROAD_KILL"
+        },
+        "HAIL":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_WEATHER_HAIL"
+        },
+        "HEAVY FLOW":{
+        "type":"JAM",
+        "subtype":"JAM_HEAVY_TRAFFIC"
+        },
+        "ICE":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_ICE"
+        },
+        "LANE CLOSURE":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_LANE_CLOSED"
+        },
+        "LIGHT FAULT":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_TRAFFIC_LIGHT_FAULT"
+        },
+        "OBSTRUCTION":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_OBJECT"
+        },
+        "PEOPLE ON ROADWAY":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_OBJECT"
+        },
+        "POLLUTION":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_WEATHER"
+        },
+        "POWER FAILURE":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "PUBLIC DISTURBANCE":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "QUEUE":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_CAR_STOPPED"
+        },
+        "RADIOACTIVE LEAK":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_OBJECT"
+        },
+        "RAIN":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_WEATHER_HEAVY_RAIN"
+        },
+        "RIOT":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "ROAD CLOSURE":{
+        "type":"ROAD_CLOSED",
+        "subtype":"ROAD_CLOSED_HAZARD"
+        },
+        "ROADSIDE FIRE":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "SANDSTORMS":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_WEATHER_TORNADO"
+        },
+        "SECURITY ALERT":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "SECURITY INCIDENT":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "SIGHTSEERS OBSTRUCTING ACCESS":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_OBJECT"
+        },
+        "SNOW":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_WEATHER_HEAVY_SNOW"
+        },
+        "SPEED RESTRICTION":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "SPILLAGE":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_OIL"
+        },
+        "SPRAY HAZARD":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_OBJECT"
+        },
+        "STRUCTURAL DAMAGE":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_CONSTRUCTION"
+        },
+        "TELEPHONE FAULT":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "TEMPORARY SIGNAL":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_TRAFFIC_LIGHT_FAULT"
+        },
+        "TERRORIST INCIDENT":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_ROAD_KILL"
+        },
+        "TORNADOES":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_WEATHER_TORNADO"
+        },
+        "TRAFFIC SIGNAL FAULT":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_TRAFFIC_LIGHT_FAULT"
+        },
+        "TRAIN DISRUPTION":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "UNEXPLAINED DAMAGE":{
+        "type":"ROAD_CLOSED",
+        "subtype":"ROAD_CLOSED_HAZARD"
+        },
+        "UNEXPLAINED EVENT":{
+        "type":"ROAD_CLOSED",
+        "subtype":"ROAD_CLOSED_EVENT"
+        },
+        "WASHOUT":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_OBJECT"
+        },
+        "WIND":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_WEATHER"
+        },
+        "COLLISION":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_CAR_STOPPED"
+        },
+        "ENCROACHMENT":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        },
+        "OTHER":{
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
+        }
+    }
+}

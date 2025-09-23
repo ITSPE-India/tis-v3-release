@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tis-platform-config
+data:
+  config.ini: |
+{{ tpl (.Files.Get "configs/tis-platform/config.ini") . | indent 4 }}
+  gps_events_mapping.json: |
+{{ .Files.Get "configs/tis-platform/gps_events_mapping.json" | indent 4 }}
+  supervisor.conf: |
+{{ tpl (.Files.Get "configs/tis-platform/supervisor.conf") . | indent 4 }}
+  log_config.ini: |
+{{ .Files.Get "configs/tis-platform/log_config.ini" | indent 4 }}
+  map_schema.asn: |
+{{ .Files.Get "configs/tis-platform/map_schema.asn" | indent 4 }}
+  messageframe.asn: |
+{{ .Files.Get "configs/tis-platform/messageframe.asn" | indent 4 }}
+  server_config.ini: |
+{{ .Files.Get "configs/tis-platform/server_config.ini" | indent 4 }}
+  token.json: |
+{{ .Files.Get "configs/tis-platform/token.json" | indent 4 }}

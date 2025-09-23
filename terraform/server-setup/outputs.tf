@@ -58,3 +58,18 @@ output "worker2_details" {
   }
   sensitive = true
 }
+
+output "prometheus_details" {
+  value = {
+    id       = module.prometheus.vm_id
+    name     = module.prometheus.vm_name
+    ip       = module.prometheus.vm_ip
+    gateway  = module.prometheus.vm_gateway
+    username = module.prometheus.vm_username
+    password = module.prometheus.vm_password
+    disk_size = module.prometheus.vm_storage
+    cpu_cores = module.prometheus.vm_cpu_core
+    memory    = module.prometheus.vm_memory
+  }
+  sensitive = true
+}
