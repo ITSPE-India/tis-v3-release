@@ -89,53 +89,54 @@
       when: inventory_hostname == groups['masters'][0]
 
 
-- name: Configure MicroK8s master nodes
-  hosts: masters
+- name: Configure MicroK8s additional master node
+  hosts: master2
   become: yes
+  serial: 1
   tags: master_join
   vars_files:
     - ../group_vars/all.yml
+
   tasks:
-    - name: Enable MicroK8s HA and addons
-      command: microk8s enable ha-cluster dns rbac
-      when: inventory_hostname == groups['masters'][0]
-      changed_when: true
-      run_once: true
-  
-    - name: Generate join command for additional master nodes
-      command: microk8s add-node
-      register: join_command
-      when: inventory_hostname == groups['masters'][0]
-      run_once: true
-  
-    - name: Extract join token for masters
-      set_fact:
-        master_join_token: "{{ join_command.stdout | regex_search('microk8s join\\s+\\S+:\\d+/\\S+/\\S+') }}"
-      delegate_to: "{{ groups['masters'][0] }}"
-      run_once: true
-  
-    - name: Share master join token with other hosts
-      set_fact:
-        master_join_token: "{{ hostvars[groups['masters'][0]]['master_join_token'] }}"
-      when: inventory_hostname != groups['masters'][0]
-  
-    - name: Check if master node is already part of the cluster
-      command: microk8s kubectl get nodes -o name
-      register: existing_nodes
+
+    - name: Check cluster nodes from master1
+      command: microk8s kubectl get nodes --no-headers
+      register: kubectl_nodes
       failed_when: false
       changed_when: false
-      when: inventory_hostname != groups['masters'][0]
-  
-    - name: Set fact whether master is already joined
+      delegate_to: master1
+
+    - name: Debug cluster nodes from master1
+      debug:
+        msg: "kubectl rc: {{ kubectl_nodes.rc }}, output: {{ kubectl_nodes.stdout | default('none') }}"
+
+    - name: Set already_joined fact
       set_fact:
-        already_joined: "{{ existing_nodes.stdout is search(inventory_hostname) }}"
-      when: inventory_hostname != groups['masters'][0]
-  
-    - name: Join additional master nodes to the cluster
+        already_joined: "{{ kubectl_nodes.rc == 0 and ansible_hostname in kubectl_nodes.stdout }}"
+      when: kubectl_nodes.rc == 0
+
+    - name: Set already_joined to false if command failed
+      set_fact:
+        already_joined: false
+      when: kubectl_nodes.rc != 0
+
+    - name: Debug join status
+      debug:
+        msg: "already_joined: {{ already_joined }}, ansible_hostname: {{ ansible_hostname }}"
+
+    - name: Generate join command for this master node
+      command: microk8s add-node
+      register: join_command
+      delegate_to: "{{ groups['masters'][0] }}"
+
+    - name: Extract master join token for this host
+      set_fact:
+        master_join_token: "{{ join_command.stdout | regex_search('microk8s join\\s+\\S+:\\d+/\\S+/\\S+') }}"
+
+
+    - name: Join master node to cluster
       command: "{{ master_join_token }}"
-      when:
-        - inventory_hostname != groups['masters'][0]
-        - not already_joined
+      when: not already_joined
       changed_when: true
 
 

@@ -1,8 +1,0 @@
-- name: Ping all switches
-  hosts: ptz_switch
-  gather_facts: no
-  vars_files:
-    - ../group_vars/switch.yml
-  tasks:
-    - name: Ping switch using raw module (check SSH)
-      ansible.builtin.raw: echo PING

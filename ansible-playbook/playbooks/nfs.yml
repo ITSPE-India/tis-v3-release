@@ -1,0 +1,108 @@
+---
+- name: NFS configuration
+  hosts: localhost
+  vars_files:
+    - ../group_vars/all.yml
+  gather_facts: false
+  collections:
+    - kubernetes.core
+  tasks:
+
+
+    - name: Ensure pip3 is installed
+      apt:
+        name: python3-pip
+        state: present
+      become: true
+
+    - name: Check if Kubernetes Python client is already installed
+      command: python3 -c "import kubernetes, yaml, openshift"
+      register: pip_installed
+      ignore_errors: true
+
+    - name: Install required Python libraries for Kubernetes modules
+      ansible.builtin.command: >
+        pip3 install kubernetes pyyaml openshift --break-system-packages
+      args:
+        warn: false
+      when: pip_installed.rc != 0
+      become: true
+
+
+    - name: Check if Helm is installed
+      command: which helm
+      register: helm_check
+      ignore_errors: true
+
+    - name: Install Helm if not present
+      when: helm_check.rc != 0
+      block:
+        - name: Download Helm install script
+          get_url:
+            url: https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
+            dest: /tmp/get_helm.sh
+            mode: '0755'
+
+        - name: Run Helm install script
+          command: /tmp/get_helm.sh
+
+
+    - name: Add CSI Driver NFS Helm repository
+      kubernetes.core.helm_repository:
+        name: csi-driver-nfs
+        repo_url: https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts
+
+    - name: Ensure Helm repo is up to date
+      kubernetes.core.helm:
+        name: dummy
+        chart_ref: csi-driver-nfs/csi-driver-nfs
+        release_namespace: kube-system
+        state: absent
+        update_repo_cache: true
+
+    - name: Install CSI Driver NFS if not already installed
+      kubernetes.core.helm:
+        name: csi-driver-nfs
+        chart_ref: csi-driver-nfs/csi-driver-nfs
+        release_namespace: kube-system
+        create_namespace: true
+        values:
+          kubeletDir: /var/snap/microk8s/common/var/lib/kubelet
+        wait: true
+
+
+    - name: Create StorageClass - nfs-dynamic-sc
+      kubernetes.core.k8s:
+        state: present
+        definition:
+          apiVersion: storage.k8s.io/v1
+          kind: StorageClass
+          metadata:
+            name: nfs-dynamic-sc
+          provisioner: nfs.csi.k8s.io
+          parameters:
+            server: "{{ nfs_host }}"
+            share: "{{ nfs_dynamic_path }}"
+          reclaimPolicy: Delete
+          volumeBindingMode: Immediate
+          allowVolumeExpansion: true
+          mountOptions:
+            - nolock
+
+    - name: Create StorageClass - nfs-static-sc
+      kubernetes.core.k8s:
+        state: present
+        definition:
+          apiVersion: storage.k8s.io/v1
+          kind: StorageClass
+          metadata:
+            name: nfs-static-sc
+          provisioner: nfs.csi.k8s.io
+          parameters:
+            server: "{{ nfs_host }}"
+            share: "{{ nfs_static_path }}"
+          reclaimPolicy: Retain
+          volumeBindingMode: Immediate
+          allowVolumeExpansion: true
+          mountOptions:
+            - noloc
