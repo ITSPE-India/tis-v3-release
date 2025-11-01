@@ -134,6 +134,35 @@ module "prometheus" {
 }
 
 
+module "ntp" {
+  source = "./modules/vm"
+  providers = {
+    proxmox = proxmox
+  }
+
+  name                = var.ntp_name
+  node_name           = var.ntp_node_name
+  ip_address          = var.ntp_ip
+  gateway             = var.ntp_gateway
+  username            = var.ntp_username
+  password            = var.ntp_password
+  dns_servers         = var.ntp_dns
+  vendor_data_file_id = proxmox_virtual_environment_file.cloud_config.id
+  datastore_id        = var.master1_datastore_id
+  import_from         = proxmox_virtual_environment_download_file.ubuntu_cloud_image.id
+  cpu_cores           = var.ntp_cpu_core
+  memory              = var.ntp_memory
+  disk_size           = var.ntp_storage
+
+  depends_on = [
+    proxmox_virtual_environment_download_file.ubuntu_cloud_image,
+    proxmox_virtual_environment_file.cloud_config
+  ]
+}
+
+
+
+
 resource "proxmox_virtual_environment_download_file" "ubuntu_cloud_image" {
   content_type = "import"
   datastore_id = "local"

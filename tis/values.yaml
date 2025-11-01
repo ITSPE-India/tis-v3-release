@@ -1,9 +1,9 @@
-stackEnabled:
-  neptune: false # if true Neptune, Neptune-api, pluto, tis-gps-listener will be added
-  rq: false # if true enable tis-api worker and tis-platform worker
+storageClassName:
+    dynamic: nfs-dynamic-sc
+    static: nfs-static-sc
 common:
   mysql:
-    host: 192.168.75.112
+    host: 192.168.1.7
     user: root
     password: itspe
     port: 3306
@@ -15,11 +15,6 @@ common:
     username:
     password:
     is_cluster: 0  # 1 true 0 false
-
-  #redis-cluster or rdis config for gps-listener
-  redisGpsListener:
-    addresses: redis-cluster.redis-cluster.svc.cluster.local:6379,redis-cluster.redis-cluster.svc.cluster.local:6379,redis-cluster.redis-cluster.svc.cluster.local:6379
-    #addresses: 192.168.0.5:6379
 
   celeryRedis:
     host: redis-master.redis.svc.cluster.local
@@ -47,47 +42,49 @@ servicesEndpoints:
     host: tis-api
     apiPort: 7000
     grpcPort: 50051
-  pluto:
-    host: 103.110.127.248
-    port: 8094
-  algoPt:
-    host: algo-pt
-    grpcPort: 50053
-  atisApi: 
-    host: atis-api
-    apiPort: 8000
-    grpcPort: 50052
-  neptuneApi:
-    host: neptune-api
-    port: 8000
-  gpsListener:
-    host: tis-gps-listener
-    port: 8080
   tisWeb:
     host: tis-web
     port: 80
-  neptuneWeb:
-    host: neptune-web
-    port: 80
-  predexApi:
-    host: predex.predex.svc.cluster.local
-    port: 8000
-  fastApi:
-    host: fast-api
-    port: 8000
-
-  otp:
-    host: 103.110.127.248
-    port: 8080
   osrm:
     host: 103.110.127.248
     port: 5000
 
 services:
+  tisApiGrpc:
+    image: 717735340984.dkr.ecr.ap-south-1.amazonaws.com/tis-api:v3.87.0
+    minReplicas: 1
+    maxReplicas: 5
+    logPvcSize: 2Gi
+    resources:
+      requests:
+        cpu: 1.5 
+        memory: "1900Mi" 
+      limits:
+        cpu:
+        memory: "2000Mi"
+    config:
+      serverConf:
+        webApiWorkers: 4 #default 4
+        grpcWorkers: 32 #default 32
+        deploymentType: prod #default dev
+        viewDocs: 1 #default 1
+
+  tisApiWeb:
+    minReplicas: 1
+    maxReplicas: 5
+    logPvcSize: 2Gi
+    resources:
+      requests:
+        cpu: 1.5
+        memory: "1900Mi" 
+      limits:
+        cpu:
+        memory: "2000Mi"
+
   serviceApi:
     image: 103.110.127.42:5000/services-api:v3.82.0.0
     minReplicas: 2
-    maxReplicas: 10
+    maxReplicas: 8
     logPvcSize: 1Gi
     storageClass: nfs-csi
     resources:
@@ -105,37 +102,6 @@ services:
       algoPt:
         enabled: 1 #default 0 = off        
 
-  tisApi:
-    image: 103.110.127.42:5000/tis-api:34
-    minReplicas: 4
-    maxReplicas: 10
-    logPvcSize: 2Gi
-    storageClass: nfs-csi
-    resources:
-      requests:
-        cpu: 1.5 
-        memory: "1900Mi" 
-      limits:
-        cpu:
-        memory: "2000Mi"
-    config:
-      serverConf:
-        webApiWorkers: 4 #default 4
-        grpcWorkers: 60 #default 500
-        atis: off #default off
-        deploymentType: dev #default dev
-        viewDocs: 1 #default 1
-  tisApiWorker:
-    minReplicas: 2
-    maxReplicas: 4
-    resources:
-      requests:
-        cpu:
-        memory: 
-      limits:
-        cpu:
-        memory:
-
   tisPlatform:
     image: 103.110.127.42:5000/platform-algo-container:v3.82.0.0
     replicas: 1
@@ -149,38 +115,6 @@ services:
         host: #default ""
         port: #default ""
         serverPort: #default ""
-  tisPlatformWorker:
-    minReplicas: 2
-    maxReplicas: 4
-    resources:
-      requests:
-        cpu:
-        memory: 
-      limits:
-        cpu:
-        memory:
-
-
-  gpsListener:
-    image: 103.110.127.42:5000/tis-gps-listener:v2.50.0.0
-    logPvcSize: 3Gi
-    replicas: 1
-    storageClass: nfs-csi
-    resources:
-      requests:
-        cpu: 1.5
-        memory: "2Gi"
-      limits:
-        memory: "3Gi"
-    config:
-      serviceEnabled:
-        etaAlgorithm:  true
-        tisServices: true
-        packetLogger: true #default true
-        packetAcknowledgement: false #default false
-      packetLogger:
-        fileEnabled: false #default true
-        logFileDir: logs
 
   tisWeb:
     image: 103.110.127.42:5000/tis-hhvm:27
@@ -191,44 +125,3 @@ services:
         v2Url: "https://10.8.0.96"
         tisServerIp: "10.8.0.96" #better give ip or domain that access through gui
         tisServerPort: 443
-
-  neptuneApi:
-    image: 103.110.127.42:5000/neptune-api:v2.76.0.0
-    minReplicas: 2
-    maxReplicas: 10
-    logPvcSize: 2Gi
-    storageClass: nfs-csi
-    resources:
-      requests:
-        cpu: 1
-        memory: "750Mi"
-      limits:
-        memory: "1000Mi"
-    config:
-      serverConf:
-        webApiWorkers: 4 #default 4
-        deploymentType: dev #default dev
-        viewDocs: 1 #default 1
-
-  neptuneWeb:
-    image: 103.110.127.42:5000/neptune-webserver:v2.72.0.0
-    config:
-        tisV3HostUrl: http://sand.itspe.co.in:83
-
-  pluto:
-    image: 103.110.127.42:5000/pluto-api:v2.70.0.0
-    minReplicas: 2
-    maxReplicas: 5
-    dataPvcSize: 2Gi
-    storageClass: nfs-csi
-    resources:
-      requests:
-        memory: "500Mi"
-      limits:
-        memory: "600Mi"
-    config:
-        serviceEnabled:
-          placefinder: true #default true
-          villagefinder: false #default false
-          transitDb: true #default true
-          pincode: true #default true

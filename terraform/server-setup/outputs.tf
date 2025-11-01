@@ -73,3 +73,18 @@ output "prometheus_details" {
   }
   sensitive = true
 }
+
+output "ntp_details" {
+  value = {
+    id       = module.ntp.vm_id
+    name     = module.ntp.vm_name
+    ip       = module.ntp.vm_ip
+    gateway  = module.ntp.vm_gateway
+    username = module.ntp.vm_username
+    password = module.ntp.vm_password
+    disk_size = module.ntp.vm_storage
+    cpu_cores = module.ntp.vm_cpu_core
+    memory    = module.ntp.vm_memory
+  }
+  sensitive = true
+}

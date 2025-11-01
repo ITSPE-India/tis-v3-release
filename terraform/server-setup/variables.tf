@@ -299,3 +299,67 @@ variable "prometheus_storage" {
   type        = number
 }
 
+
+
+
+# --------------------
+# NTP Variables
+# --------------------
+variable "ntp_name" {
+  description = "Name of ntp"
+  type        = string
+}
+
+variable "ntp_node_name" {
+  description = "Node name for ntp"
+  type        = string
+}
+
+variable "ntp_ip" {
+  description = "IP address of ntp"
+  type        = string
+}
+
+variable "ntp_gateway" {
+  description = "Gateway for ntp"
+  type        = string
+}
+
+variable "ntp_username" {
+  description = "Username for ntp"
+  type        = string
+}
+
+variable "ntp_password" {
+  description = "Password for ntp"
+  type        = string
+  sensitive   = true
+}
+
+variable "ntp_dns" {
+  description = "DNS servers for ntp"
+  type        = list(string)
+}
+
+variable "ntp_datastore_id" {
+  description = "Datastore ID for ntp"
+  type        = string
+}
+
+variable "ntp_cpu_core" {
+  description = "CPU cores for ntp"
+  type        = number
+}
+
+variable "ntp_memory" {
+  description = "Memory (MB) for ntp"
+  type        = number
+}
+
+variable "ntp_storage" {
+  description = "storage for ntp"
+  type        = number
+}
+
+
+

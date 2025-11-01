@@ -1,0 +1,49 @@
+---
+- name: Install EMQX using Helm3
+  hosts: localhost
+  become: yes
+  vars_files:
+    - ../group_vars/all.yml
+
+  vars:
+    kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default('/root/.kube/config', true) }}"
+
+  tasks:
+
+    # Emqx setup
+    - name: Add EMQX Helm repository
+      kubernetes.core.helm_repository:
+        name: emqx
+        repo_url: "https://repos.emqx.io/charts"
+
+    - name: Update Helm repositories
+      ansible.builtin.command:
+        cmd: helm repo update
+      changed_when: false
+
+    - name: Install or upgrade EMQX Helm chart
+      kubernetes.core.helm:
+        name: emqx
+        chart_ref: emqx/emqx
+        release_namespace: emqx
+        create_namespace: true
+        state: present
+        kubeconfig: "{{ kubeconfig_path }}"
+        values_files:
+          - "{{ playbook_dir }}/config/emqx-values.yaml"
+
+    - name: Wait for EMQX pods to become ready
+      kubernetes.core.k8s_info:
+        kubeconfig: "{{ kubeconfig_path }}"
+        kind: Pod
+        namespace: emqx
+        label_selectors:
+          - "app.kubernetes.io/name=emqx"
+      register: emqx_pods
+      until: emqx_pods.resources | selectattr('status.phase', 'equalto', 'Running') | list | length > 0
+      retries: 20
+      delay: 15
+
+    - name: Display running EMQX pods
+      ansible.builtin.debug:
+        msg: "{{ emqx_pods.resources | map(attribute='metadata.name') | list }}"

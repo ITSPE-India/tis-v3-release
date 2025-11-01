@@ -1,100 +1,25 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: service-api
+  name: tis-api-grpc
 spec:
   selector:
-    app: service-api
+    app: tis-api-grpc
   ports:
-  - protocol: TCP
-    port: {{ .Values.servicesEndpoints.serviceApi.grpcPort }}
-    targetPort:  {{ .Values.servicesEndpoints.serviceApi.grpcPort }}
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: tis-api
-spec:
-  selector:
-    app: tis-api
-  ports:
-  - name: api
-    protocol: TCP
-    port: {{ .Values.servicesEndpoints.tisApi.apiPort }}
-    targetPort:  {{ .Values.servicesEndpoints.tisApi.apiPort }}
   - name: grpc
     protocol: TCP
     port: {{ .Values.servicesEndpoints.tisApi.grpcPort }}
     targetPort:  {{ .Values.servicesEndpoints.tisApi.grpcPort }}
 ---
-{{- if .Values.stackEnabled.neptune }}
-#tis-gps-listener-logs
 apiVersion: v1
 kind: Service
 metadata:
-  name: tis-gps-listener
+  name: tis-api-web
 spec:
-  type: ClusterIP
   selector:
-    app: tis-gps-listener
+    app: tis-api-web
   ports:
-  - name: api
+  - name: web
     protocol: TCP
-    port: {{ .Values.servicesEndpoints.gpsListener.port }}
-    targetPort:  {{ .Values.servicesEndpoints.gpsListener.port }}
-{{- end }}
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: tis-web
-spec:
-  selector:
-    app: tis-web
-  ports:
-  - protocol: TCP
-    port: {{ .Values.servicesEndpoints.tisWeb.port }}
-    targetPort:  {{ .Values.servicesEndpoints.tisWeb.port }}
----
-{{- if .Values.stackEnabled.neptune }}
-apiVersion: v1
-kind: Service
-metadata:
-  name: neptune-api
-spec:
-  selector:
-    app: neptune-api
-  ports:
-  - protocol: TCP
-    port: {{ .Values.servicesEndpoints.neptuneApi.port }}
-    targetPort:  {{ .Values.servicesEndpoints.neptuneApi.port }}
-{{- end }}
----
-{{- if .Values.stackEnabled.neptune }}
-apiVersion: v1
-kind: Service
-metadata:
-  name: neptune-web
-spec:
-  selector:
-    app: neptune-web
-  ports:
-  - protocol: TCP
-    port: {{ .Values.servicesEndpoints.neptuneWeb.port }}
-    targetPort:  {{ .Values.servicesEndpoints.neptuneWeb.port }}
-{{- end }}
----
-{{- if .Values.stackEnabled.neptune }}
-#pluto
-apiVersion: v1
-kind: Service
-metadata:
-  name: pluto
-spec:
-  selector:
-    app: pluto
-  ports:
-  - protocol: TCP
-    port: {{ .Values.servicesEndpoints.pluto.port }}
-    targetPort:  {{ .Values.servicesEndpoints.pluto.port }}
-{{- end }}
+    port: {{ .Values.servicesEndpoints.tisApi.apiPort }}
+    targetPort:  {{ .Values.servicesEndpoints.tisApi.apiPort }}

@@ -5,19 +5,19 @@ metadata:
   annotations:
     "helm.sh/resource-policy": "keep"
 spec:
-  storageClassName: {{ .Values.services.tisApi.storageClass | quote }}
+  storageClassName: {{ .Values.storageClassName.static | quote }}
   accessModes:
     - ReadWriteMany
   resources:
     requests:
-      storage: 100Gi
+      storage: 1000Gi
   volumeName: uploads    
 ---
-#Service Api
+#Tis Api Grpc
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: service-api-logs
+  name: tis-api-grpc-logs
   annotations:
     "helm.sh/resource-policy": "keep"
 spec:
@@ -25,14 +25,14 @@ spec:
     - ReadWriteOnce
   resources:
     requests:
-      storage: {{ .Values.services.serviceApi.logPvcSize }}
-  storageClassName: {{ .Values.services.serviceApi.storageClass | quote }}
+      storage: {{ .Values.services.tisApiGrpc.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
 ---
-#Tis Api
+#Tis Api Web
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: tis-api-logs
+  name: tis-api-web-logs
   annotations:
     "helm.sh/resource-policy": "keep"
 spec:
@@ -40,86 +40,6 @@ spec:
     - ReadWriteOnce
   resources:
     requests:
-      storage: {{ .Values.services.tisApi.logPvcSize }}
-  storageClassName: {{ .Values.services.tisApi.storageClass | quote }}
+      storage: {{ .Values.services.tisApiWeb.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
 ---
-#Tis Platform
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: tis-platform-logs
-  annotations:
-    "helm.sh/resource-policy": "keep"
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: {{ .Values.services.tisPlatform.logPvcSize }}
-  storageClassName: {{ .Values.services.tisPlatform.storageClass | quote }}
----
-{{- if .Values.stackEnabled.neptune }}
-#tis-gps-listener
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: tis-gps-listener-logs
-  annotations:
-    "helm.sh/resource-policy": "keep"
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: {{ .Values.services.gpsListener.logPvcSize }}
-  storageClassName: {{ .Values.services.gpsListener.storageClass | quote }}
-{{- end }}
----
-#tis-web
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: tis-web-logs
-  annotations:
-    "helm.sh/resource-policy": "keep"
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: {{ .Values.services.tisWeb.logPvcSize }}
-  storageClassName: {{ .Values.services.tisWeb.storageClass | quote }}
----
-{{- if .Values.stackEnabled.neptune }}
-#Neptune-api
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: neptune-api-logs
-  annotations:
-    "helm.sh/resource-policy": "keep"
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: {{ .Values.services.neptuneApi.logPvcSize }}
-  storageClassName: {{ .Values.services.neptuneApi.storageClass | quote }}
-{{- end }}
----
-{{- if .Values.stackEnabled.neptune }}
-#pluto
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: pluto-data
-  annotations:
-    "helm.sh/resource-policy": "keep"
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: {{ .Values.services.pluto.dataPvcSize }}
-  storageClassName: {{ .Values.services.pluto.storageClass | quote }}
-{{- end }}
