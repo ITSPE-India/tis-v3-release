@@ -183,6 +183,7 @@ resource "proxmox_virtual_environment_file" "cloud_config" {
     packages:
       - qemu-guest-agent
       - openssh-server
+      - nfs-common
 
     runcmd:
       - systemctl enable qemu-guest-agent

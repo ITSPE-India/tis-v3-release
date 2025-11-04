@@ -166,3 +166,27 @@
         dest: "~/.kube/config"
         flat: yes
       when: inventory_hostname == groups['masters'][0]
+---
+- name: Taint master nodes to block workloads
+  hosts: localhost
+  connection: local
+  gather_facts: no
+
+  vars:
+    kubeconfig_path: "~/.kube/config"
+
+  tasks:
+    - name: Get master nodes
+      command: kubectl get nodes -o jsonpath='{.items[*].metadata.name}'
+      register: nodes_output
+
+    - name: Filter only master nodes (hostname begins with cepl-master)
+      set_fact:
+        master_nodes: "{{ nodes_output.stdout.split() | select('search', 'cepl-master') | list }}"
+
+    - name: Taint master nodes
+      command: >
+        kubectl taint nodes {{ item }}
+        node-role.kubernetes.io/master=:NoSchedule --overwrite
+      loop: "{{ master_nodes }}"
+      ignore_errors: yes
