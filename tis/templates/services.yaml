@@ -1,25 +1,111 @@
+#tis-api-grpc
 apiVersion: v1
 kind: Service
 metadata:
-  name: tis-api-grpc
+  name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
 spec:
   selector:
-    app: tis-api-grpc
+    app: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
   ports:
   - name: grpc
     protocol: TCP
-    port: {{ .Values.servicesEndpoints.tisApi.grpcPort }}
-    targetPort:  {{ .Values.servicesEndpoints.tisApi.grpcPort }}
+    port: {{ .Values.serviceEndpoints.tisApi.grpcPort }}
+    targetPort:  {{ .Values.serviceEndpoints.tisApi.grpcPort }}
 ---
+#tis-api-web
 apiVersion: v1
 kind: Service
 metadata:
-  name: tis-api-web
+  name: {{ .Values.serviceEndpoints.tisApi.apiHost }}
 spec:
   selector:
-    app: tis-api-web
+    app: {{ .Values.serviceEndpoints.tisApi.apiHost }}
   ports:
-  - name: web
+  - name: api-web
     protocol: TCP
-    port: {{ .Values.servicesEndpoints.tisApi.apiPort }}
-    targetPort:  {{ .Values.servicesEndpoints.tisApi.apiPort }}
+    port: {{ .Values.serviceEndpoints.tisApi.apiPort }}
+    targetPort:  {{ .Values.serviceEndpoints.tisApi.apiPort }}
+---
+#services-api-grpc
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.servicesApi.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.servicesApi.host }}
+  ports:
+  - name: grpc
+    protocol: TCP
+    port: {{ .Values.serviceEndpoints.servicesApi.grpcPort }}
+    targetPort:  {{ .Values.serviceEndpoints.servicesApi.grpcPort }}
+---
+#services-api-golang
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.servicesApiGo.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.servicesApiGo.host }}
+  ports:
+  - name: grpc
+    protocol: TCP
+    port: {{ .Values.serviceEndpoints.servicesApiGo.grpcPort }}
+    targetPort:  {{ .Values.serviceEndpoints.servicesApiGo.grpcPort }}
+---
+#atcc
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.atcc.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.atcc.host }}
+  ports:
+  - name: api
+    protocol: TCP
+    port: {{ .Values.serviceEndpoints.atcc.port }}
+    targetPort:  {{ .Values.serviceEndpoints.atcc.port }}
+---
+#vasd
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.vasd.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.vasd.host }}
+  ports:
+  - name: api
+    protocol: TCP
+    port: {{ .Values.serviceEndpoints.vasd.port }}
+    targetPort:  {{ .Values.serviceEndpoints.vasd.port }}
+---
+#vids
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.vids.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.vids.host }}
+  ports:
+  - name: api
+    protocol: TCP
+    port: {{ .Values.serviceEndpoints.vids.port }}
+    targetPort:  {{ .Values.serviceEndpoints.vids.port }}
+---
+#tis-web
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.tisWeb.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.tisWeb.host }}
+  ports:
+  - name: api
+    protocol: TCP
+    port: {{ .Values.serviceEndpoints.tisWeb.port }}
+    targetPort:  {{ .Values.serviceEndpoints.tisWeb.port }}

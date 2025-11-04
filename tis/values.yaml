@@ -1,3 +1,118 @@
+serviceEndpoints:
+  tisApi:
+    apiHost: tis-api
+    grpcHost: tis-api-grpc
+    apiPort: 7000
+    grpcPort: 50051
+  tisWeb:
+    host: tis-web
+    port: 80
+  servicesApi:
+    host: services-api-grpc
+    grpcPort: 50055
+
+  #itspe-home-detector-receiver(ATCC)
+  atcc:
+    host: atcc-detector-receiver
+    port: 9893
+  #itspe-home-spd-receiver(VASD)
+  vasd:
+    host: vasd-receiver
+    port: 1212
+  #itspe-home-vids-receiver(VIDS)
+  vids:
+    host: vids-receiver
+    port: 9890
+
+  servicesApiGo:
+    host: services-api-go
+    grpcPort: 50556
+
+registy: 717735340984.dkr.ecr.ap-south-1.amazonaws.com
+services:
+  tisApiGrpc:
+    image: tis-api:v3.88.0
+    minReplicas: 1
+    maxReplicas: 5
+    logPvcSize: 3Gi
+    resources:
+      requests:
+        cpu: 1.5 
+        memory: "1900Mi" 
+      limits:
+        cpu:
+        memory: "2000Mi"
+    config:
+      serverConf:
+        webApiWorkers: 4 #default 4
+        grpcWorkers: 32 #default 32
+        deploymentType: prod #default dev
+        viewDocs: 1 #default 1
+
+  tisApiWeb:
+    minReplicas: 1
+    maxReplicas: 4
+    logPvcSize: 3Gi
+    resources:
+      requests:
+        cpu: 1.5
+        memory: "1900Mi" 
+      limits:
+        cpu:
+        memory: "2000Mi"
+
+  servicesApi:
+    image: services-api:v3.87.0
+    minReplicas: 1
+    maxReplicas: 4
+    logPvcSize: 3Gi
+    resources:
+      requests:
+        cpu: 0.5
+        memory: "800Mi"
+      limits:
+        cpu: "" 
+        memory: "900Mi"
+    config:
+      serverConf:
+        grpcWorkers: 32 #default 32
+        atis: off #default off
+        deploymentType: prod #default dev
+
+  servicesApiGo:
+    image: service-api-golang:v3.88.0
+    minReplicas: 1
+    maxReplicas: 4
+    resources:
+      requests:
+        cpu: 0.5
+        memory: "800Mi"
+      limits:
+        cpu: "" 
+        memory: "900Mi"
+
+  tisPlatform:
+    name: tis-platform
+    image: platform-algo-container:v3.87.0
+    logPvcSize: 5Gi
+
+  ruleEngine:
+    name: rule-engine
+    image: rule-engine:v3.87.0
+    logPvcSize: 3Gi
+
+  tisWeb:
+    image: tis-hhvm:v3.88.0
+    logPvcSize: 2Gi
+    config:
+      WebGlobalConfig:
+        v2Url: "https://192.168.1.6"
+        tisServerIp: "192.168.1.6" #better give ip or domain that access through gui
+        tisServerPort: 80
+
+
+
+# tis services config
 storageClassName:
     dynamic: nfs-dynamic-sc
     static: nfs-static-sc
@@ -29,99 +144,9 @@ common:
     wssPort: 8084 #default 8084
 
   rqlite:
-    host: rqlite.rqlite.svc.cluster.local 
+    host: rqlite.rqlite.svc.cluster.local
     port: 4001
+
+
   authLicence: ccT0F804bU8093N3900I5ff4Sfe49Ob58aS3b
   authClient: LSCL
-
-servicesEndpoints:
-  serviceApi:
-    host: service-api
-    grpcPort: 50055
-  tisApi:
-    host: tis-api
-    apiPort: 7000
-    grpcPort: 50051
-  tisWeb:
-    host: tis-web
-    port: 80
-  osrm:
-    host: 103.110.127.248
-    port: 5000
-
-services:
-  tisApiGrpc:
-    image: 717735340984.dkr.ecr.ap-south-1.amazonaws.com/tis-api:v3.87.0
-    minReplicas: 1
-    maxReplicas: 5
-    logPvcSize: 2Gi
-    resources:
-      requests:
-        cpu: 1.5 
-        memory: "1900Mi" 
-      limits:
-        cpu:
-        memory: "2000Mi"
-    config:
-      serverConf:
-        webApiWorkers: 4 #default 4
-        grpcWorkers: 32 #default 32
-        deploymentType: prod #default dev
-        viewDocs: 1 #default 1
-
-  tisApiWeb:
-    minReplicas: 1
-    maxReplicas: 5
-    logPvcSize: 2Gi
-    resources:
-      requests:
-        cpu: 1.5
-        memory: "1900Mi" 
-      limits:
-        cpu:
-        memory: "2000Mi"
-
-  serviceApi:
-    image: 103.110.127.42:5000/services-api:v3.82.0.0
-    minReplicas: 2
-    maxReplicas: 8
-    logPvcSize: 1Gi
-    storageClass: nfs-csi
-    resources:
-      requests:
-        cpu: 0.5
-        memory: "800Mi"
-      limits:
-        cpu: "" 
-        memory: "900Mi"
-    config:
-      serverConf:
-        grpcWorkers: 500 #default 500
-        atis: off #default off
-        deploymentType: prod #default dev
-      algoPt:
-        enabled: 1 #default 0 = off        
-
-  tisPlatform:
-    image: 103.110.127.42:5000/platform-algo-container:v3.82.0.0
-    replicas: 1
-    logPvcSize: 2Gi
-    storageClass: nfs-csi
-    config:
-      algoPt:
-        enabled: 0 #default 0 = off   
-      pa:
-        enabled: False #default False  
-        host: #default ""
-        port: #default ""
-        serverPort: #default ""
-
-  tisWeb:
-    image: 103.110.127.42:5000/tis-hhvm:27
-    logPvcSize: 2Gi
-    storageClass: nfs-csi
-    config:
-      WebGlobalConfig:
-        v2Url: "https://10.8.0.96"
-        tisServerIp: "10.8.0.96" #better give ip or domain that access through gui
-        tisServerPort: 443

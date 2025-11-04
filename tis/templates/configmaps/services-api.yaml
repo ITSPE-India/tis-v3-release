@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: services-api-config
+data:
+  config.ini: |
+{{ tpl (.Files.Get "configs/services-api/config.ini") . | indent 4 }}
+  gps_events_mapping.json: |
+{{ .Files.Get "configs/services-api/gps_events_mapping.json" | indent 4 }}
+  health-check.py: |
+{{ .Files.Get "configs/services-api/health-check.py" | indent 4 }}
