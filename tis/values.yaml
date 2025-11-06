@@ -37,11 +37,11 @@ services:
     logPvcSize: 3Gi
     resources:
       requests:
-        cpu: 1.5 
-        memory: "1900Mi" 
+        cpu: 
+        memory: "" 
       limits:
         cpu:
-        memory: "2000Mi"
+        memory: ""
     config:
       serverConf:
         webApiWorkers: 4 #default 4
@@ -55,11 +55,11 @@ services:
     logPvcSize: 3Gi
     resources:
       requests:
-        cpu: 1.5
-        memory: "1900Mi" 
+        cpu: 
+        memory: "" 
       limits:
         cpu:
-        memory: "2000Mi"
+        memory: ""
 
   servicesApi:
     image: services-api:v3.87.0
@@ -69,10 +69,10 @@ services:
     resources:
       requests:
         cpu: 0.5
-        memory: "800Mi"
+        memory: ""
       limits:
         cpu: "" 
-        memory: "900Mi"
+        memory: ""
     config:
       serverConf:
         grpcWorkers: 32 #default 32
@@ -86,10 +86,10 @@ services:
     resources:
       requests:
         cpu: 0.5
-        memory: "800Mi"
+        memory: ""
       limits:
         cpu: "" 
-        memory: "900Mi"
+        memory: ""
 
   tisPlatform:
     name: tis-platform

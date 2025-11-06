@@ -1,0 +1,57 @@
+- name: Install ingress-nginx using Helm3
+  hosts: localhost
+  become: yes
+  vars_files:
+    - ../group_vars/all.yml
+
+  vars:
+    kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default('/root/.kube/config', true) }}"
+
+  tasks:
+
+    # Ingress-Nginx setup
+    - name: Add ingress-nginx Helm repository
+      kubernetes.core.helm_repository:
+        name: ingress-nginx
+        repo_url: "https://kubernetes.github.io/ingress-nginx"
+
+    - name: Update Helm repositories
+      ansible.builtin.command:
+        cmd: helm repo update
+      changed_when: false
+
+    - name: Install or upgrade ingress-nginx Helm chart
+      kubernetes.core.helm:
+        name: ingress-nginx
+        chart_ref: ingress-nginx/ingress-nginx
+        release_namespace: ingress-nginx
+        create_namespace: true
+        state: present
+        kubeconfig: "{{ kubeconfig_path }}"
+        chart_version: "4.12.1"
+        values_files:
+          - "{{ playbook_dir }}/config/nginx-values.yaml"
+        values:
+          controller:
+            service:
+              loadBalancerIP: "{{ nginx_ip }}"
+              annotations:
+                service.beta.kubernetes.io/azure-load-balancer-health-probe-request-path: "/healthz"
+ 
+
+
+    - name: Wait for ingress-nginx controller pod to be running
+      kubernetes.core.k8s_info:
+        kubeconfig: "{{ kubeconfig_path }}"
+        kind: Pod
+        namespace: ingress-nginx
+        label_selectors:
+          - "app.kubernetes.io/name=ingress-nginx"
+      register: nginx_pods
+      until: nginx_pods.resources | selectattr('status.phase', 'equalto', 'Running') | list | length > 0
+      retries: 20
+      delay: 15
+
+    - name: Display running ingress-nginx pods
+      ansible.builtin.debug:
+        msg: "{{ nginx_pods.resources | map(attribute='metadata.name') | list }}"

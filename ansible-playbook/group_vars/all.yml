@@ -12,3 +12,10 @@ aws_access_key: "AKIA2OHC4FO4NYKB36GF"
 aws_secret_key: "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"
 aws_region: "ap-south-1"
 aws_account: "717735340984"
+
+metallb_pool:
+  #- "192.168.1.6-192.168.1.6"
+  - "192.168.1.101-192.168.1.109"
+
+#nginx
+nginx_ip: "192.168.1.101"    

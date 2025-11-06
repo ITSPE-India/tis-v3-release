@@ -166,7 +166,8 @@
         dest: "~/.kube/config"
         flat: yes
       when: inventory_hostname == groups['masters'][0]
----
+
+
 - name: Taint master nodes to block workloads
   hosts: localhost
   connection: local
