@@ -1,11 +1,6 @@
 # Local .terraform directories
 .terraform/
 
-# Terraform state files
-*.tfstate
-*.tfstate.backup
-*.tfstate.*
-
 # Crash logs
 crash.log
 crash.*.log
