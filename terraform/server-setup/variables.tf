@@ -239,127 +239,124 @@ variable "worker2_storage" {
 }
 
 
-
 # --------------------
-# prometheus Variables
+# worker3 Variables
 # --------------------
-variable "prometheus_name" {
-  description = "Name of prometheus"
+variable "worker3_name" {
+  description = "Name of worker3"
   type        = string
 }
 
-variable "prometheus_node_name" {
-  description = "Node name for prometheus"
+variable "worker3_node_name" {
+  description = "Node name for worker3"
   type        = string
 }
 
-variable "prometheus_ip" {
-  description = "IP address of prometheus"
+variable "worker3_ip" {
+  description = "IP address of worker3"
   type        = string
 }
 
-variable "prometheus_gateway" {
-  description = "Gateway for prometheus"
+variable "worker3_gateway" {
+  description = "Gateway for worker3"
   type        = string
 }
 
-variable "prometheus_username" {
-  description = "Username for prometheus"
+variable "worker3_username" {
+  description = "Username for worker3"
   type        = string
 }
 
-variable "prometheus_password" {
-  description = "Password for prometheus"
+variable "worker3_password" {
+  description = "Password for worker3"
   type        = string
   sensitive   = true
 }
 
-variable "prometheus_dns" {
-  description = "DNS servers for prometheus"
+variable "worker3_dns" {
+  description = "DNS servers for worker3"
   type        = list(string)
 }
 
-variable "prometheus_datastore_id" {
-  description = "Datastore ID for prometheus"
+variable "worker3_datastore_id" {
+  description = "Datastore ID for worker3"
   type        = string
 }
 
-variable "prometheus_cpu_core" {
-  description = "CPU cores for prometheus"
+variable "worker3_cpu_core" {
+  description = "CPU cores for worker3"
   type        = number
 }
 
-variable "prometheus_memory" {
-  description = "Memory (MB) for prometheus"
+variable "worker3_memory" {
+  description = "Memory (MB) for worker3"
   type        = number
 }
 
-variable "prometheus_storage" {
-  description = "storage for prometheus"
+variable "worker3_storage" {
+  description = "storage for worker3"
   type        = number
 }
-
 
 
 
 # --------------------
-# NTP Variables
+# worker4 Variables
 # --------------------
-variable "ntp_name" {
-  description = "Name of ntp"
+variable "worker4_name" {
+  description = "Name of worker4"
   type        = string
 }
 
-variable "ntp_node_name" {
-  description = "Node name for ntp"
+variable "worker4_node_name" {
+  description = "Node name for worker4"
   type        = string
 }
 
-variable "ntp_ip" {
-  description = "IP address of ntp"
+variable "worker4_ip" {
+  description = "IP address of worker4"
   type        = string
 }
 
-variable "ntp_gateway" {
-  description = "Gateway for ntp"
+variable "worker4_gateway" {
+  description = "Gateway for worker4"
   type        = string
 }
 
-variable "ntp_username" {
-  description = "Username for ntp"
+variable "worker4_username" {
+  description = "Username for worker4"
   type        = string
 }
 
-variable "ntp_password" {
-  description = "Password for ntp"
+variable "worker4_password" {
+  description = "Password for worker4"
   type        = string
   sensitive   = true
 }
 
-variable "ntp_dns" {
-  description = "DNS servers for ntp"
+variable "worker4_dns" {
+  description = "DNS servers for worker4"
   type        = list(string)
 }
 
-variable "ntp_datastore_id" {
-  description = "Datastore ID for ntp"
+variable "worker4_datastore_id" {
+  description = "Datastore ID for worker4"
   type        = string
 }
 
-variable "ntp_cpu_core" {
-  description = "CPU cores for ntp"
+variable "worker4_cpu_core" {
+  description = "CPU cores for worker4"
   type        = number
 }
 
-variable "ntp_memory" {
-  description = "Memory (MB) for ntp"
+variable "worker4_memory" {
+  description = "Memory (MB) for worker4"
   type        = number
 }
 
-variable "ntp_storage" {
-  description = "storage for ntp"
+variable "worker4_storage" {
+  description = "storage for worker4"
   type        = number
 }
-
 
 

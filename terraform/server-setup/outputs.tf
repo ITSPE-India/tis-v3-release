@@ -59,32 +59,35 @@ output "worker2_details" {
   sensitive = true
 }
 
-output "prometheus_details" {
+
+
+output "worker3_details" {
   value = {
-    id       = module.prometheus.vm_id
-    name     = module.prometheus.vm_name
-    ip       = module.prometheus.vm_ip
-    gateway  = module.prometheus.vm_gateway
-    username = module.prometheus.vm_username
-    password = module.prometheus.vm_password
-    disk_size = module.prometheus.vm_storage
-    cpu_cores = module.prometheus.vm_cpu_core
-    memory    = module.prometheus.vm_memory
+    id       = module.worker3.vm_id
+    name     = module.worker3.vm_name
+    ip       = module.worker3.vm_ip
+    gateway  = module.worker3.vm_gateway
+    username = module.worker3.vm_username
+    password = module.worker3.vm_password
+    disk_size = module.worker3.vm_storage
+    cpu_cores = module.worker3.vm_cpu_core
+    memory    = module.worker3.vm_memory
   }
   sensitive = true
 }
 
-output "ntp_details" {
+
+output "worker4_details" {
   value = {
-    id       = module.ntp.vm_id
-    name     = module.ntp.vm_name
-    ip       = module.ntp.vm_ip
-    gateway  = module.ntp.vm_gateway
-    username = module.ntp.vm_username
-    password = module.ntp.vm_password
-    disk_size = module.ntp.vm_storage
-    cpu_cores = module.ntp.vm_cpu_core
-    memory    = module.ntp.vm_memory
+    id       = module.worker4.vm_id
+    name     = module.worker4.vm_name
+    ip       = module.worker4.vm_ip
+    gateway  = module.worker4.vm_gateway
+    username = module.worker4.vm_username
+    password = module.worker4.vm_password
+    disk_size = module.worker4.vm_storage
+    cpu_cores = module.worker4.vm_cpu_core
+    memory    = module.worker4.vm_memory
   }
   sensitive = true
 }

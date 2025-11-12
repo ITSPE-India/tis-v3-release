@@ -102,7 +102,7 @@ services:
     logPvcSize: 3Gi
 
   tisWeb:
-    image: tis-hhvm:v3.88.0
+    image: tis-hhvm:v3.88.2
     logPvcSize: 2Gi
     config:
       WebGlobalConfig:
@@ -125,20 +125,20 @@ common:
 
   # user normal redis or redis cluster      
   redis:
-    host: redis-master.redis.svc.cluster.local
+    host: 192.168.1.6
     port: 6379
     username:
     password:
     is_cluster: 0  # 1 true 0 false
 
   celeryRedis:
-    host: redis-master.redis.svc.cluster.local
+    host: 192.168.1.6
     port: 6379
     username:
     password:
 
   mqtt:
-    host: emqx.emqx.svc.cluster.local
+    host: 192.168.1.6
     port: 1883 #default 1883 
     wsPort: 8083 #default 8083
     wssPort: 8084 #default 8084
