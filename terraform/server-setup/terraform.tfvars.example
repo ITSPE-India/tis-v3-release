@@ -1,23 +1,77 @@
-# vm1
-vm1_name   = "test-ubuntu1"
-vm1_node_name = "cepl-proxmox-server2"
-vm1_ip = "192.168.1.10"
-vm1_gateway = "192.168.1.1"
-vm1_username = "ubuntu"
-vm1_password = "itspe"
-vm1_dns = ["8.8.8.8","1.1.1.1"]
-vm1_datastore_id =  "sdc-storage"
-vm1_cpu_core = 2
-vm1_memory = 2048
+#master1
+master1_name   = "cepl-master1"
+master1_node_name = "cepl"
+master1_ip = "192.168.1.40"
+master1_gateway = "192.168.1.1"
+master1_username = "cepl"
+master1_password = "cepl123"
+master1_dns = ["8.8.8.8","1.1.1.1"]
+master1_datastore_id =  "sdc-storage"
+master1_cpu_core = 2
+master1_memory = 2048
+master1_storage = 50
 
-#vm2
-vm2_name   = "test-ubuntu2"
-vm2_node_name = "cepl-proxmox-server2"
-vm2_ip = "192.168.1.12"
-vm2_gateway = "192.168.1.1"
-vm2_username = "ubuntu"
-vm2_password = "itspe"
-vm2_dns = ["8.8.8.8","1.1.1.1"]
-vm2_datastore_id =  "sdc-storage"
-vm2_cpu_core = 2
-vm2_memory = 2048
+#master2
+master2_name   = "cepl-master2"
+master2_node_name = "cepl-proxmox-server2"
+master2_ip = "192.168.1.41"
+master2_gateway = "192.168.1.1"
+master2_username = "cepl"
+master2_password = "cepl123"
+master2_dns = ["8.8.8.8","1.1.1.1"]
+master2_datastore_id =  "sdc-storage"
+master2_cpu_core = 2
+master2_memory = 4096
+master2_storage = 50
+
+#worker1
+worker1_name   = "cepl-worker1"
+worker1_node_name = "cepl"
+worker1_ip = "192.168.1.42"
+worker1_gateway = "192.168.1.1"
+worker1_username = "cepl"
+worker1_password = "cepl123"
+worker1_dns = ["8.8.8.8","1.1.1.1"]
+worker1_datastore_id =  "sdc-storage"
+worker1_cpu_core = 4
+worker1_memory = 8192
+worker1_storage = 100
+
+#worker2
+worker2_name   = "cepl-worker2"
+worker2_node_name = "cepl"
+worker2_ip = "192.168.1.43"
+worker2_gateway = "192.168.1.1"
+worker2_username = "cepl"
+worker2_password = "cepl123"
+worker2_dns = ["8.8.8.8","1.1.1.1"]
+worker2_datastore_id =  "sdc-storage"
+worker2_cpu_core = 4
+worker2_memory = 8192
+worker2_storage = 100
+
+#worker3
+worker3_name   = "cepl-worker3"
+worker3_node_name = "cepl-proxmox-server2"
+worker3_ip = "192.168.1.44"
+worker3_gateway = "192.168.1.1"
+worker3_username = "cepl"
+worker3_password = "cepl123"
+worker3_dns = ["8.8.8.8","1.1.1.1"]
+worker3_datastore_id =  "sdc-storage"
+worker3_cpu_core = 4
+worker3_memory = 8192
+worker3_storage = 100
+
+#worker4
+worker4_name   = "cepl-worker4"
+worker4_node_name = "cepl-proxmox-server2"
+worker4_ip = "192.168.1.45"
+worker4_gateway = "192.168.1.1"
+worker4_username = "cepl"
+worker4_password = "cepl123"
+worker4_dns = ["8.8.8.8","1.1.1.1"]
+worker4_datastore_id =  "sdc-storage"
+worker4_cpu_core = 4
+worker4_memory = 8192
+worker4_storage = 100
