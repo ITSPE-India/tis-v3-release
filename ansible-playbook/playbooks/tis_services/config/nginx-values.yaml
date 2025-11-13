@@ -402,17 +402,18 @@ serviceAccount:
 imagePullSecrets: []
 #Editable  code
 tcp:
+  "8888": "default/tis-web:80"
   "8083": "emqx/emqx:8083"
   "8084": "emqx/emqx:8084"
   "1883": "emqx/emqx:1883"
   "8883": "emqx/emqx:8883"
   "6379": "redis/redis-headless:6379"
-  "7000": "default/tis-api"
-  "50051": "default/tis-api-grpc"
+  "7000": "default/tis-api:7000"
+  "50051": "default/tis-api-grpc:50051"
   "50055": "default/services-api-grpc:50055"
-  "9893": "default/atcc-detector-receiver"
-  "1212": "default/vasd-receiver"
-  "9890": "default/vids-receiver"
+  "9893": "default/atcc-detector-receiver:9893"
+  "1212": "default/vasd-receiver:1212"
+  "9890": "default/vids-receiver:9890"
   "50556": "default/services-api-go:50556"
 
 udp: {}

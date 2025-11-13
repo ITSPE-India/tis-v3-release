@@ -301,7 +301,6 @@ spec:
         persistentVolumeClaim:
           claimName: uploads
 ---
-{{/*
 #home-detector-receiver(ATCC)
 apiVersion: apps/v1
 kind: Deployment
@@ -369,7 +368,7 @@ spec:
 
         - name: services-api-config
           mountPath: /itspe-configs/adapters/config.ini
-          subPath: config.ini
+          subPath: atcc.config.ini
         - name: services-api-config
           mountPath: /itspe-configs/adapters/gps_events_mapping.json
           subPath: gps_events_mapping.json
@@ -464,7 +463,7 @@ spec:
 
         - name: services-api-config
           mountPath: /itspe-configs/adapters/config.ini
-          subPath: config.ini
+          subPath: atcc.config.ini
         - name: services-api-config
           mountPath: /itspe-configs/adapters/gps_events_mapping.json
           subPath: gps_events_mapping.json
@@ -559,13 +558,13 @@ spec:
 
         - name: services-api-config
           mountPath: /itspe-configs/adapters/config.ini
-          subPath: config.ini
+          subPath: atcc.config.ini
         - name: services-api-config
           mountPath: /itspe-configs/adapters/gps_events_mapping.json
           subPath: gps_events_mapping.json
 
         - name: {{ .Values.serviceEndpoints.vids.host }}-logs
-          mountPath: /itspe-logs
+          mountPath: /itspe-logs/adapters
         - name: uploads
           mountPath: /uploads
           subPath: uploads
@@ -585,7 +584,6 @@ spec:
       - name: uploads
         persistentVolumeClaim:
           claimName: uploads
-*/}}
 ---
 #Services-api-golang
 apiVersion: apps/v1
@@ -620,7 +618,7 @@ spec:
 
         volumeMounts:
         - name: services-api-config
-          mountPath:  /itspe-configs/adapters/config.ini
+          mountPath:  /config.ini
           subPath: config.ini
 
         - name: uploads
@@ -774,6 +772,8 @@ spec:
         - name: uploads
           mountPath: /var/www/html/tis-v2/uploads
           subPath: uploads
+      imagePullSecrets:
+      - name: ecr-cred
       volumes:
       - name: tis-web-config
         configMap:

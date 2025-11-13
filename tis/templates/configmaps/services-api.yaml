@@ -9,3 +9,5 @@ data:
 {{ .Files.Get "configs/services-api/gps_events_mapping.json" | indent 4 }}
   health-check.py: |
 {{ .Files.Get "configs/services-api/health-check.py" | indent 4 }}
+  atcc.config.ini: |
+{{ tpl (.Files.Get "configs/services-api/atcc.config.ini") . | indent 4 }}

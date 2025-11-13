@@ -32,8 +32,8 @@ registy: 717735340984.dkr.ecr.ap-south-1.amazonaws.com
 services:
   tisApiGrpc:
     image: tis-api:v3.88.0
-    minReplicas: 1
-    maxReplicas: 5
+    minReplicas: 4
+    maxReplicas: 8
     logPvcSize: 3Gi
     resources:
       requests:
@@ -50,7 +50,7 @@ services:
         viewDocs: 1 #default 1
 
   tisApiWeb:
-    minReplicas: 1
+    minReplicas: 2
     maxReplicas: 4
     logPvcSize: 3Gi
     resources:
@@ -63,8 +63,8 @@ services:
 
   servicesApi:
     image: services-api:v3.87.0
-    minReplicas: 1
-    maxReplicas: 4
+    minReplicas: 4
+    maxReplicas: 8
     logPvcSize: 3Gi
     resources:
       requests:
@@ -81,7 +81,7 @@ services:
 
   servicesApiGo:
     image: service-api-golang:v3.88.0
-    minReplicas: 1
+    minReplicas: 2
     maxReplicas: 4
     resources:
       requests:
@@ -110,6 +110,37 @@ services:
         tisServerIp: "192.168.1.6" #better give ip or domain that access through gui
         tisServerPort: 80
 
+# services api recivers (atcc,vids,vasd)
+  atcc:
+    minReplicas: 2
+    maxReplicas: 4
+    resources:
+      requests:
+        cpu: 0.5
+        memory: ""
+      limits:
+        cpu: "" 
+        memory: ""
+  vids:
+    minReplicas: 2
+    maxReplicas: 4
+    resources:
+      requests:
+        cpu: 0.5
+        memory: ""
+      limits:
+        cpu: "" 
+        memory: ""
+  vasd:
+    minReplicas: 2
+    maxReplicas: 4
+    resources:
+      requests:
+        cpu: 0.5
+        memory: ""
+      limits:
+        cpu: "" 
+        memory: ""
 
 
 # tis services config
