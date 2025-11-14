@@ -1,0 +1,49 @@
+---
+- name: Install Prometheus using Helm
+  hosts: localhost
+  become: yes
+  vars_files:
+    - ../group_vars/all.yml
+
+  vars:
+    kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default('/root/.kube/config', true) }}"
+
+  tasks:
+
+    - name: Add Prometheus Helm repository
+      kubernetes.core.helm_repository:
+        name: prometheus-community
+        repo_url: "https://prometheus-community.github.io/helm-charts"
+
+    - name: Update Helm repositories
+      ansible.builtin.command:
+        cmd: helm repo update
+      changed_when: false
+
+    - name: Install or upgrade Prometheus Helm chart
+      kubernetes.core.helm:
+        name: prometheus
+        chart_ref: prometheus-community/prometheus
+        release_namespace: monitoring
+        create_namespace: true
+        state: present
+        chart_version: "27.45.0"
+        kubeconfig: "{{ kubeconfig_path }}"
+        values_files:
+          - "{{ playbook_dir }}/config/prometheus-values.yaml"
+
+    - name: Wait for Prometheus pods to be ready
+      kubernetes.core.k8s_info:
+        kubeconfig: "{{ kubeconfig_path }}"
+        kind: Pod
+        namespace: monitoring
+        label_selectors:
+          - "app=prometheus"
+      register: prometheus_pods
+      until: prometheus_pods.resources | selectattr('status.phase', 'equalto', 'Running') | list | length > 0
+      retries: 20
+      delay: 15
+
+    - name: Show Prometheus running pods
+      ansible.builtin.debug:
+        msg: "{{ prometheus_pods.resources | map(attribute='metadata.name') | list }}"

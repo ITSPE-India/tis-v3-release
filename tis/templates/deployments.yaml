@@ -637,10 +637,11 @@ spec:
 ---
 #Rule-engine
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: {{ .Values.services.ruleEngine.name }}
 spec:
+  replicas: 1
   selector:
     matchLabels:
       app: {{ .Values.services.ruleEngine.name }}
@@ -706,11 +707,13 @@ spec:
         persistentVolumeClaim:
           claimName: uploads
 ---
+#tis-web
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: {{ .Values.serviceEndpoints.tisWeb.host }}
 spec:
+  serviceName: {{ .Values.serviceEndpoints.tisWeb.host }}
   replicas: 1
   selector:
     matchLabels:
@@ -784,3 +787,42 @@ spec:
       - name: uploads
         persistentVolumeClaim:
           claimName: uploads
+---
+#rtsptoweb
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: rtspt-web
+spec:
+  serviceName: rtspt-web
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rtspt-web
+  template:
+    metadata:
+      labels:
+        app: rtspt-web
+      annotations:
+        checksum/rtspt-web: {{ include (print $.Template.BasePath "/configmaps/rtspt-web.yaml") . | sha256sum }}
+    spec:
+      containers:
+      - name: rtspt-web
+        image: ghcr.io/deepch/rtsptoweb:latest
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        ports:
+        - name: rtsp-web
+          containerPort: 8089
+
+        volumeMounts:
+
+        - name: rtsp-web-config
+          mountPath: /config/config.json
+          subPath: config.json
+
+      volumes:
+      - name: rtsp-web-config
+        configMap:
+          name: rtsp-web-config

@@ -1,0 +1,573 @@
+{
+  "channel_defaults": {},
+  "server": {
+    "debug": true,
+    "http_debug": false,
+    "http_demo": true,
+    "http_dir": "web",
+    "http_login": "demo",
+    "http_password": "demo",
+    "http_port": ":8089",
+    "https": false,
+    "https_auto_tls": false,
+    "https_auto_tls_name": "",
+    "https_cert": "server.crt",
+    "https_key": "server.key",
+    "https_port": ":443",
+    "ice_credential": "",
+    "ice_servers": [
+      "stun:stun.l.google.com:19302"
+    ],
+    "ice_username": "",
+    "log_level": "debug",
+    "rtsp_port": ":5541",
+    "token": {
+      "backend": "http://127.0.0.1/test.php",
+      "enable": false
+    },
+    "webrtc_port_max": 0,
+    "webrtc_port_min": 0
+  },
+  "streams": {
+    "PTZ0001": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.10:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0001"
+    },
+    "PTZ0002": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.11:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0002"
+    },
+    "PTZ0003": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.12:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0003"
+    },
+    "PTZ0004": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.13:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0004"
+    },
+    "PTZ0005": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.14:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0005"
+    },
+    "PTZ0006": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.15:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0006"
+    },
+    "PTZ0007": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.16:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0007"
+    },
+    "PTZ0008": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.17:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0008"
+    },
+    "PTZ0009": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.18:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0009"
+    },
+    "PTZ0010": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.19:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0010"
+    },
+    "PTZ0011": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.20:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0011"
+    },
+    "PTZ0012": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.21:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0012"
+    },
+    "PTZ0013": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.22:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0013"
+    },
+    "PTZ0014": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.23:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0014"
+    },
+    "PTZ0015": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.24:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0015"
+    },
+    "PTZ0016": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.25:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0016"
+    },
+    "PTZ0017": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.26:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0017"
+    },
+    "PTZ0018": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.27:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0018"
+    },
+    "PTZ0019": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.28:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0019"
+    },
+    "PTZ0020": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.29:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0020"
+    },
+    "PTZ0021": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.30:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0021"
+    },
+    "PTZ0022": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.31:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0022"
+    },
+    "PTZ0023": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.32:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0023"
+    },
+    "PTZ0024": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.33:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0024"
+    },
+    "PTZ0025": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.34:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0025"
+    },
+    "PTZ0026": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.35:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0026"
+    },
+    "PTZ0027": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.36:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0027"
+    },
+    "PTZ0028": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.37:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0028"
+    },
+    "PTZ0029": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.38:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0029"
+    },
+    "PTZ0030": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.39:554/avstream/channel=1/stream=1.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "PTZ0030"
+    },
+    "VIDS0001": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.51:554/avstream/channel=1/stream=2.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0001"
+    },
+    "VIDS0002": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.52:554/avstream/channel=1/stream=2.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0002"
+    },
+    "VIDS0003": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.53:554/avstream/channel=1/stream=2.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0003"
+    },
+    "VIDS0004": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.54:554/avstream/channel=1/stream=2.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0004"
+    },
+    "VIDS0005": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.55:554/avstream/channel=1/stream=2.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0005"
+    },
+    "VIDS0006": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.56:554/avstream/channel=1/stream=2.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0006"
+    },
+    "VIDS0007": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.57:554/avstream/channel=1/stream=2.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0007"
+    },
+    "VIDS0008": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.58:554/avstream/channel=1/stream=2.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0008"
+    },
+    "VIDS0010": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.60:554/avstream/channel=1/stream=2.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0010"
+    },
+    "VIDS0009": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.59:554/avstream/channel=1/stream=2.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0009"
+    },
+    "VIDS0011": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.61:554/avstream/channel=1/stream=2.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0011"
+    },
+    "VIDS0012": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.62:554/avstream/channel=1/stream=2.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0012"
+    },
+    "VIDS0013": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.63:554/avstream/channel=1/stream=2.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0013"
+    },
+    "VIDS0014": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.64:554/avstream/channel=1/stream=2.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0014"
+    },
+    "VIDS0015": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://admin:admin123@192.168.1.65:554/avstream/channel=1/stream=2.sdp",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0015"
+    }
+  }
+}

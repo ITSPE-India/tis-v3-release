@@ -56,10 +56,10 @@ services:
     resources:
       requests:
         cpu: 
-        memory: "" 
+        memory: "1000Mi" 
       limits:
         cpu:
-        memory: ""
+        memory: "1900Mi"
 
   servicesApi:
     image: services-api:v3.87.0

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rtsp-web-config
+data:
+  config.json: |
+{{ tpl (.Files.Get "configs/rtsptoweb/config.json") . | indent 4 }}

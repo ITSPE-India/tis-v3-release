@@ -109,3 +109,17 @@ spec:
     protocol: TCP
     port: {{ .Values.serviceEndpoints.tisWeb.port }}
     targetPort:  {{ .Values.serviceEndpoints.tisWeb.port }}
+---
+#rtsp-web
+apiVersion: v1
+kind: Service
+metadata:
+  name: rtspt-web
+spec:
+  selector:
+    app: rtspt-web
+  ports:
+  - name: rtsp-web
+    protocol: TCP
+    port: 8089
+    targetPort:  8089
