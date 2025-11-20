@@ -1,9 +1,10 @@
 #tis-platform
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: {{ .Values.services.tisPlatform.name }}
 spec:
+  replicas: 1
   selector:
     matchLabels:
       app: {{ .Values.services.tisPlatform.name }}
