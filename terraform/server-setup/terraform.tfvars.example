@@ -1,14 +1,14 @@
 #master1
-master1_name   = "cepl-master1"
-master1_node_name = "cepl"
-master1_ip = "192.168.1.40"
-master1_gateway = "192.168.1.1"
-master1_username = "cepl"
-master1_password = "cepl123"
+master1_name   = "sand-office-master1"
+master1_node_name = "sand1"
+master1_ip = "192.168.75.101"
+master1_gateway = "192.168.75.1"
+master1_username = "itspe"
+master1_password = "itspe"
 master1_dns = ["8.8.8.8","1.1.1.1"]
-master1_datastore_id =  "sdc-storage"
-master1_cpu_core = 2
-master1_memory = 2048
+master1_datastore_id =  "sand1-data"
+master1_cpu_core = 4
+master1_memory = 4096
 master1_storage = 50
 
 #master2

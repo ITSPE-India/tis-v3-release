@@ -13,7 +13,7 @@ output "master1_details" {
   sensitive = true   # hides sensitive data when showing outputs
 }
 
-
+/*
 output "master2_details" {
   value = {
     id       = module.master2.vm_id
@@ -91,3 +91,4 @@ output "worker4_details" {
   }
   sensitive = true
 }
+*/
