@@ -130,7 +130,7 @@
       command: microk8s config
       register: microk8s_kubeconfig
 
-    - name: Create .kube directory for cepl user
+    - name: Create .kube directory for itspe user
       file:
         path: "/home/{{ ansible_user }}/.kube"
         state: directory
@@ -181,9 +181,9 @@
       command: kubectl get nodes -o jsonpath='{.items[*].metadata.name}'
       register: nodes_output
 
-    - name: Filter only master nodes (hostname begins with cepl-master)
+    - name: Filter only master nodes (hostname begins with sand-office)
       set_fact:
-        master_nodes: "{{ nodes_output.stdout.split() | select('search', 'cepl-master') | list }}"
+        master_nodes: "{{ nodes_output.stdout.split() | select('search', 'sand-office') | list }}"
 
     - name: Taint master nodes
       command: >

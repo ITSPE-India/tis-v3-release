@@ -1,6 +1,6 @@
 ---
-ansible_user: cepl
-ansible_ssh_pass: cepl123
+ansible_user: itspe
+ansible_ssh_pass: itspe
 microk8s_version: "1.34/stable"
 
 nfs_host: "192.168.1.141"
@@ -14,7 +14,7 @@ aws_region: "ap-south-1"
 aws_account: "717735340984"
 
 metallb_pool:
-  - "192.168.1.101-192.168.1.109"
+  - "192.168.75.200-192.168.75.200"
 
 #nginx
-nginx_ip: "192.168.1.101"    
+nginx_ip: "192.168.75.200"

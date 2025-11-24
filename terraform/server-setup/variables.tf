@@ -299,7 +299,6 @@ variable "worker3_storage" {
 }
 
 
-/*
 
 # --------------------
 # worker4 Variables
@@ -359,5 +358,3 @@ variable "worker4_storage" {
   description = "storage for worker4"
   type        = number
 }
-
-*/

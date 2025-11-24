@@ -2,17 +2,17 @@
 all:
   hosts:
     master1:
-      ansible_host: 192.168.1.40
+      ansible_host: 192.168.75.101
     master2:
-      ansible_host: 192.168.1.41
+      ansible_host: 192.168.75.102
     worker1:
-      ansible_host: 192.168.1.42
+      ansible_host: 192.168.75.113
     worker2:
-      ansible_host: 192.168.1.43
+      ansible_host: 192.168.75.115
     worker3:
-      ansible_host: 192.168.1.44
+      ansible_host: 192.168.75.116
     worker4:
-      ansible_host: 192.168.1.45
+      ansible_host: 192.168.75.117
 
 
 

@@ -24,7 +24,7 @@ module "master1" {
     proxmox_virtual_environment_file.cloud_config_node1
   ]
 }
-/*
+
 # master2
 module "master2" {
   source = "./modules/vm"
@@ -162,7 +162,7 @@ module "worker4" {
     proxmox_virtual_environment_file.cloud_config_node2
   ]
 }
-*/
+
 resource "proxmox_virtual_environment_download_file" "ubuntu_cloud_image_node1" {
   content_type = "import"
   datastore_id = "local"
@@ -172,7 +172,7 @@ resource "proxmox_virtual_environment_download_file" "ubuntu_cloud_image_node1" 
   file_name = "noble-server-cloudimg-amd64.qcow2"
 }
 
-/*
+
 resource "proxmox_virtual_environment_download_file" "ubuntu_cloud_image_node2" {
   content_type = "import"
   datastore_id = "local"
@@ -182,7 +182,6 @@ resource "proxmox_virtual_environment_download_file" "ubuntu_cloud_image_node2" 
   file_name = "noble-server-cloudimg-amd64.qcow2"
 }
 
-*/
 
 resource "proxmox_virtual_environment_file" "cloud_config_node1" {
   content_type = "snippets"
@@ -210,11 +209,11 @@ resource "proxmox_virtual_environment_file" "cloud_config_node1" {
     file_name = "cloud-config.yaml"
   }
 }
-/*
+
 resource "proxmox_virtual_environment_file" "cloud_config_node2" {
   content_type = "snippets"
   datastore_id = "local"
-  node_name    = "cepl-proxmox-server2"
+  node_name    = "sand2"
 
   source_raw {
     data = <<-EOF
@@ -237,4 +236,3 @@ resource "proxmox_virtual_environment_file" "cloud_config_node2" {
     file_name = "cloud-config.yaml"
   }
 }
-*/
