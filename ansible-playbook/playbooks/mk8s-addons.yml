@@ -1,5 +1,5 @@
 ---
-- name: Enable MetalLB
+- name: Enable microk8s addons
   hosts: master1
   become: yes
   vars_files:
@@ -9,3 +9,9 @@
   tasks:
     - name: Enable MetalLB address pool
       command: "microk8s enable metallb:{{ metallb_pool | join(',') }}"
+
+    - name: Enalbe rbac
+      command: "microk8s enable rbac"
+
+    - name: Enable Metrics Server
+      command: "microk8s enable metrics-server"

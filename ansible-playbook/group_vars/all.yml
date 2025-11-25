@@ -2,16 +2,14 @@
 ansible_user: itspe
 ansible_ssh_pass: itspe
 microk8s_version: "1.34/stable"
+#nfs
+nfs_host: "192.168.75.111"
+nfs_dynamic_path: "/mnt/office-true-nas-data/dynamic-data"
+nfs_static_path: "/mnt/office-true-nas-data/static-data"
 
-nfs_host: "192.168.1.141"
-nfs_dynamic_path: "/volume1/cepl-dynamic-pv"
-nfs_static_path: "/volume1/cepl-static-pv"
-
-#aws
-aws_access_key: "AKIA2OHC4FO4NYKB36GF"
-aws_secret_key: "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"
-aws_region: "ap-south-1"
-aws_account: "717735340984"
+#docker registry
+private_registry_ip: "103.110.127.42"
+private_registry_port: "5000"
 
 metallb_pool:
   - "192.168.75.200-192.168.75.200"

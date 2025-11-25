@@ -177,13 +177,23 @@
     kubeconfig_path: "~/.kube/config"
 
   tasks:
+
+    - name: Install Kubectl Locally
+      snap:
+        name: kubectl
+        classic: yes
+      register: local_kubectl_install
+      retries: 3
+      delay: 5
+      until: local_kubectl_install is success
+
     - name: Get master nodes
       command: kubectl get nodes -o jsonpath='{.items[*].metadata.name}'
       register: nodes_output
 
-    - name: Filter only master nodes (hostname begins with sand-office)
+    - name: Filter only master nodes (hostname begins with sand-office-worker)
       set_fact:
-        master_nodes: "{{ nodes_output.stdout.split() | select('search', 'sand-office') | list }}"
+        master_nodes: "{{ nodes_output.stdout.split() | select('search', 'sand-office-master') | list }}"
 
     - name: Taint master nodes
       command: >

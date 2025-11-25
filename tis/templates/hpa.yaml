@@ -1,14 +1,14 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
+  name: service-api-hpa
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
-  minReplicas: {{ .Values.services.tisApiGrpc.minReplicas }}
-  maxReplicas: {{ .Values.services.tisApiGrpc.maxReplicas }}
+    name: service-api
+  minReplicas: {{ .Values.services.serviceApi.minReplicas }}
+  maxReplicas: {{ .Values.services.serviceApi.maxReplicas }}
   metrics:
   # - type: Resource
   #   resource:
@@ -33,14 +33,14 @@ spec:
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: services-api-hpa
+  name: tis-api-hpa
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: services-api-grpc
-  minReplicas: {{ .Values.services.servicesApi.minReplicas }}
-  maxReplicas: {{ .Values.services.servicesApi.maxReplicas }}
+    name: tis-api
+  minReplicas: {{ .Values.services.tisApi.minReplicas }}
+  maxReplicas: {{ .Values.services.tisApi.maxReplicas }}
   metrics:
   # - type: Resource
   #   resource:
@@ -62,17 +62,18 @@ spec:
           value: 50
           periodSeconds: 15
 ---
+{{- if .Values.stackEnabled.neptune }}
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: services-api-go-hpa
+  name: neptune-api-hpa
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: services-api-go
-  minReplicas: {{ .Values.services.servicesApiGo.minReplicas }}
-  maxReplicas: {{ .Values.services.servicesApiGo.maxReplicas }}
+    name: neptune-api
+  minReplicas: {{ .Values.services.neptuneApi.minReplicas }}
+  maxReplicas: {{ .Values.services.neptuneApi.maxReplicas }}
   metrics:
   # - type: Resource
   #   resource:
@@ -93,31 +94,27 @@ spec:
         - type: Percent
           value: 50
           periodSeconds: 15
+{{- end }}
 ---
+{{- if .Values.stackEnabled.neptune }}
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: {{ .Values.serviceEndpoints.atcc.host }}-hpa
+  name: pluto-hpa
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: {{ .Values.serviceEndpoints.atcc.host }}
-  minReplicas: {{ .Values.services.atcc.minReplicas }}
-  maxReplicas: {{ .Values.services.atcc.maxReplicas }}
+    name: pluto
+  minReplicas: {{ .Values.services.pluto.minReplicas }}
+  maxReplicas: {{ .Values.services.pluto.maxReplicas }}
   metrics:
-  # - type: Resource
-  #   resource:
-  #     name: cpu
-  #     target:
-  #       type: Utilization
-  #       averageUtilization: 80
   - type: Resource
     resource:
       name: memory
       target:
         type: Utilization
-        averageUtilization: 90
+        averageUtilization: 85
   behavior:
       scaleUp:
         stabilizationWindowSeconds: 120
@@ -125,31 +122,27 @@ spec:
         - type: Percent
           value: 50
           periodSeconds: 15
+{{- end }}
 ---
+{{- if .Values.stackEnabled.rq }}
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: {{ .Values.serviceEndpoints.vids.host }}-hpa
+  name: tis-api-worker-hpa
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: {{ .Values.serviceEndpoints.vids.host }}
-  minReplicas: {{ .Values.services.vids.minReplicas }}
-  maxReplicas: {{ .Values.services.vids.maxReplicas }}
+    name: tis-api-worker
+  minReplicas: {{ .Values.services.tisApiWorker.minReplicas }}
+  maxReplicas: {{ .Values.services.tisApiWorker.maxReplicas }}
   metrics:
-  # - type: Resource
-  #   resource:
-  #     name: cpu
-  #     target:
-  #       type: Utilization
-  #       averageUtilization: 80
   - type: Resource
     resource:
       name: memory
       target:
         type: Utilization
-        averageUtilization: 90
+        averageUtilization: 85
   behavior:
       scaleUp:
         stabilizationWindowSeconds: 120
@@ -157,31 +150,27 @@ spec:
         - type: Percent
           value: 50
           periodSeconds: 15
+{{- end }}
 ---
+{{- if .Values.stackEnabled.rq }}
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: {{ .Values.serviceEndpoints.vasd.host }}-hpa
+  name: tis-platform-worker-hpa
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: {{ .Values.serviceEndpoints.vasd.host }}
-  minReplicas: {{ .Values.services.vasd.minReplicas }}
-  maxReplicas: {{ .Values.services.vasd.maxReplicas }}
+    name: tis-platform-worker
+  minReplicas: {{ .Values.services.tisPlatformWorker.minReplicas }}
+  maxReplicas: {{ .Values.services.tisPlatformWorker.maxReplicas }}
   metrics:
-  # - type: Resource
-  #   resource:
-  #     name: cpu
-  #     target:
-  #       type: Utilization
-  #       averageUtilization: 80
   - type: Resource
     resource:
       name: memory
       target:
         type: Utilization
-        averageUtilization: 90
+        averageUtilization: 85
   behavior:
       scaleUp:
         stabilizationWindowSeconds: 120
@@ -189,3 +178,4 @@ spec:
         - type: Percent
           value: 50
           periodSeconds: 15
+{{- end }}

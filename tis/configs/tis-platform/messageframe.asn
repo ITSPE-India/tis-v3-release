@@ -1,0 +1,24 @@
+MessageFrame DEFINITIONS ::= BEGIN 
+
+
+--MessageFrame structure
+MessageFrame ::= SEQUENCE {
+    messageId MESSAGE-ID-AND-TYPE.&id({MessageTypes}),
+    value MESSAGE-ID-AND-TYPE.&Type({MessageTypes}{@.messageId}),
+    ...
+}
+
+--MESSAGE-ID-AND-TYPE structure 
+MESSAGE-ID-AND-TYPE ::= CLASS {
+    &id DSRCmsgID UNIQUE,
+    &Type
+} WITH SYNTAX {&Type IDENTIFIED BY &id}
+
+MessageTypes MESSAGE-ID-AND-TYPE ::= {
+    { MapData IDENTIFIED BY mapData }
+}
+
+-- Type definitions
+DSRCmsgID ::= INTEGER (0..32767)
+
+END

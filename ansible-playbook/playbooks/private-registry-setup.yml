@@ -1,0 +1,28 @@
+- name: Configure private registry access for MicroK8s
+  hosts: all
+  become: yes
+  vars_files:
+    - ../group_vars/all.yml
+  tasks:
+
+    - name: Create certs.d directory for private registry
+      file:
+        path: "/var/snap/microk8s/current/args/certs.d/{{ private_registry_ip }}:{{ private_registry_port }}"
+        state: directory
+        mode: '0755'
+
+    - name: Create hosts.toml file for private registry
+      copy:
+        dest: "/var/snap/microk8s/current/args/certs.d/{{ private_registry_ip }}:{{ private_registry_port }}/hosts.toml"
+        mode: '0644'
+        content: |
+          server = "http://{{ private_registry_ip }}:{{ private_registry_port }}"
+
+          [host."http://{{ private_registry_ip }}:{{ private_registry_port }}"]
+          capabilities = ["pull", "resolve"]
+
+    - name: Stop MicroK8s
+      command: microk8s stop
+
+    - name: Start MicroK8s
+      command: microk8s start

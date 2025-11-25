@@ -1,0 +1,9 @@
+{{- if .Values.stackEnabled.neptune }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pluto-config
+data:
+  config.ini: |
+{{ tpl (.Files.Get "configs/pluto/config.ini") . | indent 4 }}
+{{- end }}

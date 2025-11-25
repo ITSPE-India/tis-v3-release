@@ -39,14 +39,14 @@ except RpcError as e:
             file.write(f"{current_time} Note Handled error\n")
             file.write(f"{current_time} Error: {str(e.code())} - {e.details()}\n")
             file.write(f"{current_time} Grpc Error Not Handled, Not restarting docker service\n")
-# try:
-#     req = requests.get('http://localhost:7000/utmc/detector/static', headers={"auth-licence": "ccT0F804bU8093N3900I5ff4Sfe49Ob58aS3b","auth-client": "LSCL"}, timeout=10)
-#     print(req.text)
-# except requests.exceptions.Timeout as e:
-#     with open(log_file, "a") as file:
-#         file.write(f"{current_time} {e}")
-#     sys.exit(1)
-# except Exception as e:
-#     with open(log_file, "a") as file:
-#         file.write(f"{current_time} Note Handled error\n")
-#         file.write(f"{current_time} Error: {e}\n")
+try:
+    req = requests.get('http://localhost:7000/utmc/detector/static', headers={"auth-licence": "ccT0F804bU8093N3900I5ff4Sfe49Ob58aS3b","auth-client": "LSCL"}, timeout=10)
+    print(req.text)
+except requests.exceptions.Timeout as e:
+    with open(log_file, "a") as file:
+        file.write(f"{current_time} {e}")
+    sys.exit(1)
+except Exception as e:
+    with open(log_file, "a") as file:
+        file.write(f"{current_time} Note Handled error\n")
+        file.write(f"{current_time} Error: {e}\n")

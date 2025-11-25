@@ -1,125 +1,112 @@
-#tis-api-grpc
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
+  name: service-api
 spec:
   selector:
-    app: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
+    app: service-api
   ports:
+  - protocol: TCP
+    port: {{ .Values.servicesEndpoints.serviceApi.grpcPort }}
+    targetPort:  {{ .Values.servicesEndpoints.serviceApi.grpcPort }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tis-api
+spec:
+  selector:
+    app: tis-api
+  ports:
+  - name: api
+    protocol: TCP
+    port: {{ .Values.servicesEndpoints.tisApi.apiPort }}
+    targetPort:  {{ .Values.servicesEndpoints.tisApi.apiPort }}
   - name: grpc
     protocol: TCP
-    port: {{ .Values.serviceEndpoints.tisApi.grpcPort }}
-    targetPort:  {{ .Values.serviceEndpoints.tisApi.grpcPort }}
+    port: {{ .Values.servicesEndpoints.tisApi.grpcPort }}
+    targetPort:  {{ .Values.servicesEndpoints.tisApi.grpcPort }}
 ---
-#tis-api-web
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ .Values.serviceEndpoints.tisApi.apiHost }}
+  name: service-api-golang
 spec:
   selector:
-    app: {{ .Values.serviceEndpoints.tisApi.apiHost }}
+    app: service-api-golang
   ports:
-  - name: api-web
-    protocol: TCP
-    port: {{ .Values.serviceEndpoints.tisApi.apiPort }}
-    targetPort:  {{ .Values.serviceEndpoints.tisApi.apiPort }}
+  - protocol: TCP
+    port: {{ .Values.servicesEndpoints.serviceApiGolang.port }}
+    targetPort:  {{ .Values.servicesEndpoints.serviceApiGolang.port }}
 ---
-#services-api-grpc
+{{- if .Values.stackEnabled.neptune }}
+#tis-gps-listener-logs
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ .Values.serviceEndpoints.servicesApi.host }}
+  name: tis-gps-listener
 spec:
+  type: ClusterIP
   selector:
-    app: {{ .Values.serviceEndpoints.servicesApi.host }}
-  ports:
-  - name: grpc
-    protocol: TCP
-    port: {{ .Values.serviceEndpoints.servicesApi.grpcPort }}
-    targetPort:  {{ .Values.serviceEndpoints.servicesApi.grpcPort }}
----
-#services-api-golang
-apiVersion: v1
-kind: Service
-metadata:
-  name: {{ .Values.serviceEndpoints.servicesApiGo.host }}
-spec:
-  selector:
-    app: {{ .Values.serviceEndpoints.servicesApiGo.host }}
-  ports:
-  - name: grpc
-    protocol: TCP
-    port: {{ .Values.serviceEndpoints.servicesApiGo.grpcPort }}
-    targetPort:  {{ .Values.serviceEndpoints.servicesApiGo.grpcPort }}
----
-#atcc
-apiVersion: v1
-kind: Service
-metadata:
-  name: {{ .Values.serviceEndpoints.atcc.host }}
-spec:
-  selector:
-    app: {{ .Values.serviceEndpoints.atcc.host }}
+    app: tis-gps-listener
   ports:
   - name: api
     protocol: TCP
-    port: {{ .Values.serviceEndpoints.atcc.port }}
-    targetPort:  {{ .Values.serviceEndpoints.atcc.port }}
+    port: {{ .Values.servicesEndpoints.gpsListener.port }}
+    targetPort:  {{ .Values.servicesEndpoints.gpsListener.port }}
+{{- end }}
 ---
-#vasd
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ .Values.serviceEndpoints.vasd.host }}
+  name: tis-web
 spec:
   selector:
-    app: {{ .Values.serviceEndpoints.vasd.host }}
+    app: tis-web
   ports:
-  - name: api
-    protocol: TCP
-    port: {{ .Values.serviceEndpoints.vasd.port }}
-    targetPort:  {{ .Values.serviceEndpoints.vasd.port }}
+  - protocol: TCP
+    port: {{ .Values.servicesEndpoints.tisWeb.port }}
+    targetPort:  {{ .Values.servicesEndpoints.tisWeb.port }}
 ---
-#vids
+{{- if .Values.stackEnabled.neptune }}
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ .Values.serviceEndpoints.vids.host }}
+  name: neptune-api
 spec:
   selector:
-    app: {{ .Values.serviceEndpoints.vids.host }}
+    app: neptune-api
   ports:
-  - name: api
-    protocol: TCP
-    port: {{ .Values.serviceEndpoints.vids.port }}
-    targetPort:  {{ .Values.serviceEndpoints.vids.port }}
+  - protocol: TCP
+    port: {{ .Values.servicesEndpoints.neptuneApi.port }}
+    targetPort:  {{ .Values.servicesEndpoints.neptuneApi.port }}
+{{- end }}
 ---
-#tis-web
+{{- if .Values.stackEnabled.neptune }}
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ .Values.serviceEndpoints.tisWeb.host }}
+  name: neptune-web
 spec:
   selector:
-    app: {{ .Values.serviceEndpoints.tisWeb.host }}
+    app: neptune-web
   ports:
-  - name: api
-    protocol: TCP
-    port: {{ .Values.serviceEndpoints.tisWeb.port }}
-    targetPort:  {{ .Values.serviceEndpoints.tisWeb.port }}
+  - protocol: TCP
+    port: {{ .Values.servicesEndpoints.neptuneWeb.port }}
+    targetPort:  {{ .Values.servicesEndpoints.neptuneWeb.port }}
+{{- end }}
 ---
-#rtsp-web
+{{- if .Values.stackEnabled.neptune }}
+#pluto
 apiVersion: v1
 kind: Service
 metadata:
-  name: rtspt-web
+  name: pluto
 spec:
   selector:
-    app: rtspt-web
+    app: pluto
   ports:
-  - name: rtsp-web
-    protocol: TCP
-    port: 8089
-    targetPort:  8089
+  - protocol: TCP
+    port: {{ .Values.servicesEndpoints.pluto.port }}
+    targetPort:  {{ .Values.servicesEndpoints.pluto.port }}
+{{- end }}

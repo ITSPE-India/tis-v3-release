@@ -13,11 +13,3 @@ data:
 {{ .Files.Get "configs/tis-api/waze_situation_map.json" | indent 4 }}
   health-check.py: |
 {{ .Files.Get "configs/tis-api/health-check.py" | indent 4 }}
----
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: tis-api-grpc-config
-data:
-  config.ini: |
-{{ tpl (.Files.Get "configs/tis-api/config.grpc.ini") . | indent 4 }}

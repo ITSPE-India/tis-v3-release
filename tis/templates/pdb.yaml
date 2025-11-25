@@ -1,76 +1,121 @@
-#Tis-api-grpc
+#Service Api
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
+  name: service-api-pdb
 spec:
-  minAvailable: 2
+  minAvailable: {{ .Values.services.serviceApi.minReplicas }}
   selector:
     matchLabels:
-      app: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
+      app: service-api
 ---
-#Tis-Api-Web
+#Tis-api
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: {{ .Values.serviceEndpoints.tisApi.apiHost }}
+  name: tis-api-pdb
 spec:
-  minAvailable: 1
+  minAvailable: {{ .Values.services.tisApi.minReplicas }}
   selector:
     matchLabels:
-      app: {{ .Values.serviceEndpoints.tisApi.apiHost }}
----
-#services-api-grpc
-apiVersion: policy/v1
-kind: PodDisruptionBudget
-metadata:
-  name: {{ .Values.serviceEndpoints.servicesApi.host }}
-spec:
-  minAvailable: 1
-  selector:
-    matchLabels:
-      app: {{ .Values.serviceEndpoints.servicesApi.host }}
+      app: tis-api
 ---
 #tis-platform
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: {{ .Values.services.tisPlatform.name }}
+  name: tis-platform-pdb
 spec:
   minAvailable: 1
   selector:
     matchLabels:
-      app: {{ .Values.services.tisPlatform.name }}
+      app: tis-platform
 ---
-#service-api-golang
+{{- if .Values.stackEnabled.neptune }}
+#tis-gps-listener
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: {{ .Values.serviceEndpoints.servicesApiGo.host }}
+  name: tis-gps-listener-pdb
 spec:
   minAvailable: 1
   selector:
     matchLabels:
-      app: {{ .Values.serviceEndpoints.servicesApiGo.host }}
----
-#Rule Engine
-apiVersion: policy/v1
-kind: PodDisruptionBudget
-metadata:
-  name: {{ .Values.services.ruleEngine.name }}
-spec:
-  minAvailable: 1
-  selector:
-    matchLabels:
-      app: {{ .Values.services.ruleEngine.name }}
+      app: tis-gps-listener
+{{- end }}
 ---
 #tis-web
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: {{ .Values.serviceEndpoints.tisWeb.host }}
+  name: tis-web-pdb
 spec:
   minAvailable: 1
   selector:
     matchLabels:
-      app: {{ .Values.serviceEndpoints.tisWeb.host }}
+      app: tis-web
+---
+{{- if .Values.stackEnabled.neptune }}
+#Neptune-api
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: neptune-api-pdb
+spec:
+  minAvailable: {{ .Values.services.neptuneApi.minReplicas }}
+  selector:
+    matchLabels:
+      app: neptune-api
+{{- end }}
+---
+{{- if .Values.stackEnabled.neptune }}
+#Neptune-web
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: neptune-web-pdb
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: neptune-web
+{{- end }}
+---
+{{- if .Values.stackEnabled.neptune }}
+#pluto
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: pluto-pdb
+spec:
+  minAvailable: {{ .Values.services.pluto.minReplicas }}
+  selector:
+    matchLabels:
+      app: pluto
+{{- end }}
+---
+{{- if .Values.stackEnabled.rq }}
+#tis-api-worker
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tis-api-worker-pdb
+spec:
+  minAvailable: {{ .Values.services.tisApiWorker.minReplicas }}
+  selector:
+    matchLabels:
+      app: tis-api-worker
+{{- end }}
+---
+{{- if .Values.stackEnabled.rq }}
+#tis-platform-worker
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tis-platform-worker-pdb
+spec:
+  minAvailable: {{ .Values.services.tisPlatformWorker.minReplicas }}
+  selector:
+    matchLabels:
+      app: tis-platform-worker
+{{- end }}
