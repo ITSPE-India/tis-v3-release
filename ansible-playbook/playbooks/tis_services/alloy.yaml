@@ -1,0 +1,33 @@
+---
+- name: Install Grafana Alloy using Helm
+  hosts: localhost
+  become: yes
+  vars_files:
+    - ../group_vars/all.yml
+
+  vars:
+    kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default('/root/.kube/config', true) }}"
+
+  tasks:
+
+    - name: Add grafana alloy Helm repository
+      kubernetes.core.helm_repository:
+        name: grafana
+        repo_url: "https://grafana.github.io/helm-charts"
+
+    - name: Update Helm repositories
+      ansible.builtin.command:
+        cmd: helm repo update
+      changed_when: false
+
+    - name: Install or upgrade alloy Helm chart
+      kubernetes.core.helm:
+        name: alloy
+        chart_ref: grafana/alloy
+        release_namespace: alloy
+        create_namespace: true
+        state: present
+        chart_version: "1.4.0"
+        kubeconfig: "{{ kubeconfig_path }}"
+        values_files:
+          - "{{ playbook_dir }}/config/alloy-values.yaml"
