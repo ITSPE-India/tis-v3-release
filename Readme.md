@@ -103,16 +103,17 @@ graph TB
 2.  Update `inventory.yml` with the IP addresses obtained from Terraform.
 3.  Run the playbooks to set up MicroK8s and dependencies:
     ```bash
-    # Install MicroK8s Cluster
-    ansible-playbook -i inventory.yml playbooks/install_microk8s.yml
-    
-    # Setup NFS Storage
-    ansible-playbook -i inventory.yml playbooks/nfs.yml
-    
-    # Setup TIS Services Dependencies (Redis, EMQX, etc.)
-    ansible-playbook -i inventory.yml playbooks/tis_services/redis.yml
-    ansible-playbook -i inventory.yml playbooks/tis_services/emqx.yml
-    # Run other service playbooks as needed
+    ansible-playbook playbooks/install_microk8s.yml
+    ansible-playbook playbooks/private-registry-setup.yml
+    kubectl get nodes 
+    # once all nodes are ready
+
+    ansible-playbook playbooks/nfs.yml
+    ansible-playbook playbooks/mk8s-addons.yml
+    ansible-playbook playbooks/tis_services/emqx.yml
+    ansible-playbook playbooks/tis_services/nginx.yml
+    ansible-playbook playbooks/tis_services/redis.yml
+    ansible-playbook playbooks/tis_services/rqlite.yml
     ```
 
 ### Step 3: Application Deployment (Helm)
@@ -124,12 +125,24 @@ graph TB
     *   **Resources**: Adjust CPU/Memory limits based on available resources.
 3.  Install the Helm chart:
     ```bash
-    helm install tis ./tis --namespace tis --create-namespace
+    helm install tis tis -n default
     ```
 4.  Verify the deployment:
     ```bash
-    kubectl get pods -n tis
+    kubectl get pods
     ```
+
+### Files and Usages
+
+* **values.yaml** => Contains customizable configuration values used across all Kubernetes manifests.
+* **deployments.yaml** => Defines the application deployment, including pod specifications and update strategy.
+* **hpa.yaml** => Configures horizontal pod autoscaling based on resource usage.
+* **ing.yaml** => Defines ingress rules for external access to the application.
+* **pdb.yaml** => Specifies a pod disruption budget to ensure minimum availability during disruptions.
+* **pvc.yaml** => Requests persistent storage for the application using a persistent volume claim.
+* **services.yaml** => Exposes the application internally or externally through a Kubernetes service.
+
+
 
 ## 4. Troubleshooting
 
