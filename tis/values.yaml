@@ -28,6 +28,10 @@ serviceEndpoints:
     host: services-api-go
     grpcPort: 50556
 
+  vms:
+    host: vms
+    port: 8000
+
 registy: 717735340984.dkr.ecr.ap-south-1.amazonaws.com
 services:
   tisApiGrpc:
@@ -81,7 +85,7 @@ services:
 
   servicesApiGo:
     image: service-api-golang:v3.88.0
-    minReplicas: 2
+    minReplicas: 4
     maxReplicas: 4
     resources:
       requests:
@@ -102,7 +106,7 @@ services:
     logPvcSize: 3Gi
 
   tisWeb:
-    image: tis-hhvm:v3.88.2
+    image: tis-hhvm:v2.88.5
     logPvcSize: 2Gi
     config:
       WebGlobalConfig:
@@ -140,6 +144,19 @@ services:
         memory: ""
       limits:
         cpu: "" 
+        memory: ""
+
+#vms
+  vms:
+    image: vms
+    minReplicas: 2
+    maxReplicas: 4
+    resources:
+      requests:
+        cpu: 0.5
+        memory: ""
+      limits:
+        cpu: ""
         memory: ""
 
 

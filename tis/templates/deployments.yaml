@@ -23,7 +23,7 @@ spec:
           requests:
             cpu: {{ .Values.services.tisApiGrpc.resources.requests.cpu }}
             memory: {{ .Values.services.tisApiGrpc.resources.requests.memory }}
-          limits: 
+          limits:
             memory: {{ .Values.services.tisApiGrpc.resources.limits.memory }}
 
         env:
@@ -32,7 +32,7 @@ spec:
         ports:
         - name: grpc
           containerPort: {{ .Values.serviceEndpoints.tisApi.grpcPort }}
-          
+
         readinessProbe:
           exec:
             command:
@@ -136,7 +136,7 @@ spec:
           requests:
             cpu: {{ .Values.services.tisApiWeb.resources.requests.cpu }}
             memory: {{ .Values.services.tisApiWeb.resources.requests.memory }}
-          limits: 
+          limits:
             memory: {{ .Values.services.tisApiWeb.resources.limits.memory }}
 
         env:
@@ -238,7 +238,7 @@ spec:
             memory: {{ .Values.services.servicesApi.resources.limits.memory | default "" }}
 
         env:
-        - name: TZ 
+        - name: TZ
           value: Asia/Kolkata
         ports:
         - containerPort: {{ .Values.serviceEndpoints.servicesApi.grpcPort }}
@@ -611,7 +611,7 @@ spec:
         imagePullPolicy: Always
 
         env:
-        - name: TZ 
+        - name: TZ
           value: Asia/Kolkata
         ports:
         - containerPort: {{ .Values.serviceEndpoints.servicesApiGo.grpcPort }}
@@ -634,6 +634,80 @@ spec:
       - name: uploads
         persistentVolumeClaim:
           claimName: uploads
+---
+#vms
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.serviceEndpoints.vms.host }}
+spec:
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.vms.host }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.serviceEndpoints.vms.host }}
+    spec:
+      initContainers:
+      - name: wait-for-{{ .Values.serviceEndpoints.servicesApi.host }}
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
+      containers:
+      - name: {{ .Values.serviceEndpoints.vms.host }}
+        image: {{ .Values.registy }}/{{ .Values.services.vms.image }}
+        command: ["python3","-m","uvicorn","MercuryApi:app","--host","0.0.0.0","--port","8000","--workers","4"]
+        imagePullPolicy: Always
+        readinessProbe:
+          exec:
+            command:
+              - /bin/sh
+              - -c
+              - "curl -s -o /dev/null -w '%{http_code}' http://localhost:{{ .Values.serviceEndpoints.vms.port }}/ | grep -E '^(200|404)$'"
+          initialDelaySeconds: 10
+          periodSeconds: 15
+          timeoutSeconds: 5
+          failureThreshold: 3
+          successThreshold: 1
+
+        livenessProbe:
+          exec:
+            command:
+              - /bin/sh
+              - -c
+              - "curl -s -o /dev/null -w '%{http_code}' http://localhost:{{ .Values.serviceEndpoints.vms.port }}/ | grep -E '^(200|404)$'"
+          initialDelaySeconds: 10
+          periodSeconds: 15
+          timeoutSeconds: 5
+          failureThreshold: 3
+          successThreshold: 1
+
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        ports:
+        - containerPort: {{ .Values.serviceEndpoints.vms.port }}
+
+        volumeMounts:
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+
+        - name: vms-app-data
+          mountPath: /app
+          subPath: app
+
+
+
+      imagePullSecrets:
+      - name: ecr-cred
+      volumes:
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+      - name: vms-app-data
+        persistentVolumeClaim:
+          claimName: vms-app-data
 ---
 #Rule-engine
 apiVersion: apps/v1

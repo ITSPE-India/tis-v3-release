@@ -161,3 +161,19 @@ spec:
     requests:
       storage: {{ .Values.services.tisWeb.logPvcSize }}
   storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
+#vms-data
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vms-app-data
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+

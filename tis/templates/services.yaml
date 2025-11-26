@@ -123,3 +123,17 @@ spec:
     protocol: TCP
     port: 8089
     targetPort:  8089
+---
+#vms
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.vms.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.vms.host }}
+  ports:
+  - name: vms-api
+    protocol: TCP
+    port: {{ .Values.serviceEndpoints.vms.port }}
+    targetPort:  {{ .Values.serviceEndpoints.vms.port }}
