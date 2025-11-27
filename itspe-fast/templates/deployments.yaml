@@ -153,10 +153,10 @@ spec:
         image: {{ .Values.services.fastApi.image }}
         imagePullPolicy: Always
         command: ["/bin/sh", "-c", "env PYTHONPATH=/usr/local/lib/python3.12/site-packages celery -A fast_manager.scheduler.celery_worker worker --loglevel=info --queues=offline_Atflo"]
-        resources:
-          requests:
-            cpu: {{ .Values.services.fastOfflineAtflo.resources.requests.cpu | default "" }}
-            memory: {{ .Values.services.fastOfflineAtflo.resources.requests.memory | default "" }}
+#        resources:
+#          requests:
+#            cpu: {{ .Values.services.fastOfflineAtflo.resources.requests.cpu | default "" }}
+#            memory: {{ .Values.services.fastOfflineAtflo.resources.requests.memory | default "" }}
         env:
         - name: TZ
           value: Asia/Kolkata
