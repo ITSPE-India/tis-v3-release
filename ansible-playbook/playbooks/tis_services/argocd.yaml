@@ -1,0 +1,49 @@
+---
+- name: Install Argo CD using Helm
+  hosts: localhost
+  become: yes
+  vars_files:
+    - ../group_vars/all.yml
+
+  vars:
+    kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default('/root/.kube/config', true) }}"
+    config_dir: "{{ playbook_dir }}/config"
+  tasks:
+
+    - name: Add Argo Helm repository
+      kubernetes.core.helm_repository:
+        name: argo
+        repo_url: "https://argoproj.github.io/argo-helm"
+
+    - name: Update Helm repositories
+      ansible.builtin.command:
+        cmd: helm repo update
+      changed_when: false
+
+    - name: Install or upgrade Argo CD Helm chart
+      kubernetes.core.helm:
+        name: argo
+        chart_ref: argo/argo-cd
+        release_namespace: argo
+        create_namespace: true
+        state: present
+        chart_version: "9.1.4"
+        kubeconfig: "{{ kubeconfig_path }}"
+        values_files:
+          - "{{ playbook_dir }}/config/argocd-values.yaml"
+
+    - name: Wait for Argo CD pods to be ready
+      kubernetes.core.k8s_info:
+        kubeconfig: "{{ kubeconfig_path }}"
+        kind: Pod
+        namespace: argo
+        label_selectors:
+          - "app.kubernetes.io/name=argocd-server"
+      register: argocd_pods
+      until: argocd_pods.resources | selectattr('status.phase', 'equalto', 'Running') | list | length > 0
+      retries: 20
+      delay: 15
+
+    - name: Show Argo CD running pods
+      ansible.builtin.debug:
+        msg: "{{ argocd_pods.resources | map(attribute='metadata.name') | list }}"
