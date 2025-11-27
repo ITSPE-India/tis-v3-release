@@ -1,0 +1,39 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: fast-api-pdb
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: fast-api
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: fast-api-worker-pdb
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: fast-api-worker
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: fast-api-beat-pdb
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: fast-api-beat
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: fast-offline-atflo-pdb
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: fast-offline-atflo

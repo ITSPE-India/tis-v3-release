@@ -27,18 +27,6 @@ spec:
     port: {{ .Values.servicesEndpoints.tisApi.grpcPort }}
     targetPort:  {{ .Values.servicesEndpoints.tisApi.grpcPort }}
 ---
-apiVersion: v1
-kind: Service
-metadata:
-  name: service-api-golang
-spec:
-  selector:
-    app: service-api-golang
-  ports:
-  - protocol: TCP
-    port: {{ .Values.servicesEndpoints.serviceApiGolang.port }}
-    targetPort:  {{ .Values.servicesEndpoints.serviceApiGolang.port }}
----
 {{- if .Values.stackEnabled.neptune }}
 #tis-gps-listener-logs
 apiVersion: v1

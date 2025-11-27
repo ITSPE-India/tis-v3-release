@@ -1,0 +1,243 @@
+#fast-api worker
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fast-api
+spec:
+  selector:
+    matchLabels:
+      app: fast-api
+  template:
+    metadata:
+      labels:
+        app: fast-api
+      annotations:
+        loki.io/scrape: "true"
+        checksum/fast-api: {{ include (print $.Template.BasePath "/configmaps/itspe-fast.yaml") . | sha256sum }}
+    spec:
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
+
+      containers:
+      - name: fast-api
+        image: {{ .Values.services.fastApi.image }}
+        imagePullPolicy: Always
+        command: ["/usr/local/bin/fast_api"]
+        resources: 
+          requests:
+            cpu: {{ .Values.services.fastApi.resources.requests.cpu | default "" }}
+            memory: {{ .Values.services.fastApi.resources.requests.memory | default "" }}
+#          limits:
+#            memory: {{ .Values.services.fastApi.resources.limits.memory | default "" }}
+
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        ports:
+        - containerPort: {{ .Values.servicesEndpoints.fastApi.port }}
+
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: fast-api-config
+          mountPath: /itspe-configs/config.ini
+          subPath: config.ini
+
+        - name: fast-api-logs
+          mountPath: /itspe-logs
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: fast-api-config
+        configMap:
+          name: fast-api-config
+      - name: fast-api-logs
+        persistentVolumeClaim:
+          claimName: fast-api-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fast-api-worker
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: fast-api-worker
+  template:
+    metadata:
+      labels:
+        app: fast-api-worker
+      annotations:
+        loki.io/scrape: "true"
+        checksum/fast-api: {{ include (print $.Template.BasePath "/configmaps/itspe-fast.yaml") . | sha256sum }}
+    spec:
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
+      containers:
+      - name: fast-api-worker
+        image: {{ .Values.services.fastApi.image }}
+        imagePullPolicy: Always
+        command: ["/bin/sh", "-c", "env PYTHONPATH=/usr/local/lib/python3.12/site-packages celery -A fast_manager.scheduler.celery_worker worker --loglevel=info --queues=model_updation"]
+        resources:
+          requests:
+            cpu: {{ .Values.services.fastApiWorker.resources.requests.cpu | default "" }}
+            memory: {{ .Values.services.fastApiWorker.resources.requests.memory | default "" }}
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+        - name: fast-api-config
+          mountPath: /itspe-configs/config.ini
+          subPath: config.ini
+        - name: fast-api-logs
+          mountPath: /itspe-logs
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: fast-api-config
+        configMap:
+          name: fast-api-config
+      - name: fast-api-logs
+        persistentVolumeClaim:
+          claimName: fast-api-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fast-offline-atflo
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: fast-offline-atflo
+  template:
+    metadata:
+      labels:
+        app: fast-offline-atflo
+      annotations:
+        loki.io/scrape: "true"
+        checksum/fast-api: {{ include (print $.Template.BasePath "/configmaps/itspe-fast.yaml") . | sha256sum }}
+    spec:
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
+      containers:
+      - name: fast-offline-atflo
+        image: {{ .Values.services.fastApi.image }}
+        imagePullPolicy: Always
+        command: ["/bin/sh", "-c", "env PYTHONPATH=/usr/local/lib/python3.12/site-packages celery -A fast_manager.scheduler.celery_worker worker --loglevel=info --queues=offline_Atflo"]
+        resources:
+          requests:
+            cpu: {{ .Values.services.fastOfflineAtflo.resources.requests.cpu | default "" }}
+            memory: {{ .Values.services.fastOfflineAtflo.resources.requests.memory | default "" }}
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+        - name: fast-api-config
+          mountPath: /itspe-configs/config.ini
+          subPath: config.ini
+        - name: fast-api-logs
+          mountPath: /itspe-logs
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: fast-api-config
+        configMap:
+          name: fast-api-config
+      - name: fast-api-logs
+        persistentVolumeClaim:
+          claimName: fast-api-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fast-api-beat
+spec:
+  strategy:
+    type: Recreate
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fast-api-beat
+  template:
+    metadata:
+      labels:
+        app: fast-api-beat
+      annotations:
+        loki.io/scrape: "true"
+        checksum/fast-api: {{ include (print $.Template.BasePath "/configmaps/itspe-fast.yaml") . | sha256sum }}
+    spec:
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
+      containers:
+      - name: fast-api-beat
+        image: {{ .Values.services.fastApi.image }}
+        imagePullPolicy: Always
+        command: ["/bin/sh", "-c", "env PYTHONPATH=/usr/local/lib/python3.12/site-packages celery -A fast_manager.scheduler.celery_beat_scheduler beat --loglevel=info"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+        - name: fast-api-config
+          mountPath: /itspe-configs/config.ini
+          subPath: config.ini
+        - name: fast-api-logs
+          mountPath: /itspe-logs
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: fast-api-config
+        configMap:
+          name: fast-api-config
+      - name: fast-api-logs
+        persistentVolumeClaim:
+          claimName: fast-api-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads

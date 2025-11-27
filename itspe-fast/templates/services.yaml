@@ -1,0 +1,12 @@
+#fast-api
+apiVersion: v1
+kind: Service
+metadata:
+  name: fast-api
+spec:
+  selector:
+    app: fast-api
+  ports:
+  - protocol: TCP
+    port: {{ .Values.servicesEndpoints.fastApi.port }}
+    targetPort:  {{ .Values.servicesEndpoints.fastApi.port }}

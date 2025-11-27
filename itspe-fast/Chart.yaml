@@ -1,0 +1,4 @@
+apiVersion: v2
+name: itspe-fast
+description: Helm chart for the ITSPE-FAST application stack
+version: 1.0.0

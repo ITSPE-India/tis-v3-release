@@ -267,54 +267,6 @@ spec:
         persistentVolumeClaim:
           claimName: uploads
 ---
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: service-api-golang
-spec:
-  selector:
-    matchLabels:
-      app: service-api-golang
-  template:
-    metadata:
-      labels:
-        app: service-api-golang
-      annotations:
-        checksum/service-api: {{ include (print $.Template.BasePath "/configmaps/service-api.yaml") . | sha256sum }}
-    spec:
-      initContainers:
-      - name: wait-for-tis-api
-        image: busybox:latest
-        command: ['sh', '-c', 'until wget -q -O- http://tis-api:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
-      containers:
-      - name: service-api-golang
-        image: {{ .Values.services.serviceApiGolang.image }}
-        imagePullPolicy: Always
-
-        env:
-        - name: TZ
-          value: Asia/Kolkata
-        ports:
-        - containerPort: {{ .Values.servicesEndpoints.serviceApiGolang.port }}
-
-        volumeMounts:
-
-        - name: service-api-config
-          mountPath: /config.ini
-          subPath: config.ini
-
-        - name: uploads
-          mountPath: /uploads
-          subPath: uploads
-
-      volumes:
-      - name: service-api-config
-        configMap:
-          name: service-api-config
-      - name: uploads
-        persistentVolumeClaim:
-          claimName: uploads
----
 {{- if .Values.stackEnabled.neptune }}
 apiVersion: apps/v1
 kind: Deployment

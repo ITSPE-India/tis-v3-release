@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fast-api-config
+data:
+  config.ini: |
+{{ tpl (.Files.Get "configs/itspe-fast/config.ini") . | indent 4 }}
