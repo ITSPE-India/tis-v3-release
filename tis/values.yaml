@@ -200,7 +200,7 @@ services:
         logFileDir: logs
 
   tisWeb:
-    image: 103.110.127.42:5000/tis-hhvm:v3.88.1
+    image: 103.110.127.42:5000/tis-hhvm:v3.88.6
     logPvcSize: 2Gi
     storageClass: nfs-dynamic-sc
     config:
