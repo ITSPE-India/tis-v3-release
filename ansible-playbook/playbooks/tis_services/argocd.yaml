@@ -64,6 +64,20 @@
         state: present
         src: "{{ config_dir }}/argo-deploy-tis.yaml"
 
+- name: Deploy FAST service via ArgoCD
+  hosts: localhost
+  tags: fast
+  vars:
+    kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default('/root/.kube/config', true) }}"
+    config_dir: "{{ playbook_dir }}/config"
+
+  tasks:
+    - name: Apply FAST deployment manifest
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        src: "{{ config_dir }}/argo-deploy-fast.yaml"
+
     - name: Confirm resources created
       ansible.builtin.debug:
         msg: "ArgoCD GitHub secret and TIS deployment applied successfully."
