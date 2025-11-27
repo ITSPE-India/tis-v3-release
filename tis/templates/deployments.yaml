@@ -783,11 +783,10 @@ spec:
 ---
 #tis-web
 apiVersion: apps/v1
-kind: StatefulSet
+kind: Deployment
 metadata:
   name: {{ .Values.serviceEndpoints.tisWeb.host }}
 spec:
-  serviceName: {{ .Values.serviceEndpoints.tisWeb.host }}
   replicas: 1
   selector:
     matchLabels:
@@ -806,6 +805,7 @@ spec:
         env:
         - name: TZ
           value: Asia/Kolkata
+
         ports:
         - name: web
           containerPort: {{ .Values.serviceEndpoints.tisWeb.port }}
@@ -820,7 +820,6 @@ spec:
           timeoutSeconds: 5
           failureThreshold: 3
 
-
         livenessProbe:
           httpGet:
             path: /gui/html/index.html
@@ -832,7 +831,6 @@ spec:
           timeoutSeconds: 10
 
         volumeMounts:
-
         - name: tis-web-config
           mountPath: /var/www/html/tis-v2/config/config.ini
           subPath: config.ini
@@ -840,24 +838,30 @@ spec:
         - name: tis-web-config
           mountPath: /var/www/html/tis-v2/config/server.ini
           subPath: server.ini
+
         - name: tis-web-config
           mountPath: /var/www/html/tis-v2/config/itspelogger/itspelogger.cfg
           subPath: itspelogger.cfg
 
         - name: {{ .Values.serviceEndpoints.tisWeb.host }}-logs
           mountPath: /var/log/hhvm
+
         - name: uploads
           mountPath: /var/www/html/tis-v2/uploads
           subPath: uploads
+
       imagePullSecrets:
       - name: ecr-cred
+
       volumes:
       - name: tis-web-config
         configMap:
           name: tis-web-config
+
       - name: {{ .Values.serviceEndpoints.tisWeb.host }}-logs
         persistentVolumeClaim:
           claimName: {{ .Values.serviceEndpoints.tisWeb.host }}-logs
+
       - name: uploads
         persistentVolumeClaim:
           claimName: uploads
