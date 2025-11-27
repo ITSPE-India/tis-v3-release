@@ -71,14 +71,14 @@
         wait: true
 
 
-    - name: Wait for CSI Driver NFS pods to become ready
-      kubernetes.core.k8s_wait:
-        namespace: kube-system
-        kind: Pod
-        label_selectors:
-          - "app.kubernetes.io/name=csi-driver-nfs"
-        wait: true
-        timeout: 300
+#    - name: Wait for CSI Driver NFS pods to become ready
+#      kubernetes.core.k8s_wait:
+#        namespace: kube-system
+#        kind: Pod
+#        label_selectors:
+#          - "app.kubernetes.io/name=csi-driver-nfs"
+#        wait: true
+#        timeout: 300
 
 
     - name: Create StorageClass - nfs-dynamic-sc
