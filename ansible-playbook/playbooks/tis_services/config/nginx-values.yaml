@@ -417,5 +417,6 @@ tcp:
   "50556": "default/services-api-go:50556"
   "8089": "default/rtspt-web:8089"
   "8000": "default/vms:8000"
+  "8080": "argo/argo-argocd-server:443"
 
 udp: {}
