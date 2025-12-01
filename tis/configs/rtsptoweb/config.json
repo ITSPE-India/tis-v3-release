@@ -580,7 +580,174 @@
         }
       },
       "name": "VIDS0001_output"
-    } 
-
+    },
+        "VIDS0002_output": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://192.168.1.9:8554/VIDS0002",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0002_output"
+    },
+    "VIDS0003_output": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://192.168.1.9:8554/VIDS0003",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0003_output"
+    },
+    "VIDS0004_output": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://192.168.1.9:8554/VIDS0004",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0004_output"
+    },
+    "VIDS0005_output": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://192.168.1.9:8554/VIDS0005",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0005_output"
+    },
+    "VIDS0006_output": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://192.168.1.9:8554/VIDS0006",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0006_output"
+    },
+    "VIDS0007_output": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://192.168.1.9:8554/VIDS0007",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0007_output"
+    },
+    "VIDS0008_output": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://192.168.1.9:8554/VIDS0008",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0008_output"
+    },
+    "VIDS0009_output": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://192.168.1.9:8554/VIDS0009",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0009_output"
+    },
+    "VIDS0010_output": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://192.168.1.9:8554/VIDS0010",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0010_output"
+    },
+    "VIDS0011_output": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://192.168.1.9:8554/VIDS0011",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0011_output"
+    },
+    "VIDS0012_output": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://192.168.1.9:8554/VIDS0012",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0012_output"
+    },
+    "VIDS0013_output": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://192.168.1.9:8554/VIDS0013",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0013_output"
+    },
+    "VIDS0014_output": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://192.168.1.9:8554/VIDS0014",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0014_output"
+    },
+    "VIDS0015_output": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://192.168.1.9:8554/VIDS0015",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0015_output"
+    }
   }
 }
