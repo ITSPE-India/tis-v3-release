@@ -568,6 +568,19 @@
         }
       },
       "name": "VIDS0015"
-    }
+    },
+    "VIDS0001_output": {
+      "channels": {
+        "0": {
+          "audio": false,
+          "url": "rtsp://192.168.1.9:8554/VIDS0001",
+          "on_demand": true,
+          "debug": false,
+          "status": 0
+        }
+      },
+      "name": "VIDS0001_output"
+    } 
+
   }
 }
