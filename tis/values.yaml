@@ -1,6 +1,6 @@
 stackEnabled:
   neptune: false # if true Neptune, Neptune-api, pluto, tis-gps-listener will be added
-  rq: false # if true enable tis-api worker and tis-platform worker
+  rq: true # if true enable tis-api worker and tis-platform worker
 common:
   mysql:
     host: 192.168.75.112
