@@ -904,3 +904,54 @@ spec:
       - name: rtsp-web-config
         configMap:
           name: rtsp-web-config
+
+#################################            
+#Policing stack Reqired services#
+#################################            
+---
+{{- if .Values.stackEnabled.policing }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.serviceEndpoints.tileServer.host }}
+spec:
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.tileServer.host }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.serviceEndpoints.tileServer.host }}
+    spec:
+      containers:
+      - name: {{ .Values.serviceEndpoints.tileServer.host }}
+        # image: overv/openstreetmap-tile-server
+        image: nginx
+        imagePullPolicy: IfNotPresent
+        command: run
+
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        ports:
+        - name: web
+          containerPort: {{ .Values.serviceEndpoints.tileServer.port }}
+
+
+        volumeMounts:
+        - name: tile-server-data
+          mountPath: /data/database
+          subPath: tile-server-data
+        - name: osm-tiles
+          mountPath: /data/tiles
+          subPath: tiles
+
+
+      volumes:
+      - name: tile-server-data
+        persistentVolumeClaim:
+          claimName: uploads
+      - name: osm-tiles
+        persistentVolumeClaim:
+          claimName: osm-tiles
+{{- end }}

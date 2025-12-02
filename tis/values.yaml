@@ -1,3 +1,7 @@
+stackEnabled:
+  policing: true # enables tile-server,
+
+
 serviceEndpoints:
   tisApi:
     apiHost: tis-api
@@ -31,6 +35,10 @@ serviceEndpoints:
   vms:
     host: vms
     port: 8000
+
+  tileServer:
+    host: tile-server
+    port: 80    
 
 registy: 717735340984.dkr.ecr.ap-south-1.amazonaws.com
 services:

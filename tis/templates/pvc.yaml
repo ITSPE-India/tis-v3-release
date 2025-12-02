@@ -11,7 +11,37 @@ spec:
   resources:
     requests:
       storage: 1000Gi
-  volumeName: uploads    
+  volumeName: uploads
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: tile-server-data
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  storageClassName: {{ .Values.storageClassName.static | quote }}
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Gi
+  volumeName: uploads
+---
+#osrm tile  cache
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: osm-tiles 
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
 ---
 #Tis Api Grpc
 apiVersion: v1
