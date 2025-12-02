@@ -925,10 +925,9 @@ spec:
     spec:
       containers:
       - name: {{ .Values.serviceEndpoints.tileServer.host }}
-        # image: overv/openstreetmap-tile-server
-        image: nginx
+        image: overv/openstreetmap-tile-server
         imagePullPolicy: IfNotPresent
-        #command: run
+        command: ["run"]
 
         env:
         - name: TZ
