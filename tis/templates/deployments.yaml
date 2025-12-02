@@ -928,7 +928,7 @@ spec:
         # image: overv/openstreetmap-tile-server
         image: nginx
         imagePullPolicy: IfNotPresent
-        command: run
+        #command: run
 
         env:
         - name: TZ
