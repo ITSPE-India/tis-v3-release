@@ -137,3 +137,17 @@ spec:
     protocol: TCP
     port: {{ .Values.serviceEndpoints.vms.port }}
     targetPort:  {{ .Values.serviceEndpoints.vms.port }}
+---
+#tile-server
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.tileServer.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.tileServer.host }}
+  ports:
+  - name: tile-server
+    protocol: TCP
+    port: {{ .Values.serviceEndpoints.tileServer.port }}
+    targetPort:  {{ .Values.serviceEndpoints.tileServer.port }}
