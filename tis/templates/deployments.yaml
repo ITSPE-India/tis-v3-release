@@ -580,7 +580,7 @@ spec:
       - name: tis-api-worker
         image: {{ .Values.services.tisApi.image }}
         imagePullPolicy: Always
-        command: ["rq","worker-pool","ATCS","-n","2","-u","redis://{{ .Values.common.celeryRedis.host }}:{{ .Values.common.celeryRedis.port }}/"]
+        command: ["rq","worker-pool","ATCS","-n","3","-u","redis://{{ .Values.common.celeryRedis.host }}:{{ .Values.common.celeryRedis.port }}/"]
         resources:
           requests:
             cpu: {{ .Values.services.tisApiWorker.resources.requests.cpu |  default "" }}
@@ -658,7 +658,7 @@ spec:
       - name: tis-platform-worker
         image: {{ .Values.services.tisPlatform.image }}
         imagePullPolicy: Always
-        command: ["rq","worker-pool","ATCS_ControlSchedule","ATCS_JunctionSchedule","-n","2","-u","redis://{{ .Values.common.celeryRedis.host }}:{{ .Values.common.celeryRedis.port }}/"]
+        command: ["rq","worker-pool","ATCS_ControlSchedule","ATCS_JunctionSchedule","ATCS_ControlInstruction","-n","3","-u","redis://{{ .Values.common.celeryRedis.host }}:{{ .Values.common.celeryRedis.port }}/"]
         resources:
           requests:
             cpu: {{ .Values.services.tisPlatformWorker.resources.requests.cpu | default "" }}

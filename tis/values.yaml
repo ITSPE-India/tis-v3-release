@@ -1,6 +1,6 @@
 stackEnabled:
   neptune: false # if true Neptune, Neptune-api, pluto, tis-gps-listener will be added
-  rq: false # if true enable tis-api worker and tis-platform worker
+  rq: true # if true enable tis-api worker and tis-platform worker
 common:
   mysql:
     host: 192.168.75.112
@@ -143,8 +143,8 @@ services:
         deploymentType: dev #default dev
         viewDocs: 1 #default 1
   tisApiWorker:
-    minReplicas: 2
-    maxReplicas: 4
+    minReplicas: 4
+    maxReplicas: 6
     resources:
       requests:
         cpu:
@@ -167,8 +167,8 @@ services:
         port: #default ""
         serverPort: #default ""
   tisPlatformWorker:
-    minReplicas: 2
-    maxReplicas: 4
+    minReplicas: 4
+    maxReplicas: 6
     resources:
       requests:
         cpu:
