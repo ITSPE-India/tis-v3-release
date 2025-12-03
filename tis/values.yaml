@@ -42,6 +42,9 @@ serviceEndpoints:
   tileServer:
     host: tile-server
     port: 80    
+  osrm:
+    host: osrm
+    port: 5000
 
 registy: 717735340984.dkr.ecr.ap-south-1.amazonaws.com
 services:
@@ -172,7 +175,7 @@ services:
 
   # Policing Services
   tisGpslistener:
-    image: tis-gps-listener
+    image: tis-gps-listener:v3.86.0
     logPvcSize: 5Gi
 
 ################

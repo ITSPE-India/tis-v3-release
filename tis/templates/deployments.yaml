@@ -887,6 +887,7 @@ spec:
       containers:
       - name: rtspt-web
         image: ghcr.io/deepch/rtsptoweb:latest
+        imagePullPolicy: IfNotPresent
         env:
         - name: TZ
           value: Asia/Kolkata
@@ -939,9 +940,6 @@ spec:
         - containerPort: {{ .Values.serviceEndpoints.tisGpslistener.port }}
 
         volumeMounts:
-        - name: itspe-logger-config
-          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
-
         - name: tis-gps-listener-config
           mountPath:  /app/config.ini
           subPath: config.ini
@@ -960,8 +958,9 @@ spec:
         persistentVolumeClaim:
           claimName: {{ .Values.serviceEndpoints.tisGpslistener.host }}-logs
 ---
+#tile-server
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: {{ .Values.serviceEndpoints.tileServer.host }}
 spec:
@@ -1003,4 +1002,45 @@ spec:
       - name: osm-tiles
         persistentVolumeClaim:
           claimName: osm-tiles
+---
+#osrm
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Values.serviceEndpoints.osrm.host }}
+spec:
+  serviceName: {{ .Values.serviceEndpoints.osrm.host }}
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.osrm.host }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.serviceEndpoints.osrm.host }}
+      annotations:
+        checksum/rtspt-web: {{ include (print $.Template.BasePath "/configmaps/rtspt-web.yaml") . | sha256sum }}
+    spec:
+      containers:
+      - name: {{ .Values.serviceEndpoints.osrm.host }}
+        image: itspe/osrm-backend
+        imagePullPolicy: IfNotPresent
+        command: ["osrm-routed","--algorithm","mld","/data/southern-zone-latest.osm.pbf"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        ports:
+        - name: {{ .Values.serviceEndpoints.osrm.host }}
+          containerPort: {{ .Values.serviceEndpoints.osrm.port }}
+
+        volumeMounts:
+
+        - name: osrm-data
+          mountPath: /data
+          subPath: osrm-data
+
+      volumes:
+      - name: osrm-data
+        persistentVolumeClaim:
+          claimName: uploads
 {{- end }}

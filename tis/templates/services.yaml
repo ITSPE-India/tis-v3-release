@@ -169,5 +169,19 @@ spec:
     protocol: TCP
     port: {{ .Values.serviceEndpoints.tileServer.port }}
     targetPort:  {{ .Values.serviceEndpoints.tileServer.port }}
+---
+#osrm
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.osrm.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.osrm.host }}
+  ports:
+  - name: tile-server
+    protocol: TCP
+    port: {{ .Values.serviceEndpoints.osrm.port }}
+    targetPort:  {{ .Values.serviceEndpoints.osrm.port }}
 {{- end }}
 
