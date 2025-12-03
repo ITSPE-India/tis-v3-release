@@ -88,7 +88,7 @@ servicesEndpoints:
 
 services:
   serviceApi:
-    image: 103.110.127.42:5000/services-api:v3.86.0.0
+    image: 103.110.127.42:5000/services-api:v3.88.8
     minReplicas: 2
     maxReplicas: 10
     logPvcSize: 1Gi
@@ -123,7 +123,7 @@ services:
 
 
   tisApi:
-    image: 103.110.127.42:5000/tis-api:v3.75.0.0
+    image: 103.110.127.42:5000/tis-api:v3.88.1
     minReplicas: 4
     maxReplicas: 10
     logPvcSize: 2Gi
@@ -154,7 +154,7 @@ services:
         memory:
 
   tisPlatform:
-    image: 103.110.127.42:5000/platform-algo-container:v3.86.0.0
+    image: 103.110.127.42:5000/platform-algo-container:v3.87.3.0
     replicas: 1
     logPvcSize: 2Gi
     storageClass: nfs-dynamic-sc
@@ -200,7 +200,7 @@ services:
         logFileDir: logs
 
   tisWeb:
-    image: 103.110.127.42:5000/tis-hhvm:v3.88.6
+    image: 103.110.127.42:5000/tis-hhvm:v3.88.8
     logPvcSize: 2Gi
     storageClass: nfs-dynamic-sc
     config:
