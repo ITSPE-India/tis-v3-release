@@ -418,5 +418,7 @@ tcp:
   "8089": "default/rtspt-web:8089"
   "8000": "default/vms:8000"
   "8080": "argo/argo-argocd-server:443"
+  "8081": "default/tile-server:80"
+
 
 udp: {}

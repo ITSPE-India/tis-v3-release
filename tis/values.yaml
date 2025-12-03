@@ -35,7 +35,10 @@ serviceEndpoints:
   vms:
     host: vms
     port: 8000
-
+  # Policing Services
+  tisGpslistener:
+    host: tis-gps-listener
+    port: 65432
   tileServer:
     host: tile-server
     port: 80    
@@ -167,8 +170,14 @@ services:
         cpu: ""
         memory: ""
 
+  # Policing Services
+  tisGpslistener:
+    image: tis-gps-listener
+    logPvcSize: 5Gi
 
-# tis services config
+################
+# COMMON CONFIG#
+################
 storageClassName:
     dynamic: nfs-dynamic-sc
     static: nfs-static-sc

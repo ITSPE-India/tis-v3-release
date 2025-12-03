@@ -905,11 +905,61 @@ spec:
         configMap:
           name: rtsp-web-config
 
-#################################            
-#Policing stack Reqired services#
+#################################
+#   Policing stack  services    #
 #################################            
 ---
 {{- if .Values.stackEnabled.policing }}
+#tis-gps-listner
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.serviceEndpoints.tisGpslistener.host }}
+spec:
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.tisGpslistener.host }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.serviceEndpoints.tisGpslistener.host }}
+      annotations:
+        checksum/services-api: {{ include (print $.Template.BasePath "/configmaps/tis-gps-listener.yaml") . | sha256sum }}
+    spec:
+      replicas: 2
+      containers:
+      - name: {{ .Values.serviceEndpoints.tisGpslistener.host }}
+        image: {{ .Values.registy }}/{{ .Values.services.tisGpslistener.image }}
+        imagePullPolicy: Always
+
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        ports:
+        - containerPort: {{ .Values.serviceEndpoints.tisGpslistener.port }}
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: tis-gps-listener-config
+          mountPath:  /app/config.ini
+          subPath: config.ini
+
+        - name: {{ .Values.serviceEndpoints.tisGpslistener.host }}-logs
+          mountPath: /app/logs
+
+      imagePullSecrets:
+      - name: ecr-cred
+      volumes:
+      - name: tis-gps-listener-config
+        configMap:
+          name: tis-gps-listener-config
+
+      - name: {{ .Values.serviceEndpoints.tisGpslistener.host }}-logs
+        persistentVolumeClaim:
+          claimName: {{ .Values.serviceEndpoints.tisGpslistener.host }}-logs
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:

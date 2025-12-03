@@ -138,6 +138,24 @@ spec:
     port: {{ .Values.serviceEndpoints.vms.port }}
     targetPort:  {{ .Values.serviceEndpoints.vms.port }}
 ---
+#################################
+#   Policing stack  services    #
+################################# 
+{{- if .Values.stackEnabled.policing }}
+#tis-gps-listener
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.tisGpslistener.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.tisGpslistener.host }}
+  ports:
+  - name: gps-listener-port
+    protocol: TCP
+    port: {{ .Values.serviceEndpoints.tisGpslistener.port }}
+    targetPort:  {{ .Values.serviceEndpoints.tisGpslistener.port }}
+---
 #tile-server
 apiVersion: v1
 kind: Service
@@ -151,3 +169,5 @@ spec:
     protocol: TCP
     port: {{ .Values.serviceEndpoints.tileServer.port }}
     targetPort:  {{ .Values.serviceEndpoints.tileServer.port }}
+{{- end }}
+
