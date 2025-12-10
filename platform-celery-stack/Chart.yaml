@@ -1,0 +1,6 @@
+apiVersion: v2
+name: platform-celery
+description: Helm chart for 4 Celery platform services
+type: application
+version: 0.1.0
+appVersion: "1.0"

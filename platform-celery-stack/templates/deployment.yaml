@@ -1,0 +1,263 @@
+#Beat
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Values.services.beat.name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.services.beat.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.services.beat.name }}
+    spec:
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
+      containers:
+      - name: tis-platform-beat
+        image: {{ .Values.registry }}/{{ .Values.image }}
+        imagePullPolicy: Always
+        command: ["celery","-A","itspe_adapters.home.beat_patrol.celery_beat_scheduler","beat","--loglevel=info"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/config.ini
+          subPath: config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/server_config.ini
+          subPath: server_config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/token.json
+          subPath: token.json
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/datawarehouse_bigquery_token.json
+          subPath: datawarehouse_bigquery_token.json
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+        - name: {{ .Values.services.beat.name }}-logs
+          mountPath: /itspe-logs
+
+      imagePullSecrets:
+      - name: ecr-cred
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: tis-platform-config
+        configMap:
+          name: tis-platform-config
+      - name: {{ .Values.services.beat.name }}-logs
+        persistentVolumeClaim:
+          claimName: {{ .Values.services.beat.name }}-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+#edit_beat_dynamic
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Values.services.editBeatDynamic.name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.services.editBeatDynamic.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.services.editBeatDynamic.name }}
+    spec:
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
+      containers:
+      - name: tis-platform-edit-beat-dynamic
+        image: {{ .Values.registry }}/{{ .Values.image }}
+        imagePullPolicy: Always
+        command: ["celery","-A","itspe_adapters.home.beat_patrol.celery_worker","worker","--loglevel=info","--queues=edit_beat_dynamic"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/config.ini
+          subPath: config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/server_config.ini
+          subPath: server_config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/token.json
+          subPath: token.json
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/datawarehouse_bigquery_token.json
+          subPath: datawarehouse_bigquery_token.json
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+        - name: {{ .Values.services.editBeatDynamic.name }}-logs
+          mountPath: /itspe-logs
+
+      imagePullSecrets:
+      - name: ecr-cred
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: tis-platform-config
+        configMap:
+          name: tis-platform-config
+      - name: {{ .Values.services.editBeatDynamic.name }}-logs
+        persistentVolumeClaim:
+          claimName: {{ .Values.services.editBeatDynamic.name }}-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+#add_beat_dynamic
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Values.services.addBeatDynamic.name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.services.addBeatDynamic.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.services.addBeatDynamic.name }}
+    spec:
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
+      containers:
+      - name: tis-platform-add-beat-dynamic
+        image: {{ .Values.registry }}/{{ .Values.image }}
+        imagePullPolicy: Always
+        command: ["celery","-A","itspe_adapters.home.beat_patrol.celery_worker","worker","--loglevel=info","--queues=add_beat_dynamic"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/config.ini
+          subPath: config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/server_config.ini
+          subPath: server_config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/token.json
+          subPath: token.json
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/datawarehouse_bigquery_token.json
+          subPath: datawarehouse_bigquery_token.json
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+        - name: {{ .Values.services.addBeatDynamic.name }}-logs
+          mountPath: /itspe-logs
+
+      imagePullSecrets:
+      - name: ecr-cred
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: tis-platform-config
+        configMap:
+          name: tis-platform-config
+      - name: {{ .Values.services.addBeatDynamic.name }}-logs
+        persistentVolumeClaim:
+          claimName: {{ .Values.services.addBeatDynamic.name }}-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+#beat-duty
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Values.services.beatDuty.name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.services.beatDuty.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.services.beatDuty.name }}
+    spec:
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
+      containers:
+      - name: tis-platform-add-beat-dynamic
+        image: {{ .Values.registry }}/{{ .Values.image }}
+        imagePullPolicy: Always
+        command: ["celery","-A","itspe_adapters.home.beat_patrol.celery_worker","worker","--loglevel=info","--queues=beat_duty"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/config.ini
+          subPath: config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/server_config.ini
+          subPath: server_config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/token.json
+          subPath: token.json
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/datawarehouse_bigquery_token.json
+          subPath: datawarehouse_bigquery_token.json
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+        - name: {{ .Values.services.beatDuty.name }}-logs
+          mountPath: /itspe-logs
+
+      imagePullSecrets:
+      - name: ecr-cred
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: tis-platform-config
+        configMap:
+          name: tis-platform-config
+      - name: {{ .Values.services.beatDuty.name }}-logs
+        persistentVolumeClaim:
+          claimName: {{ .Values.services.beatDuty.name }}-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads

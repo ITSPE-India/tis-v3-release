@@ -1,0 +1,31 @@
+registry: 717735340984.dkr.ecr.ap-south-1.amazonaws.com
+image: platform-algo-container:v3.87.0
+
+services:
+  beat:
+    name: platform-beat
+    logPvcSize: 3Gi
+
+  editBeatDynamic:
+    name: platform-edit-beat-dynamic
+    logPvcSize: 3Gi
+
+  addBeatDynamic:
+    name: platform-add-beat-dynamic
+    logPvcSize: 3Gi
+
+  beatDuty:
+    name: platform-beat-duty
+    logPvcSize: 3Gi
+
+
+serviceEndpoints:
+  tisApi:
+    apiHost: tis-api
+    grpcHost: tis-api-grpc
+    apiPort: 7000
+    grpcPort: 50051
+
+storageClassName:
+    dynamic: nfs-dynamic-sc
+    static: nfs-static-sc

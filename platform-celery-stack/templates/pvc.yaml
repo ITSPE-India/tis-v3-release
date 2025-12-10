@@ -1,0 +1,59 @@
+#beat
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.services.beat.name }}-logs
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.beat.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
+#edit
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.services.editBeatDynamic.name }}-logs
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.editBeatDynamic.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
+#add
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.services.addBeatDynamic.name }}-logs
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.addBeatDynamic.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
+#beatDuty
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.services.beatDuty.name }}-logs
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.beatDuty.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
