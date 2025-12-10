@@ -29,6 +29,21 @@ output "master2_details" {
   sensitive = true
 }
 
+output "master3_details" {
+  value = {
+    id       = module.master3.vm_id
+    name     = module.master3.vm_name
+    ip       = module.master3.vm_ip
+    gateway  = module.master3.vm_gateway
+    username = module.master3.vm_username
+    password = module.master3.vm_password
+    disk_size = module.master3.vm_storage
+    cpu_cores = module.master3.vm_cpu_core
+    memory    = module.master3.vm_memory
+  }
+  sensitive = true
+}
+
 output "worker1_details" {
   value = {
     id       = module.worker1.vm_id

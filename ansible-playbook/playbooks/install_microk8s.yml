@@ -41,7 +41,7 @@
       until: microk8s_status.rc == 0
 
 - name: Configure MicroK8s additional master node
-  hosts: master2
+  hosts: master3
   become: yes
   serial: 1
   tags: master_join

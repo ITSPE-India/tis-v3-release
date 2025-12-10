@@ -118,6 +118,69 @@ variable "master2_storage" {
 }
 
 
+
+# --------------------
+# master3 Variables
+# --------------------
+variable "master3_name" {
+  description = "Name of master3"
+  type        = string
+}
+
+variable "master3_node_name" {
+  description = "Node name for master3"
+  type        = string
+}
+
+variable "master3_ip" {
+  description = "IP address of master3"
+  type        = string
+}
+
+variable "master3_gateway" {
+  description = "Gateway for master3"
+  type        = string
+}
+
+variable "master3_username" {
+  description = "Username for master3"
+  type        = string
+}
+
+variable "master3_password" {
+  description = "Password for master3"
+  type        = string
+  sensitive   = true
+}
+
+variable "master3_dns" {
+  description = "DNS servers for master3"
+  type        = list(string)
+}
+
+variable "master3_datastore_id" {
+  description = "Datastore ID for master3"
+  type        = string
+}
+
+variable "master3_cpu_core" {
+  description = "CPU cores for master3"
+  type        = number
+}
+
+variable "master3_memory" {
+  description = "Memory (MB) for master3"
+  type        = number
+}
+
+variable "master3_storage" {
+  description = "storage for master3"
+  type        = number
+}
+
+
+
+
 # --------------------
 # worker1 Variables
 # --------------------

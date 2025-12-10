@@ -1032,6 +1032,9 @@ spec:
         ports:
         - name: {{ .Values.serviceEndpoints.osrm.host }}
           containerPort: {{ .Values.serviceEndpoints.osrm.port }}
+        resources:
+          requests:
+            memory: 3.75Gi
 
         volumeMounts:
 
