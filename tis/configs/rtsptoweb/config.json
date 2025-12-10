@@ -33,7 +33,7 @@
       "channels": {
         "0": {
           "audio": false,
-          "url": "rtsp://admin:admin123@192.168.1.10:554/avstream/channel=1/stream=1.sdp",
+          "url": "rtsp://admin:admin123@192.168.1.70:554/avstream/channel=1/stream=1.sdp",
           "on_demand": true,
           "debug": false,
           "status": 0
