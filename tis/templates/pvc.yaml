@@ -118,6 +118,21 @@ spec:
       storage: {{ .Values.services.tisPlatform.logPvcSize }}
   storageClassName: {{ .Values.storageClassName.dynamic | quote }}
 ---
+#tis-platform
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.services.tisPlatform.name }}-cache
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 6Gi
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
 #Rule Engine
 apiVersion: v1
 kind: PersistentVolumeClaim
