@@ -53,6 +53,35 @@ module "master2" {
 }
 
 
+# master3
+module "master3" {
+  source = "./modules/vm"
+  providers = {
+    proxmox = proxmox
+  }
+
+  name                = var.master3_name
+  node_name           = var.master3_node_name
+  ip_address          = var.master3_ip
+  gateway             = var.master3_gateway
+  username            = var.master3_username
+  password            = var.master3_password
+  dns_servers         = var.master3_dns
+  vendor_data_file_id = proxmox_virtual_environment_file.cloud_config_node1.id
+  datastore_id        = var.master3_datastore_id
+  import_from         = proxmox_virtual_environment_download_file.ubuntu_cloud_image_node1.id
+  cpu_cores           = var.master3_cpu_core
+  memory              = var.master3_memory
+  disk_size           = var.master3_storage
+
+  depends_on = [
+    proxmox_virtual_environment_download_file.ubuntu_cloud_image_node1,
+    proxmox_virtual_environment_file.cloud_config_node1
+  ]
+}
+
+
+
 # worker1
 module "worker1" {
   source = "./modules/vm"
@@ -156,6 +185,33 @@ module "worker4" {
   cpu_cores           = var.worker4_cpu_core
   memory              = var.worker4_memory
   disk_size           = var.worker4_storage
+
+  depends_on = [
+    proxmox_virtual_environment_download_file.ubuntu_cloud_image_node2,
+    proxmox_virtual_environment_file.cloud_config_node2
+  ]
+}
+
+# sumo_server
+module "sumo_server" {
+  source = "./modules/vm"
+  providers = {
+    proxmox = proxmox
+  }
+
+  name                = var.sumo_server_name
+  node_name           = var.sumo_server_node_name
+  ip_address          = var.sumo_server_ip
+  gateway             = var.sumo_server_gateway
+  username            = var.sumo_server_username
+  password            = var.sumo_server_password
+  dns_servers         = var.sumo_server_dns
+  vendor_data_file_id = proxmox_virtual_environment_file.cloud_config_node2.id
+  datastore_id        = var.sumo_server_datastore_id
+  import_from         = proxmox_virtual_environment_download_file.ubuntu_cloud_image_node2.id
+  cpu_cores           = var.sumo_server_cpu_core
+  memory              = var.sumo_server_memory
+  disk_size           = var.sumo_server_storage
 
   depends_on = [
     proxmox_virtual_environment_download_file.ubuntu_cloud_image_node2,

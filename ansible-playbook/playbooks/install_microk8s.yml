@@ -40,55 +40,65 @@
       register: microk8s_status
       until: microk8s_status.rc == 0
 
-- name: Configure MicroK8s additional master node
-  hosts: master2
-  become: yes
-  serial: 1
-  tags: master_join
-  vars_files:
-    - ../group_vars/all.yml
+
+###########################
+###########################
+#  Master configuration  ##
+###########################
+###########################
+- name: Join all masters to MicroK8s cluster dynamically & idempotently
+  hosts: masters
+  gather_facts: no
 
   tasks:
 
-    - name: Check cluster nodes from master1
-      command: microk8s kubectl get nodes --no-headers
-      register: kubectl_nodes
-      failed_when: false
-      changed_when: false
-      delegate_to: master1
+    - name: Skip master1
+      when: inventory_hostname != groups['masters'][0]
+      block:
 
-    - name: Debug cluster nodes from master1
-      debug:
-        msg: "kubectl rc: {{ kubectl_nodes.rc }}, output: {{ kubectl_nodes.stdout | default('none') }}"
+        - name: Get current cluster members from master1
+          command: microk8s kubectl get nodes -o wide
+          delegate_to: "{{ groups['masters'][0] }}"
+          register: cluster_nodes
+          changed_when: false
 
-    - name: Set already_joined fact
-      set_fact:
-        already_joined: "{{ kubectl_nodes.rc == 0 and ansible_hostname in kubectl_nodes.stdout }}"
-      when: kubectl_nodes.rc == 0
+        - name: Determine if node already joined
+          set_fact:
+            already_joined: "{{ (cluster_nodes.stdout is search(inventory_hostname)) or
+                                (cluster_nodes.stdout is search(ansible_host)) }}"
 
-    - name: Set already_joined to false if command failed
-      set_fact:
-        already_joined: false
-      when: kubectl_nodes.rc != 0
+        - name: Debug join status
+          debug:
+            msg: "Node {{ inventory_hostname }} already in cluster -> SKIPPING"
+          when: already_joined
 
-    - name: Debug join status
-      debug:
-        msg: "already_joined: {{ already_joined }}, ansible_hostname: {{ ansible_hostname }}"
+        - name: Generate fresh join token from master1
+          when: not already_joined
+          command: microk8s add-node
+          delegate_to: "{{ groups['masters'][0] }}"
+          register: add_node_output
 
-    - name: Generate join command for this master node
-      command: microk8s add-node
-      register: join_command
-      delegate_to: "{{ groups['masters'][0] }}"
+        - name: Extract the join command
+          when: not already_joined
+          set_fact:
+            master_join_cmd: "{{ add_node_output.stdout_lines
+                                | select('match', '^microk8s join ')
+                                | list | first }}"
 
-    - name: Extract master join token for this host
-      set_fact:
-        master_join_token: "{{ join_command.stdout | regex_search('microk8s join\\s+\\S+:\\d+/\\S+/\\S+') }}"
+        - name: Join this master to cluster
+          when: not already_joined
+          shell: "{{ master_join_cmd }}"
+          args:
+            executable: /bin/bash
 
+- name: Enable Cluster HA
+  hosts: master1
+  gather_facts: no
 
-    - name: Join master node to cluster
-      command: "{{ master_join_token }}"
-      when: not already_joined
-      changed_when: true
+  tasks:
+
+    - name: Enable HA from master1
+      command: microk8s enable ha-cluster
 
 
 - name: Configure MicroK8s worker nodes
@@ -201,3 +211,15 @@
         node-role.kubernetes.io/master=:NoSchedule --overwrite
       loop: "{{ master_nodes }}"
       ignore_errors: yes
+
+- name: DNS replica count to two
+  hosts: localhost
+  connection: local
+  gather_facts: no
+
+  vars:
+    kubeconfig_path: "~/.kube/config"
+
+  tasks:
+    - name: dns replica to two
+      command: kubectl scale deployment coredns -n kube-system --replicas=2

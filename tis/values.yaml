@@ -11,18 +11,16 @@ serviceEndpoints:
     host: services-api-grpc
     grpcPort: 50055
 
-  #itspe-home-detector-receiver(ATCC)
-  atcc:
-    host: atcc-detector-receiver
-    port: 9893
-  #itspe-home-spd-receiver(VASD)
-  vasd:
-    host: vasd-receiver
-    port: 1212
-  #itspe-home-vids-receiver(VIDS)
-  vids:
-    host: vids-receiver
-    port: 9890
+  predexApi:
+    host: predex-api
+    port: 8000
+  fastApi:
+    host: fast-api
+    port: 8001
+  osrm:
+    host: osrm
+    port: 5000 
+
 
 
 registy: 103.110.127.42:5000
@@ -58,6 +56,7 @@ services:
         cpu:
         memory: ""
 
+
   servicesApi:
     image: services-api:v3.88.8
     minReplicas: 4
@@ -87,7 +86,7 @@ services:
     config:
       WebGlobalConfig:
         v2Url: ""
-        tisServerIp: "" #better give ip or domain that access through gui
+        tisServerIp: "192.168.75.200" #better give ip or domain that access through gui
         tisServerPort: 80
 
 #####################

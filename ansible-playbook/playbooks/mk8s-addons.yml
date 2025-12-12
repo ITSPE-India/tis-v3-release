@@ -7,11 +7,16 @@
   gather_facts: false
 
   tasks:
-    - name: Enable MetalLB address pool
-      command: "microk8s enable metallb:{{ metallb_pool | join(',') }}"
-
     - name: Enalbe rbac
       command: "microk8s enable rbac"
 
+    - name: Enalbe hostpath-storage
+      command: "microk8s enable hostpath-storage"
+
     - name: Enable Metrics Server
       command: "microk8s enable metrics-server"
+
+    - name: Enable MetalLB address pool
+      command: "microk8s enable metallb:{{ metallb_pool | join(',') }}"
+
+

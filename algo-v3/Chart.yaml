@@ -1,0 +1,4 @@
+apiVersion: v2
+name: algo-v3
+description: Helm chart for the  application stack
+version: 1.0.0

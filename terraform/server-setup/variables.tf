@@ -119,6 +119,70 @@ variable "master2_storage" {
 
 
 # --------------------
+# master3 Variables
+# --------------------
+variable "master3_name" {
+  description = "Name of master3"
+  type        = string
+}
+
+variable "master3_node_name" {
+  description = "Node name for master3"
+  type        = string
+}
+
+variable "master3_ip" {
+  description = "IP address of master3"
+  type        = string
+}
+
+variable "master3_gateway" {
+  description = "Gateway for master3"
+  type        = string
+}
+
+variable "master3_username" {
+  description = "Username for master3"
+  type        = string
+}
+
+variable "master3_password" {
+  description = "Password for master3"
+  type        = string
+  sensitive   = true
+}
+
+variable "master3_dns" {
+  description = "DNS servers for master3"
+  type        = list(string)
+}
+
+variable "master3_datastore_id" {
+  description = "Datastore ID for master3"
+  type        = string
+}
+
+variable "master3_cpu_core" {
+  description = "CPU cores for master3"
+  type        = number
+}
+
+variable "master3_memory" {
+  description = "Memory (MB) for master3"
+  type        = number
+}
+
+variable "master3_storage" {
+  description = "storage for master3"
+  type        = number
+}
+
+
+
+
+
+
+# --------------------
 # worker1 Variables
 # --------------------
 variable "worker1_name" {
@@ -356,5 +420,65 @@ variable "worker4_memory" {
 
 variable "worker4_storage" {
   description = "storage for worker4"
+  type        = number
+}
+
+
+## --------------------
+## sumo_server Variables
+## --------------------
+variable "sumo_server_name" {
+  description = "Name of sumo_server"
+  type        = string
+}
+
+variable "sumo_server_node_name" {
+  description = "Node name for sumo_server"
+  type        = string
+}
+
+variable "sumo_server_ip" {
+  description = "IP address of sumo_server"
+  type        = string
+}
+
+variable "sumo_server_gateway" {
+  description = "Gateway for sumo_server"
+  type        = string
+}
+
+variable "sumo_server_username" {
+  description = "Username for sumo_server"
+  type        = string
+}
+
+variable "sumo_server_password" {
+  description = "Password for sumo_server"
+  type        = string
+  sensitive   = true
+}
+
+variable "sumo_server_dns" {
+  description = "DNS servers for sumo_server"
+  type        = list(string)
+}
+
+variable "sumo_server_datastore_id" {
+  description = "Datastore ID for sumo_server"
+  type        = string
+}
+
+variable "sumo_server_cpu_core" {
+  description = "CPU cores for sumo_server"
+  type        = number
+}
+
+variable "sumo_server_memory" {
+  description = "Memory (MB) for sumo_server"
+  type        = number
+}
+
+variable "sumo_server_storage" {
+  description = "storage for sumo_server"
   type        = number
 }
