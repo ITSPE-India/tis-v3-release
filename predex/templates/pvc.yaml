@@ -1,0 +1,15 @@
+---
+#predex
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: predex-logs
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.predexApi.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}

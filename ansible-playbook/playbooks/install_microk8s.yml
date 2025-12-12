@@ -223,3 +223,22 @@
   tasks:
     - name: dns replica to two
       command: kubectl scale deployment coredns -n kube-system --replicas=2
+
+
+- name: Taint sumo-worker-node
+  hosts: localhost
+  connection: local
+  gather_facts: no
+
+  vars:
+    kubeconfig_path: "~/.kube/config"
+
+  tasks:
+    - name: Taint master nodes
+      command: >
+        kubectl taint nodes sumo-server
+        node-role.kubernetes.io/sumo=only:NoSchedule --overwrite
+      ignore_errors: yes
+    - name: add label for sumo-server
+      command: >
+          kubectl label node sumo-server role=sumo-server

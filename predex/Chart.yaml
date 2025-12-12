@@ -1,0 +1,4 @@
+apiVersion: v2
+name: predex
+description: Helm chart for the  application stack
+version: 1.0.0

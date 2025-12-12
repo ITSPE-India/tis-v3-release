@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: predex-config
+data:
+  config.ini: |
+{{ tpl (.Files.Get "configs/predex/config.ini") . | indent 4 }}

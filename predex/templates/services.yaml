@@ -1,0 +1,12 @@
+#predex
+apiVersion: v1
+kind: Service
+metadata:
+  name: predex
+spec:
+  selector:
+    app: predex
+  ports:
+  - protocol: TCP
+    port: {{ .Values.serviceEndpoints.predexApi.port }}
+    targetPort:  {{ .Values.serviceEndpoints.predexApi.port }}

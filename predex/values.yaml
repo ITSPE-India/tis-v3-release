@@ -1,0 +1,68 @@
+common:
+  mysql:
+    host: 192.168.75.112
+    user: itspe
+    password: itspe
+    port: 3306
+
+  # user normal redis or redis cluster      
+  redis:
+    host: redis-master.redis.svc.cluster.local
+    port: 6379
+    username: 
+    password:
+    is_cluster: 0 # 1 true 0 false
+
+  celeryRedis:
+    host: redis-master.redis.svc.cluster.local
+    port: 6379    
+    username:
+    password:
+
+  mqtt:
+    host: emqx.emqx.svc.cluster.local
+    port: 1883 #default 1883 
+    wsPort: 8083 #default 8083
+    wssPort: 8084 #default 8084
+
+  authLicence: ccT0F804bU8093N3900I5ff4Sfe49Ob58aS3b
+  authClient: LSCL
+
+serviceEndpoints:
+  tisApi:
+    host: tis-api
+    apiPort: 7000
+    grpcPort: 50051
+  predexApi:
+    host: predex-api
+    port: 8000
+
+services:
+  predexApi:
+    image: 103.110.127.42:5000/sumo-api:v2.88.0
+    minReplicas: 1
+    maxReplicas: 1
+    logPvcSize: 2Gi
+    resources:
+      requests:
+        cpu: 1
+        memory: "1000Mi"
+      limits:
+
+    config:
+      serverConf:
+        webApiWorkers: 4 #default 4   
+   
+  predexApiWorker:
+    minReplicas: 1
+    maxReplicas: 1
+    resources:
+      requests:
+        cpu: 1
+        memory: "10000Mi"
+      limits: 
+        memory: 
+
+storageClassName:
+    dynamic: nfs-dynamic-sc
+    static: nfs-static-sc
