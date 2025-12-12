@@ -1,0 +1,246 @@
+#tis-platform
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Values.services.tisPlatform.name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.services.tisPlatform.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.services.tisPlatform.name }}
+      annotations:
+        checksum/tis-platform: {{ include (print $.Template.BasePath "/configmaps/tis-platform.yaml") . | sha256sum }}
+    spec:
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
+      containers:
+      #itspe-mqtt-listener
+      - name: itspe-mqtt-listener
+        image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
+        imagePullPolicy: Always
+        command: ["/usr/local/bin/itspe-mqtt-listener"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/config.ini
+          subPath: config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/server_config.ini
+          subPath: server_config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/token.json
+          subPath: token.json
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/datawarehouse_bigquery_token.json
+          subPath: datawarehouse_bigquery_token.json
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+        - name: {{ .Values.services.tisPlatform.name }}-logs
+          mountPath: /itspe-logs
+        - name: {{ .Values.services.tisPlatform.name }}-cache
+          mountPath: /tis-sqlite-cache
+          subPath: tis-sqlite-cache
+
+      #itspe-home-nms-adapter
+      - name: itspe-home-nms-adapter
+        image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
+        imagePullPolicy: Always
+        command: ["/usr/local/bin/itspe-home-nms-adapter"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/config.ini
+          subPath: config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/server_config.ini
+          subPath: server_config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/token.json
+          subPath: token.json
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/datawarehouse_bigquery_token.json
+          subPath: datawarehouse_bigquery_token.json
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+        - name: {{ .Values.services.tisPlatform.name }}-logs
+          mountPath: /itspe-logs
+        - name: {{ .Values.services.tisPlatform.name }}-cache
+          mountPath: /tis-sqlite-cache
+          subPath: tis-sqlite-cache
+
+
+      #itspe-jtms-traveltime-algo
+      - name: itspe-jtms-traveltime-algo
+        image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
+        imagePullPolicy: Always
+        command: ["/usr/local/bin/itspe-jtms-traveltime-algo"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/config.ini
+          subPath: config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/server_config.ini
+          subPath: server_config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/token.json
+          subPath: token.json
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/datawarehouse_bigquery_token.json
+          subPath: datawarehouse_bigquery_token.json
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+        - name: {{ .Values.services.tisPlatform.name }}-logs
+          mountPath: /itspe-logs
+        - name: {{ .Values.services.tisPlatform.name }}-cache
+          mountPath: /tis-sqlite-cache
+          subPath: tis-sqlite-cache
+
+      #itspe-home-telemetry
+      - name: itspe-home-telemetry
+        image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
+        imagePullPolicy: Always
+        command: ["/usr/local/bin/itspe-home-telemetry"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/config.ini
+          subPath: config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/server_config.ini
+          subPath: server_config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/token.json
+          subPath: token.json
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/datawarehouse_bigquery_token.json
+          subPath: datawarehouse_bigquery_token.json
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+        - name: {{ .Values.services.tisPlatform.name }}-logs
+          mountPath: /itspe-logs
+        - name: {{ .Values.services.tisPlatform.name }}-cache
+          mountPath: /tis-sqlite-cache
+          subPath: tis-sqlite-cache
+
+
+      #itspe-home-atcs-utc-signal-sync
+      - name: itspe-home-atcs-utc-signal-sync
+        image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
+        imagePullPolicy: Always
+        command: ["/usr/local/bin/itspe-home-atcs-utc-signal-sync"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/config.ini
+          subPath: config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/server_config.ini
+          subPath: server_config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/token.json
+          subPath: token.json
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/datawarehouse_bigquery_token.json
+          subPath: datawarehouse_bigquery_token.json
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+        - name: {{ .Values.services.tisPlatform.name }}-logs
+          mountPath: /itspe-logs
+        - name: {{ .Values.services.tisPlatform.name }}-cache
+          mountPath: /tis-sqlite-cache
+          subPath: tis-sqlite-cache
+
+
+      #itspe-home-atcs-junction-control-scheduler
+      - name: itspe-home-atcs-junction-control-scheduler
+        image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
+        imagePullPolicy: Always
+        command: ["/usr/local/bin/itspe-home-atcs-junction-control-scheduler"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/config.ini
+          subPath: config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/server_config.ini
+          subPath: server_config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/token.json
+          subPath: token.json
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/datawarehouse_bigquery_token.json
+          subPath: datawarehouse_bigquery_token.json
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+        - name: {{ .Values.services.tisPlatform.name }}-logs
+          mountPath: /itspe-logs
+
+        - name: {{ .Values.services.tisPlatform.name }}-cache
+          mountPath: /tis-sqlite-cache
+          subPath: tis-sqlite-cache
+
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: tis-platform-config
+        configMap:
+          name: tis-platform-config
+      - name: {{ .Values.services.tisPlatform.name }}-logs
+        persistentVolumeClaim:
+          claimName: {{ .Values.services.tisPlatform.name }}-logs
+      - name: {{ .Values.services.tisPlatform.name }}-cache
+        persistentVolumeClaim:
+          claimName: {{ .Values.services.tisPlatform.name }}-cache
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads

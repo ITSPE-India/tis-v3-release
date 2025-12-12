@@ -1,9 +1,0 @@
-{{- if .Values.stackEnabled.neptune }}
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: tis-gps-listener-config
-data:
-  config.ini: |
-{{ tpl (.Files.Get "configs/tis-gps-listener/config.ini") . | indent 4 }}
-{{- end }}

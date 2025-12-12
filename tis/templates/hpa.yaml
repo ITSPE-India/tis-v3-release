@@ -1,14 +1,14 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: service-api-hpa
+  name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: service-api
-  minReplicas: {{ .Values.services.serviceApi.minReplicas }}
-  maxReplicas: {{ .Values.services.serviceApi.maxReplicas }}
+    name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
+  minReplicas: {{ .Values.services.tisApiGrpc.minReplicas }}
+  maxReplicas: {{ .Values.services.tisApiGrpc.maxReplicas }}
   metrics:
   # - type: Resource
   #   resource:
@@ -33,14 +33,14 @@ spec:
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: tis-api-hpa
+  name: services-api-hpa
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: tis-api
-  minReplicas: {{ .Values.services.tisApi.minReplicas }}
-  maxReplicas: {{ .Values.services.tisApi.maxReplicas }}
+    name: services-api-grpc
+  minReplicas: {{ .Values.services.servicesApi.minReplicas }}
+  maxReplicas: {{ .Values.services.servicesApi.maxReplicas }}
   metrics:
   # - type: Resource
   #   resource:
@@ -61,121 +61,3 @@ spec:
         - type: Percent
           value: 50
           periodSeconds: 15
----
-{{- if .Values.stackEnabled.neptune }}
-apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
-metadata:
-  name: neptune-api-hpa
-spec:
-  scaleTargetRef:
-    apiVersion: apps/v1
-    kind: Deployment
-    name: neptune-api
-  minReplicas: {{ .Values.services.neptuneApi.minReplicas }}
-  maxReplicas: {{ .Values.services.neptuneApi.maxReplicas }}
-  metrics:
-  # - type: Resource
-  #   resource:
-  #     name: cpu
-  #     target:
-  #       type: Utilization
-  #       averageUtilization: 80
-  - type: Resource
-    resource:
-      name: memory
-      target:
-        type: Utilization
-        averageUtilization: 90
-  behavior:
-      scaleUp:
-        stabilizationWindowSeconds: 120
-        policies:
-        - type: Percent
-          value: 50
-          periodSeconds: 15
-{{- end }}
----
-{{- if .Values.stackEnabled.neptune }}
-apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
-metadata:
-  name: pluto-hpa
-spec:
-  scaleTargetRef:
-    apiVersion: apps/v1
-    kind: Deployment
-    name: pluto
-  minReplicas: {{ .Values.services.pluto.minReplicas }}
-  maxReplicas: {{ .Values.services.pluto.maxReplicas }}
-  metrics:
-  - type: Resource
-    resource:
-      name: memory
-      target:
-        type: Utilization
-        averageUtilization: 85
-  behavior:
-      scaleUp:
-        stabilizationWindowSeconds: 120
-        policies:
-        - type: Percent
-          value: 50
-          periodSeconds: 15
-{{- end }}
----
-{{- if .Values.stackEnabled.rq }}
-apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
-metadata:
-  name: tis-api-worker-hpa
-spec:
-  scaleTargetRef:
-    apiVersion: apps/v1
-    kind: Deployment
-    name: tis-api-worker
-  minReplicas: {{ .Values.services.tisApiWorker.minReplicas }}
-  maxReplicas: {{ .Values.services.tisApiWorker.maxReplicas }}
-  metrics:
-  - type: Resource
-    resource:
-      name: memory
-      target:
-        type: Utilization
-        averageUtilization: 85
-  behavior:
-      scaleUp:
-        stabilizationWindowSeconds: 120
-        policies:
-        - type: Percent
-          value: 50
-          periodSeconds: 15
-{{- end }}
----
-{{- if .Values.stackEnabled.rq }}
-apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
-metadata:
-  name: tis-platform-worker-hpa
-spec:
-  scaleTargetRef:
-    apiVersion: apps/v1
-    kind: Deployment
-    name: tis-platform-worker
-  minReplicas: {{ .Values.services.tisPlatformWorker.minReplicas }}
-  maxReplicas: {{ .Values.services.tisPlatformWorker.maxReplicas }}
-  metrics:
-  - type: Resource
-    resource:
-      name: memory
-      target:
-        type: Utilization
-        averageUtilization: 85
-  behavior:
-      scaleUp:
-        stabilizationWindowSeconds: 120
-        policies:
-        - type: Percent
-          value: 50
-          periodSeconds: 15
-{{- end }}
