@@ -1,0 +1,177 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: algo-v3-beat
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: algo-v3-beat
+  template:
+    metadata:
+      labels:
+        app: algo-v3-beat
+      annotations:
+        loki.io/scrape: "true"
+        checksum/algo-v3: {{ include (print $.Template.BasePath "/configmaps/algo-v3.yaml") . | sha256sum }}
+    spec:
+      imagePullSecrets:
+        - name: ecr-cred
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        imagePullPolicy: Always
+        command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
+      containers:
+      - name: algo-v3-beat
+#        image: {{ .Values.services.algoV3.image }}
+        image: "{{ .Values.registy }}/{{ .Values.services.algoV3.image }}"
+        imagePullPolicy: Always
+        command:  ["celery","-A","scheduler.celery_beat_scheduler","beat","--loglevel=info"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+        - name: algo-v3-config
+          mountPath: /itspe-configs/config.ini
+          subPath: config.ini
+        - name: algo-v3-logs
+          mountPath: /itspe-logs
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: algo-v3-config
+        configMap:
+          name: algo-v3-config
+      - name: algo-v3-logs
+        persistentVolumeClaim:
+          claimName: algo-v3-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: algo-v3-profile-worker
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: algo-v3-profile-worker
+  template:
+    metadata:
+      labels:
+        app: algo-v3-profile-worker
+      annotations:
+        loki.io/scrape: "true"
+        checksum/algo-v3: {{ include (print $.Template.BasePath "/configmaps/algo-v3.yaml") . | sha256sum }}
+    spec:
+      imagePullSecrets:
+        - name: ecr-cred
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
+      containers:
+      - name: algo-v3-profile-worker
+#        image: {{ .Values.services.algoV3.image }}
+        image: "{{ .Values.registy }}/{{ .Values.services.algoV3.image }}"
+        imagePullPolicy: Always
+        command:  ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=profile_queue", "--pool=threads"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+        - name: algo-v3-config
+          mountPath: /itspe-configs/config.ini
+          subPath: config.ini
+        - name: algo-v3-logs
+          mountPath: /itspe-logs
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: algo-v3-config
+        configMap:
+          name: algo-v3-config
+      - name: algo-v3-logs
+        persistentVolumeClaim:
+          claimName: algo-v3-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: algo-v3-predection-worker
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: algo-v3-predection-worker
+  template:
+    metadata:
+      labels:
+        app: algo-v3-predection-worker
+      annotations:
+        loki.io/scrape: "true"
+        checksum/algo-v3: {{ include (print $.Template.BasePath "/configmaps/algo-v3.yaml") . | sha256sum }}
+    spec:
+      imagePullSecrets:
+        - name: ecr-cred
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
+      containers:
+      - name: algo-v3-predection-worker
+#        image: {{ .Values.services.algoV3.image }}
+        image: "{{ .Values.registy }}/{{ .Values.services.algoV3.image }}"
+        imagePullPolicy: Always
+        command:  ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=prediction_queue", "--pool=threads"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+        - name: algo-v3-config
+          mountPath: /itspe-configs/config.ini
+          subPath: config.ini
+        - name: algo-v3-logs
+          mountPath: /itspe-logs
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: algo-v3-config
+        configMap:
+          name: algo-v3-config
+      - name: algo-v3-logs
+        persistentVolumeClaim:
+          claimName: algo-v3-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads

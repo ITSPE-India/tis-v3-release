@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: algo-v3-config
+data:
+  config.ini: |
+{{ tpl (.Files.Get "configs/algo-v3/config.ini") . | indent 4 }}

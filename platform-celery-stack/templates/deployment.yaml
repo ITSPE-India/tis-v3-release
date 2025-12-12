@@ -47,6 +47,9 @@ spec:
           subPath: uploads
         - name: {{ .Values.services.beat.name }}-logs
           mountPath: /itspe-logs
+        - name: tis-platform-cache
+          mountPath: /tis-sqlite-cache
+          subPath: tis-sqlite-cache
 
       imagePullSecrets:
       - name: ecr-cred
@@ -63,6 +66,9 @@ spec:
       - name: uploads
         persistentVolumeClaim:
           claimName: uploads
+      - name: tis-platform-cache
+        persistentVolumeClaim:
+          claimName: tis-platform-cache
 ---
 #edit_beat_dynamic
 apiVersion: apps/v1
@@ -113,6 +119,9 @@ spec:
           subPath: uploads
         - name: {{ .Values.services.editBeatDynamic.name }}-logs
           mountPath: /itspe-logs
+        - name: tis-platform-cache
+          mountPath: /tis-sqlite-cache
+          subPath: tis-sqlite-cache
 
       imagePullSecrets:
       - name: ecr-cred
@@ -129,6 +138,9 @@ spec:
       - name: uploads
         persistentVolumeClaim:
           claimName: uploads
+      - name: tis-platform-cache
+        persistentVolumeClaim:
+          claimName: tis-platform-cache
 ---
 #add_beat_dynamic
 apiVersion: apps/v1
@@ -179,6 +191,9 @@ spec:
           subPath: uploads
         - name: {{ .Values.services.addBeatDynamic.name }}-logs
           mountPath: /itspe-logs
+        - name: tis-platform-cache
+          mountPath: /tis-sqlite-cache
+          subPath: tis-sqlite-cache
 
       imagePullSecrets:
       - name: ecr-cred
@@ -195,6 +210,9 @@ spec:
       - name: uploads
         persistentVolumeClaim:
           claimName: uploads
+      - name: tis-platform-cache
+        persistentVolumeClaim:
+          claimName: tis-platform-cache
 ---
 #beat-duty
 apiVersion: apps/v1
@@ -245,6 +263,9 @@ spec:
           subPath: uploads
         - name: {{ .Values.services.beatDuty.name }}-logs
           mountPath: /itspe-logs
+        - name: tis-platform-cache
+          mountPath: /tis-sqlite-cache
+          subPath: tis-sqlite-cache
 
       imagePullSecrets:
       - name: ecr-cred
@@ -261,3 +282,6 @@ spec:
       - name: uploads
         persistentVolumeClaim:
           claimName: uploads
+      - name: tis-platform-cache
+        persistentVolumeClaim:
+          claimName: tis-platform-cache

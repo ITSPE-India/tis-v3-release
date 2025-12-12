@@ -1,0 +1,31 @@
+common:
+  celeryRedis:
+    host: redis-master.redis.svc.cluster.local
+    port: 6379    
+    username:
+    password:
+  
+  memcache:
+    host: 103.110.127.248
+    port: 11211
+  mqtt:
+    host: emqx.emqx.svc.cluster.local
+    port: 1883 #default 1883 
+    wsPort: 8083 #default 8083
+    wssPort: 8084 #default 8084
+  authLicence: ccT0F804bU8093N3900I5ff4Sfe49Ob58aS3b
+  authClient: LSCL
+
+servicesEndpoints:
+  tisApi:
+    apiHost: tis-api
+    grpcHost: tis-api-grpc
+    apiPort: 7000
+    grpcPort: 50051
+
+registy: 717735340984.dkr.ecr.ap-south-1.amazonaws.com
+services:
+  algoV3:
+    image:    algorithms-v3:3
+    logPvcSize: 3Gi
+    storageClass: nfs-dynamic-sc

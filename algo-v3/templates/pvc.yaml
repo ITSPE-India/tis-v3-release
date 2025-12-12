@@ -1,0 +1,14 @@
+#predex
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: algo-v3-logs
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.algoV3.logPvcSize }}
+  storageClassName: {{ .Values.services.algoV3.storageClass | quote }}

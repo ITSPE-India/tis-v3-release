@@ -1,0 +1,49 @@
+---
+- name: Install Memcached using Helm
+  hosts: localhost
+  become: yes
+  vars_files:
+    - ../group_vars/all.yml
+
+  vars:
+    kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default('/root/.kube/config', true) }}"
+
+  tasks:
+
+    # Memcached setup
+    - name: Add Bitnami Helm repository
+      kubernetes.core.helm_repository:
+        name: bitnami
+        repo_url: "https://charts.bitnami.com/bitnami"
+
+    - name: Update Helm repositories
+      ansible.builtin.command:
+        cmd: helm repo update
+      changed_when: false
+
+    - name: Install or upgrade Memcached Helm chart
+      kubernetes.core.helm:
+        name: memcached
+        chart_ref: bitnami/memcached
+        release_namespace: memcached
+        create_namespace: true
+        state: present
+        kubeconfig: "{{ kubeconfig_path }}"
+        values_files:
+          - "{{ playbook_dir }}/config/memcached-values.yaml"
+
+    - name: Wait for Memcached pods to become ready
+      kubernetes.core.k8s_info:
+        kubeconfig: "{{ kubeconfig_path }}"
+        kind: Pod
+        namespace: memcached
+        label_selectors:
+          - "app.kubernetes.io/name=memcached"
+      register: memcached_pods
+      until: memcached_pods.resources | selectattr('status.phase', 'equalto', 'Running') | list | length > 0
+      retries: 20
+      delay: 15
+
+    - name: Display running Memcached pods
+      ansible.builtin.debug:
+        msg: "{{ memcached_pods.resources | map(attribute='metadata.name') | list }}"

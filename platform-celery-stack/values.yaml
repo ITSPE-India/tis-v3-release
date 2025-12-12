@@ -1,5 +1,5 @@
 registry: 717735340984.dkr.ecr.ap-south-1.amazonaws.com
-image: platform-algo-container:v3.87.0
+image: platform-algo-container:v3.89.0
 
 services:
   beat:
