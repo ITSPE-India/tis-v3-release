@@ -30,7 +30,8 @@ common:
 
 serviceEndpoints:
   tisApi:
-    host: tis-api
+    apiHost: tis-api
+    grpcHost: tis-api-grpc
     apiPort: 7000
     grpcPort: 50051
   predexApi:
@@ -39,7 +40,7 @@ serviceEndpoints:
 
 services:
   predexApi:
-    image: 103.110.127.42:5000/sumo-api:v2.88.0
+    image: 103.110.127.42:5000/sumo-api:v2.89.1
     minReplicas: 1
     maxReplicas: 1
     logPvcSize: 2Gi

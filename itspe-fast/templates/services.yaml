@@ -8,5 +8,5 @@ spec:
     app: fast-api
   ports:
   - protocol: TCP
-    port: {{ .Values.servicesEndpoints.fastApi.port }}
-    targetPort:  {{ .Values.servicesEndpoints.fastApi.port }}
+    port: {{ .Values.serviceEndpoints.fastApi.port }}
+    targetPort:  {{ .Values.serviceEndpoints.fastApi.port }}

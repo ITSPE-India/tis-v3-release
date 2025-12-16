@@ -425,6 +425,9 @@ spec:
         - name: uploads
           mountPath: /uploads
           subPath: uploads
+        - name: {{ .Values.services.tisPlatform.name }}-cache
+          mountPath: /tis-sqlite-cache
+          subPath: tis-sqlite-cache
         - name: {{ .Values.services.tisPlatformRQ.name }}-logs
           mountPath: /itspe-logs
       volumes:
@@ -434,6 +437,9 @@ spec:
       - name: tis-platform-config
         configMap:
           name: tis-platform-config
+      - name: {{ .Values.services.tisPlatform.name }}-cache
+        persistentVolumeClaim:
+          claimName: {{ .Values.services.tisPlatform.name }}-cache
       - name: {{ .Values.services.tisPlatformRQ.name }}-logs
         persistentVolumeClaim:
           claimName: {{ .Values.services.tisPlatformRQ.name }}-logs

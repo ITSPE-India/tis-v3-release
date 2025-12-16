@@ -53,3 +53,13 @@ sed -i '/^\[MYSQL\]/,/^\[/s#^\(htms_tvm_database\s*=\s*\).*#htms_tvm_database = 
 sed -i '/^\[SERVER_CONF\]/,/^\[/s#^\(web_api_port\s*=\s*\).*#web_api_port = {{ .Values.servicesEndpoints.fastApi.port }}#' config.ini
 sed -i '/^\[SERVER_CONF\]/,/^\[/s#^\(view_docs\s*=\s*\).*#view_docs = {{ .Values.services.fastApi.config.serverConf.viewDocs | default 1 }}#' config.ini
 sed -i '/^\[SERVER_CONF\]/,/^\[/s#^\(web_api_workers\s*=\s*\).*#web_api_workers = {{ .Values.services.fastApi.config.serverConf.webApiWorkers | default 4 }}#' config.ini
+
+
+#SQL_file_path
+sed -i '/^\[SQL_file_path\]/,/^\[/s#^\(sql_file_path\s*=\s*\).*#web_api_port = /opt/sumo_api.db#' config.ini
+
+#FAFS
+sed -i '/^\[FAFS\]/,/^\[/s#^\(SUMO_BIN_DIR\s*=\s*\).*#SUMO_BIN_DIR = /usr/local/bin#' config.ini
+
+#OD_ESTIMATION
+sed -i '/^\[OD_ESTIMATION\]/,/^\[/s#^\(od_file_path\s*=\s*\).*#od_file_path = /uploads/models/fast/od/od6.csv#' config.ini

@@ -31,9 +31,10 @@ common:
   authLicence: ccT0F804bU8093N3900I5ff4Sfe49Ob58aS3b
   authClient: LSCL
 
-servicesEndpoints:
+serviceEndpoints:
   tisApi:
-    host: tis-api.default.svc.cluster.local
+    apiHost: tis-api
+    grpcHost: tis-api-grpc
     apiPort: 7000
     grpcPort: 50051
   fastApi:
@@ -43,7 +44,7 @@ servicesEndpoints:
 services:
   fastApi:
     #image: 103.110.127.42:5000/itspe-fast:lucknow
-    image:   103.110.127.42:5000/itspe-fast:v2.88.0
+    image:   103.110.127.42:5000/itspe-fast:v2.89.0
     minReplicas: 1
     maxReplicas: 1
     logPvcSize: 2Gi

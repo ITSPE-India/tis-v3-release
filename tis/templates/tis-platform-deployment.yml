@@ -88,41 +88,6 @@ spec:
           mountPath: /tis-sqlite-cache
           subPath: tis-sqlite-cache
 
-
-      #itspe-jtms-traveltime-algo
-      - name: itspe-jtms-traveltime-algo
-        image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
-        imagePullPolicy: Always
-        command: ["/usr/local/bin/itspe-jtms-traveltime-algo"]
-        env:
-        - name: TZ
-          value: Asia/Kolkata
-
-        volumeMounts:
-        - name: itspe-logger-config
-          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
-
-        - name: tis-platform-config
-          mountPath: /itspe-configs/adapters/config.ini
-          subPath: config.ini
-        - name: tis-platform-config
-          mountPath: /itspe-configs/adapters/server_config.ini
-          subPath: server_config.ini
-        - name: tis-platform-config
-          mountPath: /itspe-configs/adapters/token.json
-          subPath: token.json
-        - name: tis-platform-config
-          mountPath: /itspe-configs/adapters/datawarehouse_bigquery_token.json
-          subPath: datawarehouse_bigquery_token.json
-        - name: uploads
-          mountPath: /uploads
-          subPath: uploads
-        - name: {{ .Values.services.tisPlatform.name }}-logs
-          mountPath: /itspe-logs
-        - name: {{ .Values.services.tisPlatform.name }}-cache
-          mountPath: /tis-sqlite-cache
-          subPath: tis-sqlite-cache
-
       #itspe-home-telemetry
       - name: itspe-home-telemetry
         image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}

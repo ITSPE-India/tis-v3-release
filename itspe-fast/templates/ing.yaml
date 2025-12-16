@@ -21,4 +21,4 @@ spec:
           service:
             name: fast-api
             port:
-              number: {{ .Values.servicesEndpoints.fastApi.port }}
+              number: {{ .Values.serviceEndpoints.fastApi.port }}

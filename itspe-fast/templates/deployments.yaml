@@ -18,7 +18,7 @@ spec:
       initContainers:
       - name: wait-for-tis-api
         image: busybox:latest
-        command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
+        command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
 
       containers:
       - name: fast-api
@@ -36,7 +36,7 @@ spec:
         - name: TZ
           value: Asia/Kolkata
         ports:
-        - containerPort: {{ .Values.servicesEndpoints.fastApi.port }}
+        - containerPort: {{ .Values.serviceEndpoints.fastApi.port }}
 
 
         volumeMounts:
@@ -88,7 +88,7 @@ spec:
       initContainers:
       - name: wait-for-tis-api
         image: busybox:latest
-        command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
+        command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
       containers:
       - name: fast-api-worker
         image: {{ .Values.services.fastApi.image }}
@@ -147,7 +147,7 @@ spec:
       initContainers:
       - name: wait-for-tis-api
         image: busybox:latest
-        command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
+        command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
       containers:
       - name: fast-offline-atflo
         image: {{ .Values.services.fastApi.image }}
@@ -208,7 +208,7 @@ spec:
       initContainers:
       - name: wait-for-tis-api
         image: busybox:latest
-        command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
+        command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
       containers:
       - name: fast-api-beat
         image: {{ .Values.services.fastApi.image }}
