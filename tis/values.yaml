@@ -49,7 +49,7 @@ serviceEndpoints:
 registy: 717735340984.dkr.ecr.ap-south-1.amazonaws.com
 services:
   tisApiGrpc:
-    image: tis-api:v3.89.1
+    image: tis-api:v3.89.4
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
@@ -98,7 +98,7 @@ services:
         deploymentType: prod #default dev
 
   servicesApiGo:
-    image: service-api-golang:v3.88.0
+    image: service-api-golang:v3.89
     minReplicas: 4
     maxReplicas: 4
     resources:
