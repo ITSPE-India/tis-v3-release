@@ -482,3 +482,64 @@ variable "sumo_server_storage" {
   description = "storage for sumo_server"
   type        = number
 }
+
+
+
+## --------------------
+## test_server2 Variables
+## --------------------
+variable "test_server2_name" {
+  description = "Name of test_server2"
+  type        = string
+}
+
+variable "test_server2_node_name" {
+  description = "Node name for test_server2"
+  type        = string
+}
+
+variable "test_server2_ip" {
+  description = "IP address of test_server2"
+  type        = string
+}
+
+variable "test_server2_gateway" {
+  description = "Gateway for test_server2"
+  type        = string
+}
+
+variable "test_server2_username" {
+  description = "Username for test_server2"
+  type        = string
+}
+
+variable "test_server2_password" {
+  description = "Password for test_server2"
+  type        = string
+  sensitive   = true
+}
+
+variable "test_server2_dns" {
+  description = "DNS servers for test_server2"
+  type        = list(string)
+}
+
+variable "test_server2_datastore_id" {
+  description = "Datastore ID for test_server2"
+  type        = string
+}
+
+variable "test_server2_cpu_core" {
+  description = "CPU cores for test_server2"
+  type        = number
+}
+
+variable "test_server2_memory" {
+  description = "Memory (MB) for test_server2"
+  type        = number
+}
+
+variable "test_server2_storage" {
+  description = "storage for test_server2"
+  type        = number
+}

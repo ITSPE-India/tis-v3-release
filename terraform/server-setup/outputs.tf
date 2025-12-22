@@ -123,3 +123,18 @@ output "sumo_server_details" {
   }
   sensitive = true
 }
+
+output "test_server2_details" {
+  value = {
+    id       = module.test_server2.vm_id
+    name     = module.test_server2.vm_name
+    ip       = module.test_server2.vm_ip
+    gateway  = module.test_server2.vm_gateway
+    username = module.test_server2.vm_username
+    password = module.test_server2.vm_password
+    disk_size = module.test_server2.vm_storage
+    cpu_cores = module.test_server2.vm_cpu_core
+    memory    = module.test_server2.vm_memory
+  }
+  sensitive = true
+}

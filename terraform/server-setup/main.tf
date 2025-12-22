@@ -219,6 +219,37 @@ module "sumo_server" {
   ]
 }
 
+# test_server2
+module "test_server2" {
+  source = "./modules/vm"
+  providers = {
+    proxmox = proxmox
+  }
+
+  name                = var.test_server2_name
+  node_name           = var.test_server2_node_name
+  ip_address          = var.test_server2_ip
+  gateway             = var.test_server2_gateway
+  username            = var.test_server2_username
+  password            = var.test_server2_password
+  dns_servers         = var.test_server2_dns
+  vendor_data_file_id = proxmox_virtual_environment_file.cloud_config_node2.id
+  datastore_id        = var.test_server2_datastore_id
+  import_from         = proxmox_virtual_environment_download_file.ubuntu_cloud_image_node2.id
+  cpu_cores           = var.test_server2_cpu_core
+  memory              = var.test_server2_memory
+  disk_size           = var.test_server2_storage
+
+  depends_on = [
+    proxmox_virtual_environment_download_file.ubuntu_cloud_image_node1,
+    proxmox_virtual_environment_file.cloud_config_node1
+  ]
+}
+
+
+
+
+
 resource "proxmox_virtual_environment_download_file" "ubuntu_cloud_image_node1" {
   content_type = "import"
   datastore_id = "local"

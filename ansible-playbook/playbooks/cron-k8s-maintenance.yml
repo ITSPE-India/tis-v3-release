@@ -1,0 +1,25 @@
+---
+- name: Add Kubernetes maintenance cron jobs
+  hosts: masters
+  become: true
+
+  tasks:
+
+    - name: Add hourly cron to kill k9s (all masters)
+      ansible.builtin.cron:
+        name: "Kill k9s sessions hourly"
+        minute: "0"
+        hour: "*"
+        user: itspe
+        job: "pkill -f k9s"
+
+    - name: Add daily cron to restart Calico components (only master1)
+      ansible.builtin.cron:
+        name: "Restart Calico components nightly"
+        minute: "0"
+        hour: "23"
+        user: itspe
+        job: >
+          microk8s kubectl rollout restart deploy calico-kube-controllers -n kube-system &&
+          microk8s kubectl rollout restart ds calico-node -n kube-system
+      when: inventory_hostname == 'master1'
