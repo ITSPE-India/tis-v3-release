@@ -49,7 +49,7 @@ serviceEndpoints:
 registy: 717735340984.dkr.ecr.ap-south-1.amazonaws.com
 services:
   tisApiGrpc:
-    image: tis-api:v3.89.4
+    image: tis-api:v3.89.6
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
@@ -80,7 +80,7 @@ services:
         memory: ""
 
   servicesApi:
-    image: services-api:v3.88.7
+    image: services-api:v3.88.9
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
@@ -111,7 +111,7 @@ services:
 
   tisPlatform:
     name: tis-platform
-    image: platform-algo-container:v3.89.0
+    image: platform-algo-container:v3.89.2
     logPvcSize: 5Gi
 
   ruleEngine:
@@ -120,7 +120,7 @@ services:
     logPvcSize: 3Gi
 
   tisWeb:
-    image: tis-hhvm:v3.89.2
+    image: tis-hhvm:v3.89.3
     logPvcSize: 2Gi
     config:
       WebGlobalConfig:
