@@ -6,7 +6,7 @@ common:
     password:
   
   memcache:
-    host: 103.110.127.248
+    host: memcached.memcached.svc.cluster.local
     port: 11211
   mqtt:
     host: emqx.emqx.svc.cluster.local

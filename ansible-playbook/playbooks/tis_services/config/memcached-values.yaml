@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: bitnami/memcached
-  tag: 1.6.39
+  tag: latest
   pullPolicy: IfNotPresent
 
 serviceAccount:
@@ -14,12 +14,12 @@ podLabels:
   app: memcached
 
 resources:
-  limits:
-    cpu: 500m
-    memory: 512Mi
   requests:
     cpu: 250m
-    memory: 256Mi
+    memory: 1Gi
+  limits:
+    cpu: 500m
+    memory: 2Gi
 
 service:
   type: ClusterIP
