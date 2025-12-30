@@ -111,7 +111,7 @@ services:
 
   tisPlatform:
     name: tis-platform
-    image: platform-algo-container:v3.89.2
+    image: platform-algo-container:v3.89.4
     logPvcSize: 5Gi
 
   ruleEngine:
