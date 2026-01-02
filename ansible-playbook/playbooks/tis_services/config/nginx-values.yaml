@@ -412,5 +412,6 @@ tcp:
   "50051": "default/tis-api-grpc:50051"
   "50055": "default/services-api-grpc:50055"
   "8080": "argo/argo-argocd-server:443"
+  "9181": "rq-dashboard/rq-dashboard:9181"
 
 udp: {}
