@@ -80,7 +80,7 @@ services:
         memory: ""
 
   servicesApi:
-    image: services-api:v3.88.9
+    image: services-api:v3.89.2
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
