@@ -58,7 +58,7 @@ services:
 
 
   servicesApi:
-    image: services-api:v3.88.8
+    image: services-api:v3.89.1
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi

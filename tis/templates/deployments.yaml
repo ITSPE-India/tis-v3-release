@@ -357,6 +357,8 @@ spec:
 
         - name: {{ .Values.serviceEndpoints.tisWeb.host }}-logs
           mountPath: /var/log/hhvm
+        - name: {{ .Values.serviceEndpoints.tisWeb.host }}-tislog
+          mountPath: /var/log/tisLog
         - name: uploads
           mountPath: /var/www/html/tis-v2/uploads
           subPath: uploads
@@ -371,6 +373,10 @@ spec:
       - name: uploads
         persistentVolumeClaim:
           claimName: uploads
+      - name: {{ .Values.serviceEndpoints.tisWeb.host }}-tislog
+        persistentVolumeClaim:
+          claimName: {{ .Values.serviceEndpoints.tisWeb.host }}-tislog
+
 ---
 #RQ Workers
 #tis-platform-rq-worker
@@ -485,7 +491,7 @@ spec:
         - name: itspe-logger-config
           mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
 
-        - name: tis-api-grpc-config
+        - name: tis-api-config
           mountPath: /itspe-configs/config.ini
           subPath: config.ini
         - name: tis-api-config
