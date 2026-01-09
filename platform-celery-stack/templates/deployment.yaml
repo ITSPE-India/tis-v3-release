@@ -94,6 +94,19 @@ spec:
         image: {{ .Values.registry }}/{{ .Values.image }}
         imagePullPolicy: Always
         command: ["celery","-A","itspe_adapters.home.beat_patrol.celery_worker","worker","--loglevel=info","--queues=edit_beat_dynamic"]
+        livenessProbe:
+           exec:
+             command:
+               - sh
+               - -c
+               - >
+                 celery -A itspe_adapters.home.beat_patrol.celery_worker
+                 inspect ping -d celery@$(hostname) | grep -q pong
+           initialDelaySeconds: 30
+           periodSeconds: 30
+           timeoutSeconds: 5
+           failureThreshold: 3
+
         env:
         - name: TZ
           value: Asia/Kolkata
@@ -166,6 +179,19 @@ spec:
         image: {{ .Values.registry }}/{{ .Values.image }}
         imagePullPolicy: Always
         command: ["celery","-A","itspe_adapters.home.beat_patrol.celery_worker","worker","--loglevel=info","--queues=add_beat_dynamic"]
+        livenessProbe:
+           exec:
+             command:
+               - sh
+               - -c
+               - >
+                 celery -A itspe_adapters.home.beat_patrol.celery_worker
+                 inspect ping -d celery@$(hostname) | grep -q pong
+           initialDelaySeconds: 30
+           periodSeconds: 30
+           timeoutSeconds: 5
+           failureThreshold: 3
+
         env:
         - name: TZ
           value: Asia/Kolkata
@@ -241,6 +267,19 @@ spec:
         env:
         - name: TZ
           value: Asia/Kolkata
+        livenessProbe:
+           exec:
+             command:
+               - sh
+               - -c
+               - >
+                 celery -A itspe_adapters.home.beat_patrol.celery_worker
+                 inspect ping -d celery@$(hostname) | grep -q pong
+           initialDelaySeconds: 30
+           periodSeconds: 30
+           timeoutSeconds: 5
+           failureThreshold: 3
+
 
         volumeMounts:
         - name: itspe-logger-config
