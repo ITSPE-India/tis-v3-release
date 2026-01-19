@@ -4,7 +4,7 @@
         "port": 22,
         "user": "cepl",
         "password": "cepl123",
-        "mountPaths": [{"path": "/", "limit": 90}]
+        "mountPaths": [{"path": "/", "limit": 90},{"path": "/mnt/uploads", "limit": 75}]
     },
     {
         "host": "192.168.1.40",
