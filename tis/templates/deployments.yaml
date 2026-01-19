@@ -1082,7 +1082,7 @@ spec:
             - name: REDIS_PASSWORD
               value: ""
             - name: MYSQL_ENDPOINT
-              value: "root:Itspe&Itspe@tcp({{ .Values.common.mysql.host }}:{{ .Values.common.mysql.port }})/htms?charset=utf8"
+              value: "root:itspe@tcp({{ .Values.common.mysql.host }}:{{ .Values.common.mysql.port }})/htms?charset=utf8"
             - name: ONCALL_URL
               value: "http://grafana.itspe.co.in:8080/services/health/"
             - name: MAX_FAILURES_BEFORE_ALERT
