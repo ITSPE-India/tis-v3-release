@@ -1,0 +1,58 @@
+[
+    {
+        "host": "192.168.1.6",
+        "port": 22,
+        "user": "itspe",
+        "password": "itspe@123",
+        "mountPaths": [{"path": "/", "limit": 90}]
+    },
+    {
+        "host": "192.168.1.40",
+        "port": 22,
+        "user": "itspe",
+        "password": "itspe@123",
+        "mountPaths": [{"path": "/", "limit": 90}]
+    },
+    {
+        "host": "192.168.1.41",
+        "port": 22,
+        "user": "itspe",
+        "password": "itspe@123",
+        "mountPaths": [{"path": "/", "limit": 90}]
+    },
+    {
+        "host": "192.168.1.146",
+        "port": 22,
+        "user": "itspe",
+        "password": "itspe@123",
+        "mountPaths": [{"path": "/", "limit": 90}]
+    },
+    {
+        "host": "192.168.1.42",
+        "port": 22,
+        "user": "itspe",
+        "password": "itspe@123",
+        "mountPaths": [{"path": "/", "limit": 90}]
+    },
+    {
+        "host": "192.168.1.43",
+        "port": 22,
+        "user": "itspe",
+        "password": "itspe@123",
+        "mountPaths": [{"path": "/", "limit": 90}]
+    },
+    {
+        "host": "192.168.1.44",
+        "port": 22,
+        "user": "itspe",
+        "password": "itspe@123",
+        "mountPaths": [{"path": "/", "limit": 90}]
+    },
+    {
+        "host": "192.168.1.45",
+        "port": 22,
+        "user": "itspe",
+        "password": "itspe@123",
+        "mountPaths": [{"path": "/", "limit": 90}]
+    }
+]

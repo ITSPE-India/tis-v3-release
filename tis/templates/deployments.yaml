@@ -1047,3 +1047,59 @@ spec:
         persistentVolumeClaim:
           claimName: uploads
 {{- end }}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: tis-service-health
+spec:
+  serviceName: tis-service-health
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tis-service-health
+  template:
+    metadata:
+      labels:
+        app: tis-service-health
+    spec:
+      containers:
+        - name: health
+          image: itspe/tis-services-health:v2
+          imagePullPolicy: IfNotPresent
+
+          env:
+            - name: CITY
+              value: "CEPL"
+            - name: PROJECT
+              value: "ATMS"
+            - name: MQTT_URL
+              value: "tcp://{{ .Values.common.mqtt.host }}:{{ .Values.common.mqtt.port }}"
+            - name: REDIS_ADDRESS
+              value: "{{ .Values.common.redis.host }}:{{ .Values.common.redis.port }}"
+            - name: REDIS_CLUSTER_ADDRESS
+              value: ""
+            - name: REDIS_PASSWORD
+              value: ""
+            - name: MYSQL_ENDPOINT
+              value: "root:Itspe&Itspe@tcp({{ .Values.common.mysql.host }}:{{ .Values.common.mysql.port }})/htms?charset=utf8"
+            - name: ONCALL_URL
+              value: "http://grafana.itspe.co.in:8080/services/health/"
+            - name: MAX_FAILURES_BEFORE_ALERT
+              value: "3"
+            - name: SERVER_CHECK
+              value: "true"
+            - name: MEMORY_LIMIT
+              value: "90"
+            - name: CPU_LIMIT
+              value: "90"
+
+          volumeMounts:
+            - name: ssh-config
+              mountPath: /app/ssh_config.json
+              subPath: ssh_config.json
+
+      volumes:
+        - name: ssh-config
+          configMap:
+            name: tis-health-check-config

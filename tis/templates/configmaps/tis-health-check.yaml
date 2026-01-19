@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tis-health-check-config
+data:
+  ssh_config.json: |
+{{ tpl (.Files.Get "configs/tis-health-check/ssh_config.json") . | indent 4 }}
