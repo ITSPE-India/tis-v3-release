@@ -34,6 +34,8 @@ metadata:
   name: services-api-go-restart
 spec:
   schedule: "0 */1 * * *"
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
   jobTemplate:
     spec:
       template:
@@ -47,3 +49,61 @@ spec:
             - -c
             - kubectl rollout restart deployment/services-api-go -n default
           restartPolicy: Never
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nightly-restart
+spec:
+  schedule: "0 1 * * *"   # 12:01 AM
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          serviceAccountName: deploy-restart-sa
+          restartPolicy: Never
+          containers:
+          - name: kubectl
+            image: bitnami/kubectl:latest
+            command:
+              - /bin/sh
+              - -c
+              - |
+                set -e
+
+                echo "Restarting tis-platform"
+                kubectl rollout restart statefulset/tis-platform
+                kubectl rollout status statefulset/tis-platform
+
+                echo "Restarting rule-engine"
+                kubectl rollout restart statefulset/rule-engine
+                kubectl rollout status statefulset/rule-engine
+
+                echo "Restarting tis-api-grpc"
+                kubectl rollout restart deploy/tis-api-grpc
+                kubectl rollout status deploy/tis-api-grpc
+
+                echo "Restarting tis-api"
+                kubectl rollout restart deploy/tis-api
+                kubectl rollout status deploy/tis-api
+
+                echo "Restarting services-api-grpc"
+                kubectl rollout restart deploy/services-api-grpc
+                kubectl rollout status deploy/services-api-grpc
+
+                echo "Restarting vasd-receiver"
+                kubectl rollout restart deploy/vasd-receiver
+                kubectl rollout status deploy/vasd-receiver
+
+                echo "Restarting vids-receiver"
+                kubectl rollout restart deploy/vids-receiver
+                kubectl rollout status deploy/vids-receiver
+
+                echo "Restarting vms"
+                kubectl rollout restart deploy/vms
+                kubectl rollout status deploy/vms
+
+                echo "All deployments restarted successfully"
