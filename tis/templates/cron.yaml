@@ -56,6 +56,7 @@ metadata:
   name: nightly-restart
 spec:
   schedule: "0 1 * * *"   # 12:01 AM
+  timeZone: "Asia/Kolkata"
   successfulJobsHistoryLimit: 2
   failedJobsHistoryLimit: 3
   jobTemplate:
