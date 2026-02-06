@@ -1,0 +1,58 @@
+---
+- name: Configure Chrony Client
+  hosts: chrony_clients
+  become: true
+
+  vars:
+    chrony_ntp_server: 192.168.1.45
+    chrony_config_files:
+      - /etc/chrony/chrony.conf
+
+  tasks:
+
+    - name: Install chrony
+      package:
+        name: chrony
+        state: present
+
+    - name: Stop chrony before config
+      service:
+        name: chrony
+        state: stopped
+      ignore_errors: yes
+
+    - name: Comment public NTP pool/server entries (do not remove)
+      replace:
+        path: "{{ item }}"
+        regexp: '^(?!#)(pool|server)\s+(?!{{ chrony_ntp_server }}).*'
+        replace: '# \g<0>'
+      loop: "{{ chrony_config_files }}"
+      ignore_errors: yes
+
+    - name: Ensure internal NTP server is present
+      lineinfile:
+        path: "{{ item }}"
+        line: "server {{ chrony_ntp_server }} iburst prefer"
+        state: present
+      loop: "{{ chrony_config_files }}"
+      ignore_errors: yes
+
+    - name: Enable and start chrony
+      service:
+        name: chrony
+        state: started
+        enabled: true
+
+    - name: Force immediate time sync
+      command: chronyc makestep
+      changed_when: false
+      ignore_errors: yes
+
+    - name: Verify chrony tracking
+      command: chronyc tracking
+      register: chrony_status
+      changed_when: false
+
+    - name: Show chrony status
+      debug:
+        msg: "{{ chrony_status.stdout }}"

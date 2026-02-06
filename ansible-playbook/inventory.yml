@@ -15,6 +15,8 @@ all:
       ansible_host: 192.168.1.44
     worker4:
       ansible_host: 192.168.1.45
+    vids-server:
+      ansible_host: 192.168.1.9
 
   children:
     masters:
@@ -28,3 +30,14 @@ all:
         worker2:
         worker3:
         worker4:
+
+    # Chrony clients only (exclude NTP server)
+    chrony_clients:
+      hosts:
+        master1:
+        master2:
+        master3:
+        worker1:
+        worker2:
+        worker3:
+        vids-server:
