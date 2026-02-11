@@ -177,6 +177,20 @@ spec:
       storage: {{ .Values.services.tisWeb.logPvcSize }}
   storageClassName: {{ .Values.storageClassName.dynamic | quote }}
 ---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.serviceEndpoints.tisWeb.host }}-tislog
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.tisWeb.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}    
+---
 #vms-data
 apiVersion: v1
 kind: PersistentVolumeClaim

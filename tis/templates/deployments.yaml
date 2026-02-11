@@ -846,6 +846,9 @@ spec:
         - name: {{ .Values.serviceEndpoints.tisWeb.host }}-logs
           mountPath: /var/log/hhvm
 
+        - name: {{ .Values.serviceEndpoints.tisWeb.host }}-tislog
+          mountPath: /var/log/tisLog            
+
         - name: uploads
           mountPath: /var/www/html/tis-v2/uploads
           subPath: uploads
@@ -861,6 +864,12 @@ spec:
       - name: {{ .Values.serviceEndpoints.tisWeb.host }}-logs
         persistentVolumeClaim:
           claimName: {{ .Values.serviceEndpoints.tisWeb.host }}-logs
+
+
+      - name: {{ .Values.serviceEndpoints.tisWeb.host }}-tislog
+        persistentVolumeClaim:
+          claimName: {{ .Values.serviceEndpoints.tisWeb.host }}-tislog
+
 
       - name: uploads
         persistentVolumeClaim:
