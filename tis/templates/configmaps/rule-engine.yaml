@@ -7,5 +7,3 @@ data:
 {{ tpl (.Files.Get "configs/rule-engine/rule.cfg") . | indent 4 }}
   rule_engine_topics.json: |
 {{ .Files.Get "configs/rule-engine/rule_engine_topics.json" | indent 4 }}
-  token.json: |
-{{ .Files.Get "configs/rule-engine/token.json" | indent 4 }}

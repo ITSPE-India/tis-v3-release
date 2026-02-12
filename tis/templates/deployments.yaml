@@ -750,9 +750,6 @@ spec:
         - name: rule-engine-config
           mountPath:  /itspe-configs/rule_engine_topics.json
           subPath: rule_engine_topics.json
-        - name: rule-engine-config
-          mountPath:  /itspe-configs/token.json
-          subPath: token.json
 
         - name: uploads
           mountPath: /uploads
