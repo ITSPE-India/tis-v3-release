@@ -364,7 +364,7 @@ spec:
           subPath: tis-sqlite-cache
 
       #itspe-home-analysis-tl-dynamic
-      - name: itspe-mqtt-listener
+      - name: itspe-home-analysis-tl-dynamic
         image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
         imagePullPolicy: Always
         command: ["/usr/local/bin/itspe-home-analysis-tl-dynamic"]
