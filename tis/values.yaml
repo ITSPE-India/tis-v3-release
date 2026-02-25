@@ -26,7 +26,7 @@ serviceEndpoints:
 registy: 103.110.127.42:5000
 services:
   tisApiGrpc:
-    image: tis-api:mysql8
+    image: tis-api:v3.103.2
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
@@ -81,7 +81,7 @@ services:
     logPvcSize: 5Gi
 
   tisWeb:
-    image: tis-hhvm:mysql8
+    image: tis-hhvm:v3.102.1
     logPvcSize: 2Gi
     config:
       WebGlobalConfig:
