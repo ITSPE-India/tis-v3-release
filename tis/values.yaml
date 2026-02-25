@@ -49,7 +49,7 @@ serviceEndpoints:
 registy: 717735340984.dkr.ecr.ap-south-1.amazonaws.com
 services:
   tisApiGrpc:
-    image: tis-api:v3.103.1
+    image: tis-api:v3.103.2
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
