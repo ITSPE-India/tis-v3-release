@@ -18,7 +18,7 @@ spec:
       - name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
         image: {{ .Values.registy }}/{{ .Values.services.tisApiGrpc.image }}
         imagePullPolicy: Always
-        command: ["/usr/local/bin/tis-api-grpc"]
+        command: ["/bin/sh", "-c", "/usr/local/bin/tis-api-grpc 2>&1 | tee -a /opt/error.log"]
         resources:
           requests:
             cpu: {{ .Values.services.tisApiGrpc.resources.requests.cpu }}
