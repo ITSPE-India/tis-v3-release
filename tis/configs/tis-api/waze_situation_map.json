@@ -1,20 +1,20 @@
 {
     "ROADWORK": {
         "CENTRAL RESERVATION WORK":{
-        "type":"ROAD_CLOSED",
-        "subtype":"ROAD_CLOSED_CONSTRUCTION"
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD"
         },
         "GENERAL":{
         "type":"HAZARD",
-        "subtype":"HAZARD_ON_ROAD"
+        "subtype":"HAZARD_ON_ROAD_CONSTRUCTION"
         },
         "OVERHEAD":{
-        "type":"ROAD_CLOSED",
-        "subtype":"ROAD_CLOSED_HAZARD"
+        "type":"HAZARD",
+        "subtype":"HAZARD_ON_ROAD_CONSTRUCTION"
         },
         "SURFACE":{
         "type":"HAZARD",
-        "subtype":"HAZARD_ON_ROAD"
+        "subtype":"HAZARD_ON_ROAD_LANE_CLOSED"
         },
         "VERGE":{
         "type":"HAZARD",
