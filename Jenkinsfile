@@ -30,19 +30,19 @@ pipeline {
                     def baseEnv = "env/${params.Site}/base.env"
 
                     env.P_HOST = sh(
-                        script: "grep -w '^PROJECT_HOST' ${baseEnv} | cut -d'=' -f2 | tr -d ' '",
+                        script: "grep -w '^PROJECT_HOST' ${baseEnv} | cut -d'=' -f2 | cut -d'#' -f1 | tr -d ' '",
                         returnStdout: true
                     ).trim()
 
-                    env.PROJECT_USER = sh(
-                        script: "grep -w '^PROJECT_USER' ${baseEnv} | cut -d'=' -f2 | tr -d ' '",
-                        returnStdout: true
+                     env.PROJECT_USER = sh(
+                         script: "grep -w '^PROJECT_USER' ${baseEnv} | cut -d'=' -f2 | cut -d'#' -f1 | tr -d ' '",
+                         returnStdout: true
                     ).trim()
 
-                    env.TIS_ROOT = sh(
-                        script: "grep -w '^TIS_ROOT' ${baseEnv} | cut -d'=' -f2 | tr -d ' '",
+                     env.TIS_ROOT = sh(
+                         script: "grep -w '^TIS_ROOT' ${baseEnv} | cut -d'=' -f2 | cut -d'#' -f1 | tr -d ' '",
                         returnStdout: true
-                    ).trim()
+                   ).trim()
 
                     env.SITE_CRED_ID = "ssh-${params.Site}"
                 }
