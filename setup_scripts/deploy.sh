@@ -29,7 +29,7 @@ REPO_URL="https://github.com/ITSPE-India/tis-v3.git"
 SERVER_SETUP_DIR="$LOCAL_SETUP_PARENT/server_setup"
 DB_PATH="$LOCAL_SETUP_PARENT/tis-v3/db/mysql"
 
-OLD_IP="10.10.60.2"
+OLD_IP="10.10.16.5"
 NEW_IP="192.168.3.218"
 YAML_FILES=(
   "$LOCAL_SETUP_PARENT/tis/tis.yml"
