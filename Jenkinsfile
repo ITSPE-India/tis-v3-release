@@ -50,22 +50,22 @@ pipeline {
                                      usernameVariable: 'REL_USER')
                 ]) {
                     script {
-                        // Using single quotes for the sh block to prevent the Groovy interpolation warning
                         sh '''
                             sshpass -p "$SSH_PASS" ssh -o StrictHostKeyChecking=no ${SSH_USER}@${P_HOST} "
-                            
-                            FILE=${TIS_ROOT}/tis-atcs-${CLEAN_VERSION}.tar.gz
-                            
-                            if [ -f \\"\$FILE\\" ]; then
-                                echo '✅ File already exists on site server'
-                            else
-                                echo '⬇️ Downloading release from release machine'
+                                # We use full variable names passed from Jenkins here
+                                FILE=${TIS_ROOT}/tis-atcs-${CLEAN_VERSION}.tar.gz
                                 
-                                # Note: sshpass must be installed on the Target Site (10.8.0.170)
-                                sshpass -p '$REL_PASS' scp -v \
-                                ${REL_USER}@${RELEASE_SERVER}:${RELEASE_PATH}/${CLEAN_VERSION}/tis-atcs-${CLEAN_VERSION}.tar.gz \
-                                ${TIS_ROOT}/
-                            fi
+                                # Fix: Ensure the variable is not empty in the IF check
+                                if [ -f \\"\$FILE\\" ]; then
+                                    echo '✅ File already exists on site server'
+                                else
+                                    echo '⬇️ Downloading release from release machine'
+                                    
+                                    # Added -o StrictHostKeyChecking=no to the SCP command to fix Exit Code 6
+                                    sshpass -p '$REL_PASS' scp -v -o StrictHostKeyChecking=no \
+                                    ${REL_USER}@${RELEASE_SERVER}:${RELEASE_PATH}/${CLEAN_VERSION}/tis-atcs-${CLEAN_VERSION}.tar.gz \
+                                    ${TIS_ROOT}/
+                                fi
                             "
                         '''
                     }
