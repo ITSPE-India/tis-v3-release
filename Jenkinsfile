@@ -29,7 +29,7 @@ pipeline {
                     env.CLEAN_VERSION = params.RELEASE_VERSION.trim()
                     def baseEnv = "env/${params.Site}/base.env"
 
-                    // Fixed: Added '#' filtering to match your file structure
+                    // Extract values and strip comments/whitespace
                     env.P_HOST = sh(script: "grep -w '^PROJECT_HOST' ${baseEnv} | cut -d'=' -f2 | cut -d'#' -f1 | tr -d ' '", returnStdout: true).trim()
                     env.PROJECT_USER = sh(script: "grep -w '^PROJECT_USER' ${baseEnv} | cut -d'=' -f2 | cut -d'#' -f1 | tr -d ' '", returnStdout: true).trim()
                     env.TIS_ROOT = sh(script: "grep -w '^TIS_ROOT' ${baseEnv} | cut -d'=' -f2 | cut -d'#' -f1 | tr -d ' '", returnStdout: true).trim()
@@ -52,19 +52,18 @@ pipeline {
                     script {
                         sh '''
                             sshpass -p "$SSH_PASS" ssh -o StrictHostKeyChecking=no ${SSH_USER}@${P_HOST} "
-                                # We use full variable names passed from Jenkins here
                                 FILE=${TIS_ROOT}/tis-atcs-${CLEAN_VERSION}.tar.gz
                                 
-                                # Fix: Ensure the variable is not empty in the IF check
                                 if [ -f \\"\$FILE\\" ]; then
-                                    echo '✅ File already exists on site server'
+                                    echo '✅ File already exists'
                                 else
-                                    echo '⬇️ Downloading release from release machine'
+                                    echo '⬇️ Downloading release from release machine...'
                                     
-                                    # Added -o StrictHostKeyChecking=no to the SCP command to fix Exit Code 6
-                                    sshpass -p '$REL_PASS' scp -v -o StrictHostKeyChecking=no \
-                                    ${REL_USER}@${RELEASE_SERVER}:${RELEASE_PATH}/${CLEAN_VERSION}/tis-atcs-${CLEAN_VERSION}.tar.gz \
-                                    ${TIS_ROOT}/
+                                    # Using rsync for better transfer handling and progress
+                                    sshpass -p '$REL_PASS' rsync -avz --progress \
+                                        -e 'ssh -o StrictHostKeyChecking=no' \
+                                        ${REL_USER}@${RELEASE_SERVER}:${RELEASE_PATH}/${CLEAN_VERSION}/tis-atcs-${CLEAN_VERSION}.tar.gz \
+                                        ${TIS_ROOT}/
                                 fi
                             "
                         '''
