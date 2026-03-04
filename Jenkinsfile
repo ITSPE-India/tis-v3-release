@@ -34,15 +34,15 @@ pipeline {
                         returnStdout: true
                     ).trim()
 
-                     env.PROJECT_USER = sh(
-                         script: "grep -w '^PROJECT_USER' ${baseEnv} | cut -d'=' -f2 | cut -d'#' -f1 | tr -d ' '",
-                         returnStdout: true
+                    env.PROJECT_USER = sh(
+                        script: "grep -w '^PROJECT_USER' ${baseEnv} | cut -d'=' -f2 | cut -d'#' -f1 | tr -d ' '",
+                        returnStdout: true
                     ).trim()
 
-                     env.TIS_ROOT = sh(
-                         script: "grep -w '^TIS_ROOT' ${baseEnv} | cut -d'=' -f2 | cut -d'#' -f1 | tr -d ' '",
+                    env.TIS_ROOT = sh(
+                        script: "grep -w '^TIS_ROOT' ${baseEnv} | cut -d'=' -f2 | cut -d'#' -f1 | tr -d ' '",
                         returnStdout: true
-                   ).trim()
+                    ).trim()
 
                     env.SITE_CRED_ID = "ssh-${params.Site}"
                 }
@@ -53,25 +53,27 @@ pipeline {
             steps {
                 withCredentials([
                     usernamePassword(credentialsId: "${env.SITE_CRED_ID}",
-                                     usernameVariable: 'SSH_USER',
-                                     passwordVariable: 'SSH_PASS'),
+                                     passwordVariable: 'SSH_PASS',
+                                     usernameVariable: 'SSH_USER'),
                     usernamePassword(credentialsId: "release-machine",
-                                     usernameVariable: 'REL_USER',
-                                     passwordVariable: 'REL_PASS')
+                                     passwordVariable: 'REL_PASS',
+                                     usernameVariable: 'REL_USER')
                 ]) {
-                    sh '''
-                        sshpass -p "$SSH_PASS" ssh -o StrictHostKeyChecking=no $SSH_USER@$P_HOST "
-                        FILE=$TIS_ROOT/tis-atcs-$CLEAN_VERSION.tar.gz
-                        if [ -f \$FILE ]; then
-                            echo '✅ File already exists on site server'
-                        else
-                            echo '⬇️ Downloading release from release machine'
-                            sshpass -p '$REL_PASS' scp -v \
-                            $REL_USER@$RELEASE_SERVER:$RELEASE_PATH/$CLEAN_VERSION/tis-atcs-$CLEAN_VERSION.tar.gz \
-                            $TIS_ROOT/
-                        fi
-                        "
-                    '''
+                    script {
+                        sh """
+                            sshpass -p '${SSH_PASS}' ssh -o StrictHostKeyChecking=no ${SSH_USER}@${env.P_HOST} '
+                            FILE=${env.TIS_ROOT_CLEAN}/tis-atcs-${env.CLEAN_VERSION}.tar.gz
+                            if [ -f "\$FILE" ]; then
+                                echo "✅ File already exists on site server"
+                            else
+                                echo "⬇️ Downloading release from release machine"
+                                sshpass -p "${REL_PASS}" scp -v \
+                                ${REL_USER}@103.110.127.42:/home/ubuntu/tis/releases/v3/${env.CLEAN_VERSION}/tis-atcs-${env.CLEAN_VERSION}.tar.gz \
+                                ${env.TIS_ROOT_CLEAN}/
+                            fi
+                            '
+                        """
+                    }
                 }
             }
         }
