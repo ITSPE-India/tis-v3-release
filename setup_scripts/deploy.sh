@@ -229,8 +229,8 @@ if sudo docker images | grep -q "$IMAGE_NAME"; then
 else
     # Download from remote if not exists
     if [ ! -f "$FULL_PATH" ]; then
-        log "Downloading Docker image from remote with progress..."
-        ssh "${REMOTE_USER}@${REMOTE_IP}" "cat $REMOTE_IMAGE_PATH" | pv -s $(ssh "${REMOTE_USER}@${REMOTE_IP}" "stat -c%s $REMOTE_IMAGE_PATH") > "$FULL_PATH"
+        log "Downloading Docker image using SCP with progress..."
+        run_scp "scp ${REMOTE_USER}@${REMOTE_IP}:${REMOTE_IMAGE_PATH} \"$FULL_PATH\""
         success "Docker image downloaded successfully"
     fi
 
