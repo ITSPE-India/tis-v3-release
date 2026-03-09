@@ -189,6 +189,133 @@ alloy:
           targets    = discovery.kubernetes.cepl_tis_platform.targets
           forward_to = [loki.write.default.receiver]
         }
+
+        //algo-v3-beat
+        discovery.kubernetes "cepl_algo_v3_beat" {
+          role = "pod"
+
+          selectors {
+            role = "pod"
+            label = "app=algo-v3-beat"
+          }
+          namespaces {
+            names = ["default"]
+          }
+        }
+        loki.source.kubernetes "cepl_algo_v3_beat" {
+          targets    = discovery.kubernetes.cepl_algo_v3_beat.targets
+          forward_to = [loki.write.default.receiver]
+        }
+
+        //algo-v3-predection-worker
+        discovery.kubernetes "cepl_algo_v3_predection_worker" {
+          role = "pod"
+          
+          selectors {
+            role = "pod"
+            label = "app=algo-v3-predection-worker"
+          }
+          namespaces {
+            names = ["default"]
+          }
+        }
+        loki.source.kubernetes "cepl_algo_v3_predection_worker" {
+          targets    = discovery.kubernetes.cepl_algo_v3_predection_worker.targets
+          forward_to = [loki.write.default.receiver]
+        }
+
+        //algo-v3-profile-worker
+        discovery.kubernetes "cepl_algo_v3_profile_worker" {
+          role = "pod"
+          
+          selectors {
+            role = "pod"
+            label = "app=algo-v3-profile-worker"
+          }
+          namespaces {
+            names = ["default"]
+          }
+        }
+        loki.source.kubernetes "cepl_algo_v3_profile_worker" {
+          targets    = discovery.kubernetes.cepl_algo_v3_profile_worker.targets
+          forward_to = [loki.write.default.receiver]
+        }
+
+
+        //algo-calculate-speed-differential
+        discovery.kubernetes "cepl_algo_calculate_speed_differential" {
+          role = "pod"
+
+          selectors {
+            role = "pod"
+            label = "app=algo-calculate-speed-differential"
+          }
+          namespaces {
+            names = ["default"]
+          }
+        }
+        loki.source.kubernetes "cepl_algo_calculate_speed_differential" {
+          targets    = discovery.kubernetes.cepl_algo_calculate_speed_differential.targets
+          forward_to = [loki.write.default.receiver]
+        }
+
+
+        //algo-risk-prediction-dynamic
+        discovery.kubernetes "cepl_algo_risk_prediction_dynamic" {
+          role = "pod"
+
+          selectors {
+            role = "pod"
+            label = "app=algo-risk-prediction-dynamic"
+          }
+          namespaces {
+            names = ["default"]
+          }
+        }
+        loki.source.kubernetes "cepl_algo_risk_prediction_dynamic" {
+          targets    = discovery.kubernetes.cepl_algo_risk_prediction_dynamic.targets
+          forward_to = [loki.write.default.receiver]
+        }
+
+
+        //algo-risk-prediction-profile
+        discovery.kubernetes "cepl_algo_risk_prediction_profile" {
+          role = "pod"
+
+          selectors {
+            role = "pod"
+            label = "app=algo-risk-prediction-profile"
+          }
+          namespaces {
+            names = ["default"]
+          }
+        }
+        loki.source.kubernetes "cepl_algo_risk_prediction_profile" {
+          targets    = discovery.kubernetes.cepl_algo_risk_prediction_profile.targets
+          forward_to = [loki.write.default.receiver]
+        }
+
+
+        //algo-risk-training-model
+        discovery.kubernetes "cepl_algo_risk_training_model" {
+          role = "pod"
+
+          selectors {
+            role = "pod"
+            label = "app=algo-risk-training-model"
+          }
+          namespaces {
+            names = ["default"]
+          }
+        }
+        loki.source.kubernetes "cepl_algo_risk_training_model" {
+          targets    = discovery.kubernetes.cepl_algo_risk_training_model.targets
+          forward_to = [loki.write.default.receiver]
+        }
+
+
+
+
         loki.write "default" {
           endpoint {
             url = "http://103.110.127.53:3100/loki/api/v1/push"

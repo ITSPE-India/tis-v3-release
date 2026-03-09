@@ -1,3 +1,4 @@
+#algo-v3-beat
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -26,7 +27,6 @@ spec:
         command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
       containers:
       - name: algo-v3-beat
-#        image: {{ .Values.services.algoV3.image }}
         image: "{{ .Values.registy }}/{{ .Values.services.algoV3.image }}"
         imagePullPolicy: Always
         command:  ["celery","-A","scheduler.celery_beat_scheduler","beat","--loglevel=info"]
@@ -58,6 +58,7 @@ spec:
         persistentVolumeClaim:
           claimName: uploads
 ---
+#algo-v3-profile-worker
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -85,7 +86,6 @@ spec:
         command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
       containers:
       - name: algo-v3-profile-worker
-#        image: {{ .Values.services.algoV3.image }}
         image: "{{ .Values.registy }}/{{ .Values.services.algoV3.image }}"
         imagePullPolicy: Always
         command:  ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=profile_queue", "--pool=threads"]
@@ -117,6 +117,7 @@ spec:
         persistentVolumeClaim:
           claimName: uploads
 ---
+#algo-v3-predection-worker
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -144,10 +145,245 @@ spec:
         command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
       containers:
       - name: algo-v3-predection-worker
-#        image: {{ .Values.services.algoV3.image }}
         image: "{{ .Values.registy }}/{{ .Values.services.algoV3.image }}"
         imagePullPolicy: Always
         command:  ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=prediction_queue", "--pool=threads"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+        - name: algo-v3-config
+          mountPath: /itspe-configs/config.ini
+          subPath: config.ini
+        - name: algo-v3-logs
+          mountPath: /itspe-logs
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: algo-v3-config
+        configMap:
+          name: algo-v3-config
+      - name: algo-v3-logs
+        persistentVolumeClaim:
+          claimName: algo-v3-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+#algo-risk-training-model
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: algo-risk-training-model
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: algo-risk-training-model
+  template:
+    metadata:
+      labels:
+        app: algo-risk-training-model
+      annotations:
+        loki.io/scrape: "true"
+        checksum/algo-v3: {{ include (print $.Template.BasePath "/configmaps/algo-v3.yaml") . | sha256sum }}
+    spec:
+      imagePullSecrets:
+        - name: ecr-cred
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
+      containers:
+      - name: algo-risk-training-model
+        image: "{{ .Values.registy }}/{{ .Values.services.algoV3.image }}"
+        imagePullPolicy: Always
+        command:  ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=risk_training_model"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+        - name: algo-v3-config
+          mountPath: /itspe-configs/config.ini
+          subPath: config.ini
+        - name: algo-v3-logs
+          mountPath: /itspe-logs
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: algo-v3-config
+        configMap:
+          name: algo-v3-config
+      - name: algo-v3-logs
+        persistentVolumeClaim:
+          claimName: algo-v3-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+#algo-risk-prediction-profile
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: algo-risk-prediction-profile
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: algo-risk-prediction-profile
+  template:
+    metadata:
+      labels:
+        app: algo-risk-prediction-profile
+      annotations:
+        loki.io/scrape: "true"
+        checksum/algo-v3: {{ include (print $.Template.BasePath "/configmaps/algo-v3.yaml") . | sha256sum }}
+    spec:
+      imagePullSecrets:
+        - name: ecr-cred
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
+      containers:
+      - name: algo-risk-prediction-profile
+        image: "{{ .Values.registy }}/{{ .Values.services.algoV3.image }}"
+        imagePullPolicy: Always
+        command:  ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=risk_prediction_profile"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+        - name: algo-v3-config
+          mountPath: /itspe-configs/config.ini
+          subPath: config.ini
+        - name: algo-v3-logs
+          mountPath: /itspe-logs
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: algo-v3-config
+        configMap:
+          name: algo-v3-config
+      - name: algo-v3-logs
+        persistentVolumeClaim:
+          claimName: algo-v3-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+#algo-risk-prediction-dynamic
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: algo-risk-prediction-dynamic
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: algo-risk-prediction-dynamic
+  template:
+    metadata:
+      labels:
+        app: algo-risk-prediction-dynamic
+      annotations:
+        loki.io/scrape: "true"
+        checksum/algo-v3: {{ include (print $.Template.BasePath "/configmaps/algo-v3.yaml") . | sha256sum }}
+    spec:
+      imagePullSecrets:
+        - name: ecr-cred
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
+      containers:
+      - name: algo-risk-prediction-dynamic
+        image: "{{ .Values.registy }}/{{ .Values.services.algoV3.image }}"
+        imagePullPolicy: Always
+        command:  ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=risk_prediction_dynamic"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+        - name: algo-v3-config
+          mountPath: /itspe-configs/config.ini
+          subPath: config.ini
+        - name: algo-v3-logs
+          mountPath: /itspe-logs
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: algo-v3-config
+        configMap:
+          name: algo-v3-config
+      - name: algo-v3-logs
+        persistentVolumeClaim:
+          claimName: algo-v3-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+#algo-calculate-speed-differential
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: algo-calculate-speed-differential
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: algo-calculate-speed-differential
+  template:
+    metadata:
+      labels:
+        app: algo-calculate-speed-differential
+      annotations:
+        loki.io/scrape: "true"
+        checksum/algo-v3: {{ include (print $.Template.BasePath "/configmaps/algo-v3.yaml") . | sha256sum }}
+    spec:
+      imagePullSecrets:
+        - name: ecr-cred
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://tis-api.default.svc.cluster.local:7000/tis/docs; do echo waiting for tis-api...; sleep 5; done; echo tis-api is ready']
+      containers:
+      - name: algo-calculate-speed-differential
+        image: "{{ .Values.registy }}/{{ .Values.services.algoV3.image }}"
+        imagePullPolicy: Always
+        command:  ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=calculate_speed_differential"]
         env:
         - name: TZ
           value: Asia/Kolkata
