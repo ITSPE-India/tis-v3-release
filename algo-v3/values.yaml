@@ -24,6 +24,6 @@ servicesEndpoints:
 
 services:
   algoV3:
-    image:    103.110.127.42:5000/algorithms-v3:3
+    image:    103.110.127.42:5000/algorithms-v3:v3.104.2
     logPvcSize: 3Gi
     storageClass: nfs-dynamic-sc
