@@ -26,6 +26,6 @@ servicesEndpoints:
 registy: 717735340984.dkr.ecr.ap-south-1.amazonaws.com
 services:
   algoV3:
-    image:    algorithms-v3:v3.104.0
+    image: algorithms-v3:v3.104.1
     logPvcSize: 3Gi
     storageClass: nfs-dynamic-sc
