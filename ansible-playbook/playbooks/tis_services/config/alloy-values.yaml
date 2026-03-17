@@ -242,24 +242,6 @@ alloy:
         }
 
 
-        //algo-calculate-speed-differential
-        discovery.kubernetes "cepl_algo_calculate_speed_differential" {
-          role = "pod"
-
-          selectors {
-            role = "pod"
-            label = "app=algo-calculate-speed-differential"
-          }
-          namespaces {
-            names = ["default"]
-          }
-        }
-        loki.source.kubernetes "cepl_algo_calculate_speed_differential" {
-          targets    = discovery.kubernetes.cepl_algo_calculate_speed_differential.targets
-          forward_to = [loki.write.default.receiver]
-        }
-
-
         //algo-risk-prediction-dynamic
         discovery.kubernetes "cepl_algo_risk_prediction_dynamic" {
           role = "pod"
@@ -274,24 +256,6 @@ alloy:
         }
         loki.source.kubernetes "cepl_algo_risk_prediction_dynamic" {
           targets    = discovery.kubernetes.cepl_algo_risk_prediction_dynamic.targets
-          forward_to = [loki.write.default.receiver]
-        }
-
-
-        //algo-risk-prediction-profile
-        discovery.kubernetes "cepl_algo_risk_prediction_profile" {
-          role = "pod"
-
-          selectors {
-            role = "pod"
-            label = "app=algo-risk-prediction-profile"
-          }
-          namespaces {
-            names = ["default"]
-          }
-        }
-        loki.source.kubernetes "cepl_algo_risk_prediction_profile" {
-          targets    = discovery.kubernetes.cepl_algo_risk_prediction_profile.targets
           forward_to = [loki.write.default.receiver]
         }
 
@@ -314,6 +278,22 @@ alloy:
         }
 
 
+        //algo-accident-analysis
+        discovery.kubernetes "cepl_algo_accident_analysis" {
+          role = "pod"
+
+          selectors {
+            role = "pod"
+            label = "app=algo-accident-analysis"
+          }
+          namespaces {
+            names = ["default"]
+          }
+        }
+        loki.source.kubernetes "cepl_algo_accident_analysis" {
+          targets    = discovery.kubernetes.cepl_algo_accident_analysis.targets
+          forward_to = [loki.write.default.receiver]
+        }
 
 
         loki.write "default" {

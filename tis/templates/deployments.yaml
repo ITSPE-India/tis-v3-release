@@ -1026,7 +1026,7 @@ spec:
     spec:
       containers:
         - name: health
-          image: itspe/tis-services-health:v2
+          image: itspe/tis-services-health:v3
           imagePullPolicy: IfNotPresent
 
           env:
