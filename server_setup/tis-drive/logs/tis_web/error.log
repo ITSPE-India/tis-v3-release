@@ -1,0 +1,83 @@
+[Mon Nov 10 18:05:08.309646 2025] [ssl:warn] [pid 1:tid 1] AH01909: atcs.itspe.co.in:443:0 server certificate does NOT include an ID which matches the server name
+[Mon Nov 10 18:05:08.310009 2025] [security2:notice] [pid 1:tid 1] ModSecurity for Apache/2.9.11 (http://www.modsecurity.org/) configured.
+[Mon Nov 10 18:05:08.310015 2025] [security2:notice] [pid 1:tid 1] ModSecurity: APR compiled version="1.7.5"; loaded version="1.7.5"
+[Mon Nov 10 18:05:08.310019 2025] [security2:notice] [pid 1:tid 1] ModSecurity: PCRE2 compiled version="10.45 "; loaded version="10.46 2025-08-27"
+[Mon Nov 10 18:05:08.310022 2025] [security2:warn] [pid 1:tid 1] ModSecurity: Loaded PCRE do not match with compiled!
+[Mon Nov 10 18:05:08.310023 2025] [security2:notice] [pid 1:tid 1] ModSecurity: LUA compiled version="Lua 5.1"
+[Mon Nov 10 18:05:08.310025 2025] [security2:notice] [pid 1:tid 1] ModSecurity: YAJL compiled version="2.1.0"
+[Mon Nov 10 18:05:08.310027 2025] [security2:notice] [pid 1:tid 1] ModSecurity: LIBXML compiled version="2.9.14"
+[Mon Nov 10 18:05:08.310029 2025] [security2:notice] [pid 1:tid 1] ModSecurity: Status engine is currently disabled, enable it by set SecStatusEngine to On.
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.1.88. Set the 'ServerName' directive globally to suppress this message
+[Mon Nov 10 18:05:08.386232 2025] [ssl:warn] [pid 1:tid 1] AH01909: atcs.itspe.co.in:443:0 server certificate does NOT include an ID which matches the server name
+[Mon Nov 10 18:05:08.392713 2025] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.65 (Debian) PHP/8.2.29 OpenSSL/3.5.1 configured -- resuming normal operations
+[Mon Nov 10 18:05:08.392739 2025] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Mon Nov 10 18:09:16.160019 2025] [mpm_prefork:notice] [pid 1:tid 1] AH00170: caught SIGWINCH, shutting down gracefully
+[Mon Nov 10 18:10:09.956746 2025] [ssl:warn] [pid 1:tid 1] AH01909: atcs.itspe.co.in:443:0 server certificate does NOT include an ID which matches the server name
+[Mon Nov 10 18:10:09.957091 2025] [security2:notice] [pid 1:tid 1] ModSecurity for Apache/2.9.11 (http://www.modsecurity.org/) configured.
+[Mon Nov 10 18:10:09.957099 2025] [security2:notice] [pid 1:tid 1] ModSecurity: APR compiled version="1.7.5"; loaded version="1.7.5"
+[Mon Nov 10 18:10:09.957104 2025] [security2:notice] [pid 1:tid 1] ModSecurity: PCRE2 compiled version="10.45 "; loaded version="10.46 2025-08-27"
+[Mon Nov 10 18:10:09.957107 2025] [security2:warn] [pid 1:tid 1] ModSecurity: Loaded PCRE do not match with compiled!
+[Mon Nov 10 18:10:09.957110 2025] [security2:notice] [pid 1:tid 1] ModSecurity: LUA compiled version="Lua 5.1"
+[Mon Nov 10 18:10:09.957113 2025] [security2:notice] [pid 1:tid 1] ModSecurity: YAJL compiled version="2.1.0"
+[Mon Nov 10 18:10:09.957116 2025] [security2:notice] [pid 1:tid 1] ModSecurity: LIBXML compiled version="2.9.14"
+[Mon Nov 10 18:10:09.957119 2025] [security2:notice] [pid 1:tid 1] ModSecurity: Status engine is currently disabled, enable it by set SecStatusEngine to On.
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.1.195. Set the 'ServerName' directive globally to suppress this message
+[Mon Nov 10 18:10:10.033517 2025] [ssl:warn] [pid 1:tid 1] AH01909: atcs.itspe.co.in:443:0 server certificate does NOT include an ID which matches the server name
+[Mon Nov 10 18:10:10.040426 2025] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.65 (Debian) PHP/8.2.29 OpenSSL/3.5.1 configured -- resuming normal operations
+[Mon Nov 10 18:10:10.040453 2025] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Mon Nov 10 18:37:10.350625 2025] [mpm_prefork:notice] [pid 1:tid 1] AH00170: caught SIGWINCH, shutting down gracefully
+[Mon Nov 10 18:37:42.266058 2025] [ssl:warn] [pid 1:tid 1] AH01909: atcs.itspe.co.in:443:0 server certificate does NOT include an ID which matches the server name
+[Mon Nov 10 18:37:42.266410 2025] [security2:notice] [pid 1:tid 1] ModSecurity for Apache/2.9.11 (http://www.modsecurity.org/) configured.
+[Mon Nov 10 18:37:42.266429 2025] [security2:notice] [pid 1:tid 1] ModSecurity: APR compiled version="1.7.5"; loaded version="1.7.5"
+[Mon Nov 10 18:37:42.266433 2025] [security2:notice] [pid 1:tid 1] ModSecurity: PCRE2 compiled version="10.45 "; loaded version="10.46 2025-08-27"
+[Mon Nov 10 18:37:42.266436 2025] [security2:warn] [pid 1:tid 1] ModSecurity: Loaded PCRE do not match with compiled!
+[Mon Nov 10 18:37:42.266438 2025] [security2:notice] [pid 1:tid 1] ModSecurity: LUA compiled version="Lua 5.1"
+[Mon Nov 10 18:37:42.266440 2025] [security2:notice] [pid 1:tid 1] ModSecurity: YAJL compiled version="2.1.0"
+[Mon Nov 10 18:37:42.266442 2025] [security2:notice] [pid 1:tid 1] ModSecurity: LIBXML compiled version="2.9.14"
+[Mon Nov 10 18:37:42.266444 2025] [security2:notice] [pid 1:tid 1] ModSecurity: Status engine is currently disabled, enable it by set SecStatusEngine to On.
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.1.123. Set the 'ServerName' directive globally to suppress this message
+[Mon Nov 10 18:37:42.346687 2025] [ssl:warn] [pid 1:tid 1] AH01909: atcs.itspe.co.in:443:0 server certificate does NOT include an ID which matches the server name
+[Mon Nov 10 18:37:42.353529 2025] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.65 (Debian) PHP/8.2.29 OpenSSL/3.5.1 configured -- resuming normal operations
+[Mon Nov 10 18:37:42.353558 2025] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Mon Nov 10 18:43:58.896798 2025] [mpm_prefork:notice] [pid 1:tid 1] AH00170: caught SIGWINCH, shutting down gracefully
+[Mon Nov 10 18:45:22.173676 2025] [ssl:warn] [pid 1:tid 1] AH01909: atcs.itspe.co.in:443:0 server certificate does NOT include an ID which matches the server name
+[Mon Nov 10 18:45:22.174017 2025] [security2:notice] [pid 1:tid 1] ModSecurity for Apache/2.9.11 (http://www.modsecurity.org/) configured.
+[Mon Nov 10 18:45:22.174025 2025] [security2:notice] [pid 1:tid 1] ModSecurity: APR compiled version="1.7.5"; loaded version="1.7.5"
+[Mon Nov 10 18:45:22.174030 2025] [security2:notice] [pid 1:tid 1] ModSecurity: PCRE2 compiled version="10.45 "; loaded version="10.46 2025-08-27"
+[Mon Nov 10 18:45:22.174033 2025] [security2:warn] [pid 1:tid 1] ModSecurity: Loaded PCRE do not match with compiled!
+[Mon Nov 10 18:45:22.174036 2025] [security2:notice] [pid 1:tid 1] ModSecurity: LUA compiled version="Lua 5.1"
+[Mon Nov 10 18:45:22.174039 2025] [security2:notice] [pid 1:tid 1] ModSecurity: YAJL compiled version="2.1.0"
+[Mon Nov 10 18:45:22.174042 2025] [security2:notice] [pid 1:tid 1] ModSecurity: LIBXML compiled version="2.9.14"
+[Mon Nov 10 18:45:22.174045 2025] [security2:notice] [pid 1:tid 1] ModSecurity: Status engine is currently disabled, enable it by set SecStatusEngine to On.
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.1.137. Set the 'ServerName' directive globally to suppress this message
+[Mon Nov 10 18:45:22.250585 2025] [ssl:warn] [pid 1:tid 1] AH01909: atcs.itspe.co.in:443:0 server certificate does NOT include an ID which matches the server name
+[Mon Nov 10 18:45:22.256915 2025] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.65 (Debian) PHP/8.2.29 OpenSSL/3.5.1 configured -- resuming normal operations
+[Mon Nov 10 18:45:22.256942 2025] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Tue Nov 11 09:46:13.562073 2025] [mpm_prefork:notice] [pid 1:tid 1] AH00170: caught SIGWINCH, shutting down gracefully
+[Tue Nov 11 09:47:05.883293 2025] [ssl:warn] [pid 1:tid 1] AH01909: atcs.itspe.co.in:443:0 server certificate does NOT include an ID which matches the server name
+[Tue Nov 11 09:47:05.883659 2025] [security2:notice] [pid 1:tid 1] ModSecurity for Apache/2.9.11 (http://www.modsecurity.org/) configured.
+[Tue Nov 11 09:47:05.883668 2025] [security2:notice] [pid 1:tid 1] ModSecurity: APR compiled version="1.7.5"; loaded version="1.7.5"
+[Tue Nov 11 09:47:05.883673 2025] [security2:notice] [pid 1:tid 1] ModSecurity: PCRE2 compiled version="10.45 "; loaded version="10.46 2025-08-27"
+[Tue Nov 11 09:47:05.883685 2025] [security2:warn] [pid 1:tid 1] ModSecurity: Loaded PCRE do not match with compiled!
+[Tue Nov 11 09:47:05.883687 2025] [security2:notice] [pid 1:tid 1] ModSecurity: LUA compiled version="Lua 5.1"
+[Tue Nov 11 09:47:05.883689 2025] [security2:notice] [pid 1:tid 1] ModSecurity: YAJL compiled version="2.1.0"
+[Tue Nov 11 09:47:05.883691 2025] [security2:notice] [pid 1:tid 1] ModSecurity: LIBXML compiled version="2.9.14"
+[Tue Nov 11 09:47:05.883693 2025] [security2:notice] [pid 1:tid 1] ModSecurity: Status engine is currently disabled, enable it by set SecStatusEngine to On.
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.1.152. Set the 'ServerName' directive globally to suppress this message
+[Tue Nov 11 09:47:05.960129 2025] [ssl:warn] [pid 1:tid 1] AH01909: atcs.itspe.co.in:443:0 server certificate does NOT include an ID which matches the server name
+[Tue Nov 11 09:47:05.967008 2025] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.65 (Debian) PHP/8.2.29 OpenSSL/3.5.1 configured -- resuming normal operations
+[Tue Nov 11 09:47:05.967036 2025] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Tue Nov 11 16:32:30.198172 2025] [mpm_prefork:notice] [pid 1:tid 1] AH00170: caught SIGWINCH, shutting down gracefully
+[Tue Nov 11 16:44:49.537527 2025] [ssl:warn] [pid 1:tid 1] AH01909: atcs.itspe.co.in:443:0 server certificate does NOT include an ID which matches the server name
+[Tue Nov 11 16:44:49.537886 2025] [security2:notice] [pid 1:tid 1] ModSecurity for Apache/2.9.11 (http://www.modsecurity.org/) configured.
+[Tue Nov 11 16:44:49.537894 2025] [security2:notice] [pid 1:tid 1] ModSecurity: APR compiled version="1.7.5"; loaded version="1.7.5"
+[Tue Nov 11 16:44:49.537900 2025] [security2:notice] [pid 1:tid 1] ModSecurity: PCRE2 compiled version="10.45 "; loaded version="10.46 2025-08-27"
+[Tue Nov 11 16:44:49.537903 2025] [security2:warn] [pid 1:tid 1] ModSecurity: Loaded PCRE do not match with compiled!
+[Tue Nov 11 16:44:49.537906 2025] [security2:notice] [pid 1:tid 1] ModSecurity: LUA compiled version="Lua 5.1"
+[Tue Nov 11 16:44:49.537909 2025] [security2:notice] [pid 1:tid 1] ModSecurity: YAJL compiled version="2.1.0"
+[Tue Nov 11 16:44:49.537911 2025] [security2:notice] [pid 1:tid 1] ModSecurity: LIBXML compiled version="2.9.14"
+[Tue Nov 11 16:44:49.537914 2025] [security2:notice] [pid 1:tid 1] ModSecurity: Status engine is currently disabled, enable it by set SecStatusEngine to On.
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.1.8. Set the 'ServerName' directive globally to suppress this message
+[Tue Nov 11 16:44:49.614425 2025] [ssl:warn] [pid 1:tid 1] AH01909: atcs.itspe.co.in:443:0 server certificate does NOT include an ID which matches the server name
+[Tue Nov 11 16:44:49.620629 2025] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.65 (Debian) PHP/8.2.29 OpenSSL/3.5.1 configured -- resuming normal operations
+[Tue Nov 11 16:44:49.620658 2025] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'

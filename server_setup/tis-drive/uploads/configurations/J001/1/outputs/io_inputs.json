@@ -1,0 +1,226 @@
+{
+    "1": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 1
+    },
+    "2": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 2
+    },
+    "3": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 3
+    },
+    "4": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 4
+    },
+    "5": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 5
+    },
+    "6": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 6
+    },
+    "7": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 7
+    },
+    "8": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 8
+    },
+    "9": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 9
+    },
+    "10": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 10
+    },
+    "11": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 11
+    },
+    "12": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 12
+    },
+    "13": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 13
+    },
+    "14": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 14
+    },
+    "15": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 15
+    },
+    "16": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 16
+    },
+    "17": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 17
+    },
+    "18": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 18
+    },
+    "19": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 19
+    },
+    "20": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 20
+    },
+    "21": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 21
+    },
+    "22": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 22
+    },
+    "23": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 23
+    },
+    "24": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 24
+    },
+    "25": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 25
+    },
+    "26": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 26
+    },
+    "27": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 27
+    },
+    "28": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 28
+    },
+    "29": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 29
+    },
+    "30": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 30
+    },
+    "31": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 31
+    },
+    "32": {
+        "io_type": "input",
+        "type": "DIMMING",
+        "detail": "",
+        "note": "",
+        "pin_number": 32
+    }
+}

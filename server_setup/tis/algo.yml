@@ -1,0 +1,132 @@
+version: "3.9"
+x-algorithm-image: &algorithm-image algorithms-v3:latest
+x-extra-hosts: &extra-hosts
+  extra_hosts:
+      - "tis_database:192.168.1.157"
+      - "tis_services_mqtt:192.168.1.157"
+      - "tis_services_redis:192.168.1.157"
+
+
+services:
+
+#  beat:
+#    image: *algorithm-image
+#    environment:
+#      - TZ=Asia/Kolkata
+#    command: ["celery","-A","scheduler.celery_beat_scheduler","beat","--loglevel=info"]
+#    volumes:
+#       - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+#       - ./tis-drive/config/tis_algo:/itspe-configs
+#       - ./tis-drive/logs/algorithms-v3:/itspe-logs
+#       - ./tis-drive/uploads:/uploads
+#    <<: *extra-hosts
+#    deploy:
+#      replicas: 1
+#      placement:
+#        constraints: [node.hostname == atcsadmin]
+#
+#    networks:
+#      - netv3
+
+
+  profile_worker:
+    image: *algorithm-image
+    environment:
+      - TZ=Asia/Kolkata
+    command: ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=profile_queue", "--pool=threads"]
+    volumes:
+       - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+       - ./tis-drive/config/tis_algo:/itspe-configs
+       - ./tis-drive/logs/algorithms-v3:/itspe-logs
+       - ./tis-drive/uploads:/uploads
+    <<: *extra-hosts
+    deploy:
+      replicas: 1
+#      placement:
+#        constraints: [node.hostname == atcsadmin]
+    networks:
+      - netv3
+
+
+  predection_worker:
+    image: *algorithm-image
+    environment:
+      - TZ=Asia/Kolkata
+    command: ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=prediction_queue", "--pool=threads"]
+    volumes:
+       - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+       - ./tis-drive/config/tis_algo:/itspe-configs
+       - ./tis-drive/logs/algorithms-v3:/itspe-logs
+       - ./tis-drive/uploads:/uploads
+    <<: *extra-hosts
+    deploy:
+      replicas: 1
+#      placement:
+#        constraints: [node.hostname == atcsadmin]
+    networks:
+      - netv3
+
+
+
+#  link_travel_time:
+#    image: *algorithm-image
+#    environment:
+#      - TZ=Asia/Kolkata
+#    command: ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=link_travel_time", "--pool=threads"]
+#    volumes:
+#       - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+#       - ./tis-drive/config/tis_algo:/itspe-configs
+#       - ./tis-drive/logs/algorithms-v3:/itspe-logs
+#       - ./tis-drive/uploads:/uploads
+#    <<: *extra-hosts
+#    deploy:
+#      replicas: 1
+#      placement:
+#        constraints: [node.hostname == atcsadmin]
+#    networks:
+#      - netv3
+
+#  route_travel_time:
+#    image: *algorithm-image
+#    environment:
+#      - TZ=Asia/Kolkata
+#    command: ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=route_travel_time", "--pool=threads"]
+#    volumes:
+#       - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+#       - ./tis-drive/config/tis_algo:/itspe-configs
+#       - ./tis-drive/logs/algorithms-v3:/itspe-logs
+#       - ./tis-drive/uploads:/uploads
+#    <<: *extra-hosts
+#    deploy:
+#      replicas: 1
+#      placement:
+#        constraints: [node.hostname == atcsadmin]
+#    networks:
+#      - netv3
+
+
+
+#  jio_route_travel_time:
+#    image: *algorithm-image
+#    environment:
+#      - TZ=Asia/Kolkata
+#    command: ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=jio_route_travel_time", "--pool=threads"]
+#    volumes:
+#       - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+#       - ./tis-drive/config/tis_algo:/itspe-configs
+#       - ./tis-drive/logs/algorithms-v3:/itspe-logs
+#       - ./tis-drive/uploads:/uploads
+#    <<: *extra-hosts
+#    deploy:
+#      replicas: 1
+#      placement:
+#        constraints: [node.hostname == atcsadmin]
+#    networks:
+#      - netv3
+
+
+
+
+networks:
+ netv3:
+   external: true
