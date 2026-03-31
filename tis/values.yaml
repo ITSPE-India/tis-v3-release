@@ -26,7 +26,7 @@ serviceEndpoints:
 registy: 103.110.127.42:5000
 services:
   tisApiGrpc:
-    image: tis-api:v4.2.3
+    image: tis-api:v4.2.5
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
@@ -58,7 +58,7 @@ services:
 
 
   servicesApi:
-    image: services-api:v4.1.0
+    image: services-api:v4.1.1
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
