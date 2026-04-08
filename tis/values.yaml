@@ -77,7 +77,7 @@ services:
 
   tisPlatform:
     name: tis-platform
-    image: platform-algo-container:v4.1.0
+    image: platform-algo-container:v4.1.1
     logPvcSize: 5Gi
 
   tisWeb:
