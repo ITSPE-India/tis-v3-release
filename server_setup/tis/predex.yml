@@ -8,13 +8,13 @@ services:
        - 8000:8000
     command: ["/usr/local/bin/sumo-api-web"]
     volumes:
-       - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
-       - ./tis-drive/logs/sumo-api:/itspe-logs
-       - ./tis-drive/config/sumo-api/config.ini:/itspe-configs/config.ini
-       - ./tis-drive/cache/sumo-api:/sqlite
-       - ./tis-drive/uploads:/uploads
+       - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+       - ${BASE_PATH}/tis-drive/logs/sumo-api:/itspe-logs
+       - ${BASE_PATH}/tis-drive/config/sumo-api/config.ini:/itspe-configs/config.ini
+       - ${BASE_PATH}/tis-drive/cache/sumo-api:/sqlite
+       - ${BASE_PATH}/tis-drive/uploads:/uploads
     extra_hosts:
-      - "tis_database:192.168.1.157"
+      - "tis_database:${DB_IP}"
     deploy:
       replicas: 1
     networks:
@@ -28,13 +28,13 @@ services:
 #     - PYTHONPATH=/usr/local/lib/python3.12/site-packages
 #   command: ["celery","-A","celery_worker","beat","--loglevel=info"]
 #   volumes:
-#       - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
-#       - ./tis-drive/logs/sumo-api:/itspe-logs
-#       - ./tis-drive/config/sumo-api/config.ini:/itspe-configs/config.ini
-#       - ./tis-drive/cache/sumo-api:/sqlite
-#       - ./tis-drive/uploads:/uploads
+#       - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+#       - ${BASE_PATH}/tis-drive/logs/sumo-api:/itspe-logs
+#       - ${BASE_PATH}/tis-drive/config/sumo-api/config.ini:/itspe-configs/config.ini
+#       - ${BASE_PATH}/tis-drive/cache/sumo-api:/sqlite
+#       - ${BASE_PATH}/tis-drive/uploads:/uploads
 #   extra_hosts:
-#      - "tis_database:192.168.1.157"
+#      - "tis_database:${DB_IP}"
 #   deploy:
 #      replicas: 1
 #   networks:
@@ -48,13 +48,13 @@ services:
      - PYTHONPATH=/usr/local/lib/python3.12/site-packages
    command: ["celery","-A","celery_worker","worker","--loglevel=info"]
    volumes:
-       - ./tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
-       - ./tis-drive/logs/sumo-api:/itspe-logs
-       - ./tis-drive/config/sumo-api/config.ini:/itspe-configs/config.ini
-       - ./tis-drive/cache/sumo-api:/sqlite
-       - ./tis-drive/uploads:/uploads
+       - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+       - ${BASE_PATH}/tis-drive/logs/sumo-api:/itspe-logs
+       - ${BASE_PATH}/tis-drive/config/sumo-api/config.ini:/itspe-configs/config.ini
+       - ${BASE_PATH}/tis-drive/cache/sumo-api:/sqlite
+       - ${BASE_PATH}/tis-drive/uploads:/uploads
    extra_hosts:
-      - "tis_database:192.168.1.157"
+      - "tis_database:${DB_IP}"
    deploy:
       replicas: 1
    networks:

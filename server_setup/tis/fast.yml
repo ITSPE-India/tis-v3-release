@@ -1,7 +1,7 @@
 x-extra-hosts: &extra-hosts
   extra_hosts:
-    - "tis_database:192.168.1.157"
-    - "psql_database:192.168.1.157"
+    - "tis_database:${DB_IP}"
+    - "psql_database:${DB_IP}"
 
 services:
 
@@ -14,11 +14,11 @@ services:
     environment:
       - TZ=Asia/Kolkata
     volumes:
-       - ./tis-drive/logs/itspe-fast:/itspe-logs
-       - ./tis-drive/cache/fast-api:/sqlite
-       - ./tis-drive/uploads:/uploads
-       - ./tis-drive/config/itspe_logger/itspelogger.cfg:/usr/local/lib/python3.12/site-packages/itspelogger/config/itspelogger.cfg
-       - ./tis-drive/config/itspe-fast/config.ini:/itspe-configs/config.ini
+       - ${BASE_PATH}/tis-drive/logs/itspe-fast:/itspe-logs
+       - ${BASE_PATH}/tis-drive/cache/fast-api:/sqlite
+       - ${BASE_PATH}/tis-drive/uploads:/uploads
+       - ${BASE_PATH}/tis-drive/config/itspe_logger/itspelogger.cfg:/usr/local/lib/python3.12/site-packages/itspelogger/config/itspelogger.cfg
+       - ${BASE_PATH}/tis-drive/config/itspe-fast/config.ini:/itspe-configs/config.ini
     deploy:
         replicas: 1
 #        placement:
@@ -35,11 +35,11 @@ services:
       #command: ["env", "PYTHONPATH=/usr/local/lib/python3.12/site-packages","celery","-A","fast_manager.scheduler.celery_beat_scheduler","beat","--loglevel=info",">","/itspe-logs/beat.log","2>&1"]
       command: ["/bin/sh", "-c", "env PYTHONPATH=/usr/local/lib/python3.12/site-packages celery -A fast_manager.scheduler.celery_beat_scheduler beat --loglevel=info 2>&1 | tee -a /itspe-logs/beat.log"]
       volumes:
-       - ./tis-drive/logs/itspe-fast:/itspe-logs
-       - ./tis-drive/cache/fast-api:/sqlite
-       - ./tis-drive/uploads:/uploads
-       - ./tis-drive/config/itspe_logger/itspelogger.cfg:/usr/local/lib/python3.12/site-packages/itspelogger/config/itspelogger.cfg
-       - ./tis-drive/config/itspe-fast/config.ini:/itspe-configs/config.ini
+       - ${BASE_PATH}/tis-drive/logs/itspe-fast:/itspe-logs
+       - ${BASE_PATH}/tis-drive/cache/fast-api:/sqlite
+       - ${BASE_PATH}/tis-drive/uploads:/uploads
+       - ${BASE_PATH}/tis-drive/config/itspe_logger/itspelogger.cfg:/usr/local/lib/python3.12/site-packages/itspelogger/config/itspelogger.cfg
+       - ${BASE_PATH}/tis-drive/config/itspe-fast/config.ini:/itspe-configs/config.ini
       deploy:
             replicas: 1
 #            placement:
@@ -55,11 +55,11 @@ services:
         - TZ=Asia/Kolkata
       command: ["/bin/sh", "-c", "env PYTHONPATH=/usr/local/lib/python3.12/site-packages celery -A fast_manager.scheduler.celery_worker worker --loglevel=info --queues=offline_Atflo"]
       volumes:
-       - ./tis-drive/logs/itspe-fast:/itspe-logs
-       - ./tis-drive/cache/fast-api:/sqlite
-       - ./tis-drive/uploads:/uploads
-       - ./tis-drive/config/itspe_logger/itspelogger.cfg:/usr/local/lib/python3.12/site-packages/itspelogger/config/itspelogger.cfg
-       - ./tis-drive/config/itspe-fast/config.ini:/itspe-configs/config.ini
+       - ${BASE_PATH}/tis-drive/logs/itspe-fast:/itspe-logs
+       - ${BASE_PATH}/tis-drive/cache/fast-api:/sqlite
+       - ${BASE_PATH}/tis-drive/uploads:/uploads
+       - ${BASE_PATH}/tis-drive/config/itspe_logger/itspelogger.cfg:/usr/local/lib/python3.12/site-packages/itspelogger/config/itspelogger.cfg
+       - ${BASE_PATH}/tis-drive/config/itspe-fast/config.ini:/itspe-configs/config.ini
       deploy:
         replicas: 1
 #        placement:
@@ -67,8 +67,6 @@ services:
 
       networks:
         - netv3
-
-
 
 networks:
  netv3:
