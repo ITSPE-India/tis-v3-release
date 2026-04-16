@@ -23,14 +23,14 @@ LOCAL_SETUP_PARENT="/home/itspe"
 REMOTE_IP="103.110.127.42"
 REMOTE_USER="root"
 REMOTE_SETUP_PATH="/home/ubuntu/server_setup"
-REMOTE_IMAGE_PATH="/home/ubuntu/tis/releases/v3/v3.80.0.0/tis-atcs-v3.80.0.0.tar.gz"
+REMOTE_IMAGE_PATH="/home/ubuntu/tis/releases/v3/v3.86.0.0/tis-atcs-v3.86.0.0.tar.gz"
 REPO_URL="https://github.com/ITSPE-India/tis-v3.git"
 
-SERVER_SETUP_DIR="$LOCAL_SETUP_PARENT/server_setup"
+SERVER_SETUP_DIR="$LOCAL_SETUP_PARENT/tis-v3-release/server_setup"
 DB_PATH="$LOCAL_SETUP_PARENT/tis-v3/db/mysql"
 
 OLD_IP="10.10.16.5"
-NEW_IP="192.168.3.218"
+NEW_IP="172.236.165.198"
 YAML_FILES=(
   "$LOCAL_SETUP_PARENT/tis/tis.yml"
   "$LOCAL_SETUP_PARENT/tis/tis_services.yml"
@@ -199,20 +199,13 @@ if [[ "$PHASE" == "all" || "$PHASE" == "2" ]]; then
     fi
     echo
 
-    if [ -d "$SERVER_SETUP_DIR" ]; then
-        warn "Setup folder already exists, skipping copy."
-    else
-        log "Copying setup folder from $REMOTE_USER@$REMOTE_IP..."
-        run_scp "scp -r ${REMOTE_USER}@${REMOTE_IP}:${REMOTE_SETUP_PATH} \"$LOCAL_SETUP_PARENT\""
-        success "Setup folder copied successfully"
-    fi
     echo
 
     # TIS folder copy
     if [ -d "$LOCAL_SETUP_PARENT/tis" ]; then
         warn "TIS folder already exists, skipping copy"
-    elif [ -d "$SERVER_SETUP_DIR/tis" ]; then
-        run_cmd "sudo cp -r \"$SERVER_SETUP_DIR/tis\" \"$LOCAL_SETUP_PARENT/\""
+    elif [ -d "$LOCAL_SETUP_PARENT/tis-v3-release/server_setup/tis*" ]; then
+        run_cmd "sudo cp -r \"$LOCAL_SETUP_PARENT/tis-v3-release/server_setup/tis\" \"$LOCAL_SETUP_PARENT/\""
         success "TIS folder copied successfully"
     else
         warn "TIS folder not found, skipping copy"
@@ -253,7 +246,7 @@ fi
     echo
 
     # Move scripts
-    sh_files=("$SERVER_SETUP_DIR"/*.sh)
+    sh_files=("$LOCAL_SETUP_PARENT/tis-v3-release/server_setup"/*.sh)
     if [ -e "${sh_files[0]}" ]; then
         for f in "${sh_files[@]}"; do
             TARGET="$LOCAL_SETUP_PARENT/$(basename "$f")"
@@ -266,7 +259,7 @@ fi
     echo
 
     # Crontab install
-    CRONTAB_FILE="$SERVER_SETUP_DIR/crontab.txt"
+    CRONTAB_FILE="$LOCAL_SETUP_PARENT/tis-v3-release/server_setup/crontab.txt"
     if [ -f "$CRONTAB_FILE" ]; then
         if crontab -l 2>/dev/null | grep -Fq "$(cat "$CRONTAB_FILE")"; then
             warn "Crontab already installed"
@@ -287,7 +280,7 @@ if [[ "$PHASE" == "all" || "$PHASE" == "3" ]]; then
     log "Phase 3: MySQL DB creation, imports, grants, Docker stack deploy"
 
     # MySQL config
-    MYSQL_CNF_SRC="$SERVER_SETUP_DIR/mysqld.cnf"
+    MYSQL_CNF_SRC="$LOCAL_SETUP_PARENT/tis-v3-release/server_setup/mysqld.cnf"
     MYSQL_CNF_DEST="/etc/mysql/mysql.conf.d/mysqld.cnf"
 
     if [ -f "$MYSQL_CNF_SRC" ]; then
