@@ -132,6 +132,7 @@ services:
       - TZ=Asia/Kolkata
     ports:
       - "50055:50055"
+      - "9893:9893"
     volumes:
       - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
       - ${BASE_PATH}/tis-drive/config/tis_services_api:/itspe-configs
@@ -153,6 +154,60 @@ services:
       replicas: 2
 #      placement:
 #        constraints: [node.hostname == atms-OptiPlex-3080]
+  api-worker:
+    image: ${REGISTRY_IP}:5000/tis-api:latest
+    environment:
+      - TZ=Asia/Kolkata
+    command: ["rq","worker-pool","ATCS","-n","2","-u","redis://${DB_IP}:6379/"]
+    volumes:
+      - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+      - ${BASE_PATH}/tis-drive/config/tis_api:/itspe-configs
+      - ${BASE_PATH}/tis-drive/logs/tis_api:/itspe-logs
+      - ${BASE_PATH}/tis-drive/cache/tis_api:/cache
+      - ${BASE_PATH}/tis-drive/uploads:/uploads
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:${DB_IP}"
+      - "tis_services_mqtt:${DB_IP}"
+      - "tis_services_redis:${DB_IP}"
+    deploy:
+      replicas: 2
+      labels:
+        feature.description: "api"
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+  platform-worker:
+    image: ${REGISTRY_IP}:5000/platform-algo-container:latest
+    environment:
+      - TZ=Asia/Kolkata
+    command: ["rq","worker-pool","ATCS_ControlSchedule","ATCS_JunctionSchedule","ATCS_ControlInstruction","-n","3","-u","redis://${DB_IP}:6379/"]
+    volumes:
+      - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+      - ${BASE_PATH}/tis-drive/config/tis_platform:/itspe-configs
+      - ${BASE_PATH}/tis-drive/logs/tis_platform:/itspe-logs
+      - ${BASE_PATH}/tis-drive/cache/tis_platform:/tis-sqlite-cache
+      - ${BASE_PATH}/tis-drive/uploads:/uploads
+      - ${BASE_PATH}/tis-drive/backup:/backup
+    networks:
+      - netv3
+    extra_hosts:
+      - "tis_database:${DB_IP}"
+      - "tis_services_mqtt:${DB_IP}"
+      - "tis_services_redis:${DB_IP}"
+    deploy:
+      replicas: 2
+      labels:
+        feature.description: "platform"
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
 
 networks:
   netv3:
