@@ -360,12 +360,6 @@ if [[ "$PHASE" == "all" || "$PHASE" == "3" ]]; then
     done
     echo
 
-    # Apply grants & update config
-    eval "$MYSQL_CMD -e \"
-GRANT ALL ON *.* TO 'root'@'%' IDENTIFIED BY '$MYSQL_PASS';
-FLUSH PRIVILEGES;
-\"" && success "Grants applied"
-
     eval "$MYSQL_CMD -D htms -e \"
 UPDATE tis_config SET modules='${MODULE_NAME}';
 \"" && success "htms.tis_config updated successfully"
