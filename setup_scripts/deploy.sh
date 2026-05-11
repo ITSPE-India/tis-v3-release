@@ -138,8 +138,8 @@ if [[ "$PHASE" == "all" || "$PHASE" == "1" ]]; then
         fi
         warn "Docker registry container already exists"
     else
-        sudo docker pull registry:2
-        sudo docker run -d -p 5000:5000 --restart=always --name "$REGISTRY_CONTAINER" registry:2
+        sudo docker pull registry:latest
+        sudo docker run -d -p 5000:5000 --restart=always --name "$REGISTRY_CONTAINER" registry:latest
         success "Docker registry container created"
     fi
     echo
