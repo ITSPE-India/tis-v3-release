@@ -2,18 +2,18 @@
 version: "3.9"  # optional since v1.27.0
 services:
   app:
-    image: ${REGISTRY_IP}:5000/tis-hhvm:latest
+    image: 10.10.16.5:5000/tis-hhvm:latest
     environment:
       - TZ=Asia/Kolkata
     volumes:
-      - ${BASE_PATH}/tis-drive/logs/tis_app/tis:/var/log/tisLog
-      - ${BASE_PATH}/tis-drive/logs/tis_app/hhvm:/var/log/hhvm
-      - ${BASE_PATH}/tis-drive/config/tis_app/config.ini:/var/www/html/tis-v2/config/config.ini
-      - ${BASE_PATH}/tis-drive/config/tis_app/server.ini:/var/www/html/tis-v2/config/server.ini
-      - ${BASE_PATH}/tis-drive/uploads:/var/www/html/tis-v2/uploads
-      - ${BASE_PATH}/tis-drive/config/tis_app/itspelogger/itspelogger.cfg:/var/www/html/tis-v2/config/itspelogger/itspelogger.cfg
+      - /home/itspe/tis-drive/logs/tis_app/tis:/var/log/tisLog
+      - /home/itspe/tis-drive/logs/tis_app/hhvm:/var/log/hhvm
+      - /home/itspe/tis-drive/config/tis_app/config.ini:/var/www/html/tis-v2/config/config.ini
+      - /home/itspe/tis-drive/config/tis_app/server.ini:/var/www/html/tis-v2/config/server.ini
+      - /home/itspe/tis-drive/uploads:/var/www/html/tis-v2/uploads
+      - /home/itspe/tis-drive/config/tis_app/itspelogger/itspelogger.cfg:/var/www/html/tis-v2/config/itspelogger/itspelogger.cfg
     extra_hosts:
-      - "tis_database:${DB_IP}"
+      - "tis_database:10.10.16.5"
     networks:
       - netv3
     deploy:
@@ -22,7 +22,7 @@ services:
 #        constraints: [node.hostname == atms]
 
   web:
-    image: ${REGISTRY_IP}:5000/tis-apache:latest
+    image: 10.10.16.5:5000/tis-apache:latest
     environment:
       - TZ=Asia/Kolkata
     ports:
@@ -30,11 +30,11 @@ services:
       - "25:25"
       - "443:443"
     volumes:
-      - ${BASE_PATH}/tis-drive/logs/tis_web:/var/log/tisLog
-      - ${BASE_PATH}/tis-drive/uploads:/var/www/html/tis-v2/uploads
-      - ${BASE_PATH}/tis-drive/config/tis_web/sites-available:/etc/apache2/sites-enabled
-      - ${BASE_PATH}/tis-drive/config/tis_web/ssl:/etc/apache2/ssl
-      - ${BASE_PATH}/tis-drive/logs/tis_web:/var/log/apache2
+      - /home/itspe/tis-drive/logs/tis_web:/var/log/tisLog
+      - /home/itspe/tis-drive/uploads:/var/www/html/tis-v2/uploads
+      - /home/itspe/tis-drive/config/tis_web/sites-available:/etc/apache2/sites-enabled
+      - /home/itspe/tis-drive/config/tis_web/ssl:/etc/apache2/ssl
+      - /home/itspe/tis-drive/logs/tis_web:/var/log/apache2
     networks:
       - netv3
     deploy:
@@ -43,22 +43,22 @@ services:
 #        constraints: [node.hostname == atms]
 
   api:
-    image: ${REGISTRY_IP}:5000/tis-api:latest
+    image: 10.10.16.5:5000/tis-api:latest
     environment:
       - TZ=Asia/Kolkata
     ports:
       - "50051:50051"
       - "7000:7000"
     volumes:
-      - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
-      - ${BASE_PATH}/tis-drive/config/tis_api:/itspe-configs
-      - ${BASE_PATH}/tis-drive/logs/tis_api:/itspe-logs
-      - ${BASE_PATH}/tis-drive/cache/tis_api:/cache
-      - ${BASE_PATH}/tis-drive/uploads:/uploads
-      - ${BASE_PATH}/tis-drive/supervisor/tis_api/supervisor.conf:/etc/supervisor.conf
-      - ${BASE_PATH}/tis-drive/data/health-check/tis-api/health-check.py:/opt/health-check.py
+      - /home/itspe/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+      - /home/itspe/tis-drive/config/tis_api:/itspe-configs
+      - /home/itspe/tis-drive/logs/tis_api:/itspe-logs
+      - /home/itspe/tis-drive/cache/tis_api:/cache
+      - /home/itspe/tis-drive/uploads:/uploads
+      - /home/itspe/tis-drive/supervisor/tis_api/supervisor.conf:/etc/supervisor.conf
+      - /home/itspe/tis-drive/data/health-check/tis-api/health-check.py:/opt/health-check.py
     extra_hosts:
-      - "tis_database:${DB_IP}"
+      - "tis_database:10.10.16.5"
     networks:
       - netv3
     deploy:
@@ -73,7 +73,7 @@ services:
             start_period: 5s
 
   platform:
-    image: ${REGISTRY_IP}:5000/platform-algo-container:latest
+    image: 10.10.16.5:5000/platform-algo-container:latest
     environment:
       - TZ=Asia/Kolkata
     ports:
@@ -81,19 +81,19 @@ services:
       - "9890:9890"
       - "9891:9891"
     volumes:
-      - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
-      - ${BASE_PATH}/tis-drive/config/tis_platform:/itspe-configs
-      - ${BASE_PATH}/tis-drive/logs/tis_platform:/itspe-logs
-      - ${BASE_PATH}/tis-drive/cache/tis_platform:/tis-sqlite-cache
-      - ${BASE_PATH}/tis-drive/uploads:/uploads
-      - ${BASE_PATH}/tis-drive/backup:/backup
-      - ${BASE_PATH}/tis-drive/supervisor/tis_platform/supervisor.conf:/etc/supervisor.conf
-#      - ${BASE_PATH}/tis-drive/data/health-check/tis-platform/health-check.py:/opt/health-check.py
+      - /home/itspe/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+      - /home/itspe/tis-drive/config/tis_platform:/itspe-configs
+      - /home/itspe/tis-drive/logs/tis_platform:/itspe-logs
+      - /home/itspe/tis-drive/cache/tis_platform:/tis-sqlite-cache
+      - /home/itspe/tis-drive/uploads:/uploads
+      - /home/itspe/tis-drive/backup:/backup
+      - /home/itspe/tis-drive/supervisor/tis_platform/supervisor.conf:/etc/supervisor.conf
+#      - /home/itspe/tis-drive/data/health-check/tis-platform/health-check.py:/opt/health-check.py
 
     depends_on:
       - api
     extra_hosts:
-      - "tis_database:${DB_IP}"
+      - "tis_database:10.10.16.5"
     networks:
       - netv3
     deploy:
@@ -107,39 +107,39 @@ services:
 #            retries: 2
 #            start_period: 5s
 
-#  rule_engine:
-#    image: ${REGISTRY_IP}:5000/rule-engine:latest
-#    environment:
-#      - TZ=Asia/Kolkata
-#    volumes:
-#      - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
-#      - ${BASE_PATH}/tis-drive/config/tis_rule_engine:/itspe-configs
-#      - ${BASE_PATH}/tis-drive/logs/tis_rule_engine:/itspe-logs
-#      - ${BASE_PATH}/tis-drive/cache/tis_rule_engine:/sqlite-cache
-#      - ${BASE_PATH}/tis-drive/uploads:/uploads
-#    extra_hosts:
-#      - "tis_database:${DB_IP}"
-#    networks:
-#      - netv3
-#    deploy:
-#      replicas: 1
+  rule_engine:
+    image: 10.10.16.5:5000/rule-engine:latest
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/itspe/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+      - /home/itspe/tis-drive/config/tis_rule_engine:/itspe-configs
+      - /home/itspe/tis-drive/logs/tis_rule_engine:/itspe-logs
+      - /home/itspe/tis-drive/cache/tis_rule_engine:/sqlite-cache
+      - /home/itspe/tis-drive/uploads:/uploads
+    extra_hosts:
+      - "tis_database:10.10.16.5"
+    networks:
+      - netv3
+    deploy:
+      replicas: 1
 #      placement:
 #        constraints: [node.hostname == atms-OptiPlex-3080]
 
   services_api:
-    image: ${REGISTRY_IP}:5000/services-api:latest
+    image: 10.10.16.5:5000/services-api:latest
     environment:
       - TZ=Asia/Kolkata
     ports:
       - "50055:50055"
       - "9893:9893"
     volumes:
-      - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
-      - ${BASE_PATH}/tis-drive/config/tis_services_api:/itspe-configs
-      - ${BASE_PATH}/tis-drive/logs/tis_services_api:/itspe-logs
-      - ${BASE_PATH}/tis-drive/uploads:/uploads
-      - ${BASE_PATH}/tis-drive/supervisor/tis_services_api/supervisor.conf:/etc/supervisor.conf
-#      - ${BASE_PATH}/tis-drive/health-check/tis_services_api/health-check.py:/opt/health-check.py
+      - /home/itspe/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+      - /home/itspe/tis-drive/config/tis_services_api:/itspe-configs
+      - /home/itspe/tis-drive/logs/tis_services_api:/itspe-logs
+      - /home/itspe/tis-drive/uploads:/uploads
+      - /home/itspe/tis-drive/supervisor/tis_services_api/supervisor.conf:/etc/supervisor.conf
+#      - /home/itspe/tis-drive/health-check/tis_services_api/health-check.py:/opt/health-check.py
 #    healthcheck:
 #      test: "python3 /opt/health-check.py"
 #      interval: 10s
@@ -154,60 +154,6 @@ services:
       replicas: 2
 #      placement:
 #        constraints: [node.hostname == atms-OptiPlex-3080]
-  api-worker:
-    image: ${REGISTRY_IP}:5000/tis-api:latest
-    environment:
-      - TZ=Asia/Kolkata
-    command: ["rq","worker-pool","ATCS","-n","2","-u","redis://${DB_IP}:6379/"]
-    volumes:
-      - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
-      - ${BASE_PATH}/tis-drive/config/tis_api:/itspe-configs
-      - ${BASE_PATH}/tis-drive/logs/tis_api:/itspe-logs
-      - ${BASE_PATH}/tis-drive/cache/tis_api:/cache
-      - ${BASE_PATH}/tis-drive/uploads:/uploads
-    networks:
-      - netv3
-    extra_hosts:
-      - "tis_database:${DB_IP}"
-      - "tis_services_mqtt:${DB_IP}"
-      - "tis_services_redis:${DB_IP}"
-    deploy:
-      replicas: 2
-      labels:
-        feature.description: "api"
-      update_config:
-        parallelism: 1
-        delay: 10s
-      restart_policy:
-        condition: on-failure
-
-  platform-worker:
-    image: ${REGISTRY_IP}:5000/platform-algo-container:latest
-    environment:
-      - TZ=Asia/Kolkata
-    command: ["rq","worker-pool","ATCS_ControlSchedule","ATCS_JunctionSchedule","ATCS_ControlInstruction","-n","3","-u","redis://${DB_IP}:6379/"]
-    volumes:
-      - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
-      - ${BASE_PATH}/tis-drive/config/tis_platform:/itspe-configs
-      - ${BASE_PATH}/tis-drive/logs/tis_platform:/itspe-logs
-      - ${BASE_PATH}/tis-drive/cache/tis_platform:/tis-sqlite-cache
-      - ${BASE_PATH}/tis-drive/uploads:/uploads
-      - ${BASE_PATH}/tis-drive/backup:/backup
-    networks:
-      - netv3
-    extra_hosts:
-      - "tis_database:${DB_IP}"
-      - "tis_services_mqtt:${DB_IP}"
-      - "tis_services_redis:${DB_IP}"
-    deploy:
-      replicas: 2
-      labels:
-        feature.description: "platform"
-      update_config:
-        parallelism: 1
-        delay: 10s
-      restart_policy:
-        condition: on-failure
 
 networks:
   netv3:

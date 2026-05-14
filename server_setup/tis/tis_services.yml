@@ -17,8 +17,8 @@ services:
     ports:
       - "6379:6379"
     volumes:
-      - ${BASE_PATH}/tis-drive/config/redis/redis.conf:/usr/local/etc/redis/redis.conf
-      - ${BASE_PATH}/tis-drive/data/redis:/data
+      - /home/itspe/tis-drive/config/redis/redis.conf:/usr/local/etc/redis/redis.conf
+      - /home/itspe/tis-drive/data/redis:/data
     networks:
       - netv3
     #restart: always
@@ -102,10 +102,10 @@ services:
         mode: host
 
     volumes:
-      - ${BASE_PATH}/tis-drive/config/emqx/certs:/opt/emqx/etc/certs:ro
-      - ${BASE_PATH}/tis-drive/config/emqx/emqx.conf:/opt/emqx/etc/emqx.conf:ro
-      - ${BASE_PATH}/tis-drive/logs/emqx:/opt/emqx/log
-      - ${BASE_PATH}/tis-drive/data/emqx:/opt/emqx/data
+      - /home/itspe/tis-drive/config/emqx/certs:/opt/emqx/etc/certs:ro
+      - /home/itspe/tis-drive/config/emqx/emqx.conf:/opt/emqx/etc/emqx.conf:ro
+      - /home/itspe/tis-drive/logs/emqx:/opt/emqx/log
+      - /home/itspe/tis-drive/data/emqx:/opt/emqx/data
 
     networks:
       - netv3
@@ -127,8 +127,8 @@ services:
 #      - vol-emqx-data:/opt/emqx/data
 #      - vol-emqx-etc:/opt/emqx/etc
 #      - vol-emqx-log:/opt/emqx/log
-#      - ${BASE_PATH}/tis-drive/config/emqx/emqx.conf:/opt/emqx/etc/emqx.conf
-#      - ${BASE_PATH}/tis-drive/config/emqx/certs:/etc/emqx/certs
+#      - /home/itspe/tis-drive/config/emqx/emqx.conf:/opt/emqx/etc/emqx.conf
+#      - /home/itspe/tis-drive/config/emqx/certs:/etc/emqx/certs
 #    deploy:
 #      replicas: 1
 #      restart_policy:

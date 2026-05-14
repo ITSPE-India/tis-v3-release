@@ -2,9 +2,9 @@ version: "3.9"
 x-algorithm-image: &algorithm-image algorithms-v3:latest
 x-extra-hosts: &extra-hosts
   extra_hosts:
-      - "tis_database:${DB_IP}"
-      - "tis_services_mqtt:${DB_IP}"
-      - "tis_services_redis:${DB_IP}"
+      - "tis_database:10.10.16.5"
+      - "tis_services_mqtt:10.10.16.5"
+      - "tis_services_redis:10.10.16.5"
 
 
 services:
@@ -15,10 +15,10 @@ services:
 #      - TZ=Asia/Kolkata
 #    command: ["celery","-A","scheduler.celery_beat_scheduler","beat","--loglevel=info"]
 #    volumes:
-#       - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
-#       - ${BASE_PATH}/tis-drive/config/tis_algo:/itspe-configs
-#       - ${BASE_PATH}/tis-drive/logs/algorithms-v3:/itspe-logs
-#       - ${BASE_PATH}/tis-drive/uploads:/uploads
+#       - /home/itspe/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+#       - /home/itspe/tis-drive/config/tis_algo:/itspe-configs
+#       - /home/itspe/tis-drive/logs/algorithms-v3:/itspe-logs
+#       - /home/itspe/tis-drive/uploads:/uploads
 #    <<: *extra-hosts
 #    deploy:
 #      replicas: 1
@@ -35,10 +35,10 @@ services:
       - TZ=Asia/Kolkata
     command: ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=profile_queue", "--pool=threads"]
     volumes:
-       - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
-       - ${BASE_PATH}/tis-drive/config/tis_algo:/itspe-configs
-       - ${BASE_PATH}/tis-drive/logs/algorithms-v3:/itspe-logs
-       - ${BASE_PATH}/tis-drive/uploads:/uploads
+       - /home/itspe/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+       - /home/itspe/tis-drive/config/tis_algo:/itspe-configs
+       - /home/itspe/tis-drive/logs/algorithms-v3:/itspe-logs
+       - /home/itspe/tis-drive/uploads:/uploads
     <<: *extra-hosts
     deploy:
       replicas: 1
@@ -54,10 +54,10 @@ services:
       - TZ=Asia/Kolkata
     command: ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=prediction_queue", "--pool=threads"]
     volumes:
-       - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
-       - ${BASE_PATH}/tis-drive/config/tis_algo:/itspe-configs
-       - ${BASE_PATH}/tis-drive/logs/algorithms-v3:/itspe-logs
-       - ${BASE_PATH}/tis-drive/uploads:/uploads
+       - /home/itspe/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+       - /home/itspe/tis-drive/config/tis_algo:/itspe-configs
+       - /home/itspe/tis-drive/logs/algorithms-v3:/itspe-logs
+       - /home/itspe/tis-drive/uploads:/uploads
     <<: *extra-hosts
     deploy:
       replicas: 1
@@ -74,10 +74,10 @@ services:
 #      - TZ=Asia/Kolkata
 #    command: ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=link_travel_time", "--pool=threads"]
 #    volumes:
-#       - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
-#       - ${BASE_PATH}/tis-drive/config/tis_algo:/itspe-configs
-#       - ${BASE_PATH}/tis-drive/logs/algorithms-v3:/itspe-logs
-#       - ${BASE_PATH}/tis-drive/uploads:/uploads
+#       - /home/itspe/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+#       - /home/itspe/tis-drive/config/tis_algo:/itspe-configs
+#       - /home/itspe/tis-drive/logs/algorithms-v3:/itspe-logs
+#       - /home/itspe/tis-drive/uploads:/uploads
 #    <<: *extra-hosts
 #    deploy:
 #      replicas: 1
@@ -92,10 +92,10 @@ services:
 #      - TZ=Asia/Kolkata
 #    command: ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=route_travel_time", "--pool=threads"]
 #    volumes:
-#       - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
-#       - ${BASE_PATH}/tis-drive/config/tis_algo:/itspe-configs
-#       - ${BASE_PATH}/tis-drive/logs/algorithms-v3:/itspe-logs
-#       - ${BASE_PATH}/tis-drive/uploads:/uploads
+#       - /home/itspe/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+#       - /home/itspe/tis-drive/config/tis_algo:/itspe-configs
+#       - /home/itspe/tis-drive/logs/algorithms-v3:/itspe-logs
+#       - /home/itspe/tis-drive/uploads:/uploads
 #    <<: *extra-hosts
 #    deploy:
 #      replicas: 1
@@ -112,10 +112,10 @@ services:
 #      - TZ=Asia/Kolkata
 #    command: ["celery", "-A", "scheduler.celery_worker", "worker", "--loglevel=info", "--queues=jio_route_travel_time", "--pool=threads"]
 #    volumes:
-#       - ${BASE_PATH}/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
-#       - ${BASE_PATH}/tis-drive/config/tis_algo:/itspe-configs
-#       - ${BASE_PATH}/tis-drive/logs/algorithms-v3:/itspe-logs
-#       - ${BASE_PATH}/tis-drive/uploads:/uploads
+#       - /home/itspe/tis-drive/config/itspe_logger:/usr/local/lib/python3.12/site-packages/itspelogger/config
+#       - /home/itspe/tis-drive/config/tis_algo:/itspe-configs
+#       - /home/itspe/tis-drive/logs/algorithms-v3:/itspe-logs
+#       - /home/itspe/tis-drive/uploads:/uploads
 #    <<: *extra-hosts
 #    deploy:
 #      replicas: 1

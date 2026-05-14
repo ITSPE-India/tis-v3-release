@@ -1,11 +1,11 @@
 6 3 * * * docker stack rm tis
 
-8 3 * * * docker stack deploy -c /home/dhmeplatms/tis/tis.yml tis
+8 3 * * * docker stack deploy -c /home/itspe/tis/tis.yml tis
 
-*/5 * * * * bash /home/dhmeplatms/stack.sh
+*/5 * * * * bash /home/itspe/stack.sh
 
-35 6 * * * find /home/dhmeplatms/tis-drive/logs/tis_platform/adapters/ -type f -name vidsdata*.log* -mtime +7 | xargs rm -f
-35 6 * * * find /home/dhmeplatms/tis-drive/logs/tis_platform/adapters/ -type f -name bharidata*.log* -mtime +7 | xargs rm -f
+35 6 * * * find /home/itspe/tis-drive/logs/tis_platform/adapters/ -type f -name vidsdata*.log* -mtime +7 | xargs rm -f
+35 6 * * * find /home/itspe/tis-drive/logs/tis_platform/adapters/ -type f -name bharidata*.log* -mtime +7 | xargs rm -f
 #* */2 * * * docker service update --force tis_api
 
 0 * * * * docker service update --force tis_api
@@ -14,4 +14,4 @@
 0 1 * * * /usr/bin/find /var/log/ -type f -name 'syslog.*' -delete
 #0 1 * * * find /var/log/ -name 'syslog.*' -type f -mmin +1440 -delete
 
-*/5 * * * * /bin/bash /home/dhmeplatms/redis_wd.sh
+*/5 * * * * /bin/bash /home/itspe/redis_wd.sh

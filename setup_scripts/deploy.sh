@@ -45,7 +45,7 @@ DOCKER_NETWORK="netv3"
 # --- MySQL ---
 MYSQL_USER="root"
 MYSQL_PASS="itspe"
-MODULE_NAME="ATCS"
+MODULE_NAME="ATMS"
 databases=(htms tis htms_audit htms_archive htms_backup policing)
 declare -A db_files=(
   [tis]="tis.sql"
