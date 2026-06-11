@@ -192,6 +192,37 @@ module "worker4" {
   ]
 }
 
+
+
+
+# atcc
+module "atcc" {
+  source = "./modules/vm"
+  providers = {
+    proxmox = proxmox
+  }
+
+  name                = var.atcc_name
+  node_name           = var.atcc_node_name
+  ip_address          = var.atcc_ip
+  gateway             = var.atcc_gateway
+  username            = var.atcc_username
+  password            = var.atcc_password
+  dns_servers         = var.atcc_dns
+  vendor_data_file_id = proxmox_virtual_environment_file.cloud_config_node2.id
+  datastore_id        = var.atcc_datastore_id
+  import_from         = proxmox_virtual_environment_download_file.ubuntu_cloud_image_node2.id
+  cpu_cores           = var.atcc_cpu_core
+  memory              = var.atcc_memory
+  disk_size           = var.atcc_storage
+
+  depends_on = [
+    proxmox_virtual_environment_download_file.ubuntu_cloud_image_node2,
+    proxmox_virtual_environment_file.cloud_config_node2
+  ]
+}
+
+
 resource "proxmox_virtual_environment_download_file" "ubuntu_cloud_image_node1" {
   content_type = "import"
   datastore_id = "local"

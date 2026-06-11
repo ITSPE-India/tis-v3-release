@@ -423,3 +423,61 @@ variable "worker4_storage" {
 }
 
 
+
+
+
+
+
+
+
+
+# --------------------
+# atcc Variables
+# --------------------
+variable "atcc_name" {
+  description = "Name of atcc-driver"
+  type        = string
+}
+
+variable "atcc_node_name" {
+  description = "Node name for atcc"
+  type        = string
+}
+
+variable "atcc_ip" {
+  type        = string
+}
+
+variable "atcc_gateway" {
+  type        = string
+}
+
+variable "atcc_username" {
+  type        = string
+}
+
+variable "atcc_password" {
+  type        = string
+  sensitive   = true
+}
+
+variable "atcc_dns" {
+  type        = list(string)
+}
+
+variable "atcc_datastore_id" {
+  type        = string
+}
+
+variable "atcc_cpu_core" {
+  type        = number
+}
+
+variable "atcc_memory" {
+  type        = number
+}
+
+variable "atcc_storage" {
+  type        = number
+}
+
