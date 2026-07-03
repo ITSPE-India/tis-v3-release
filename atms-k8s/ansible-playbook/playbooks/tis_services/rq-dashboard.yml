@@ -1,0 +1,106 @@
+---
+- name: Deploy RQ Dashboard (Service + StatefulSet)
+  hosts: localhost
+  become: yes
+  vars_files:
+    - ../group_vars/all.yml
+
+  vars:
+    kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default('/root/.kube/config', true) }}"
+    rq_namespace: rq-dashboard
+
+  tasks:
+
+    - name: Ensure namespace exists
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        api_version: v1
+        kind: Namespace
+        name: "{{ rq_namespace }}"
+        state: present
+
+    - name: Create RQ Dashboard Headless Service
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        definition:
+          apiVersion: v1
+          kind: Service
+          metadata:
+            name: rq-dashboard
+            namespace: "{{ rq_namespace }}"
+            labels:
+              app: rq-dashboard
+          spec:
+            clusterIP: None
+            selector:
+              app: rq-dashboard
+            ports:
+              - name: http
+                port: 9181
+                targetPort: 9181
+
+    - name: Create RQ Dashboard StatefulSet
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        definition:
+          apiVersion: apps/v1
+          kind: StatefulSet
+          metadata:
+            name: rq-dashboard
+            namespace: "{{ rq_namespace }}"
+          spec:
+            serviceName: rq-dashboard
+            replicas: 1
+            selector:
+              matchLabels:
+                app: rq-dashboard
+            template:
+              metadata:
+                labels:
+                  app: rq-dashboard
+              spec:
+                containers:
+                  - name: rq-dashboard
+                    image: eoranged/rq-dashboard:latest
+                    imagePullPolicy: Always
+                    ports:
+                      - containerPort: 9181
+                        name: http
+                    env:
+                      - name: RQ_DASHBOARD_REDIS_URL
+                        value: "redis://redis-master.redis.svc.cluster.local:6379/0"
+                    args:
+                      - "--bind"
+                      - "0.0.0.0"
+                      - "--port"
+                      - "9181"
+                    readinessProbe:
+                      httpGet:
+                        path: /
+                        port: 9181
+                      initialDelaySeconds: 10
+                      periodSeconds: 10
+                    livenessProbe:
+                      httpGet:
+                        path: /
+                        port: 9181
+                      initialDelaySeconds: 30
+                      periodSeconds: 20
+
+    - name: Wait for RQ Dashboard pod to be ready
+      kubernetes.core.k8s_info:
+        kubeconfig: "{{ kubeconfig_path }}"
+        kind: Pod
+        namespace: "{{ rq_namespace }}"
+        label_selectors:
+          - "app=rq-dashboard"
+      register: rq_pods
+      until: rq_pods.resources | selectattr('status.phase', 'equalto', 'Running') | list | length > 0
+      retries: 20
+      delay: 15
+
+    - name: Show RQ Dashboard pod
+      ansible.builtin.debug:
+        msg: "{{ rq_pods.resources | map(attribute='metadata.name') | list }}"

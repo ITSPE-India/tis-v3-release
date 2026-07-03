@@ -1,0 +1,22 @@
+---
+- name: Enable microk8s addons
+  hosts: master1
+  become: yes
+  vars_files:
+    - ../group_vars/all.yml
+  gather_facts: false
+
+  tasks:
+    - name: Enalbe rbac
+      command: "microk8s enable rbac"
+
+    - name: Enalbe hostpath-storage
+      command: "microk8s enable hostpath-storage"
+
+    - name: Enable Metrics Server
+      command: "microk8s enable metrics-server"
+
+    - name: Enable MetalLB address pool
+      command: "microk8s enable metallb:{{ metallb_pool | join(',') }}"
+
+

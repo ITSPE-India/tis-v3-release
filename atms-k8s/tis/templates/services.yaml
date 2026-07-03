@@ -1,0 +1,55 @@
+#tis-api-grpc
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
+  ports:
+  - name: grpc
+    protocol: TCP
+    port: {{ .Values.serviceEndpoints.tisApi.grpcPort }}
+    targetPort:  {{ .Values.serviceEndpoints.tisApi.grpcPort }}
+---
+#tis-api-web
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.tisApi.apiHost }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.tisApi.apiHost }}
+  ports:
+  - name: api-web
+    protocol: TCP
+    port: {{ .Values.serviceEndpoints.tisApi.apiPort }}
+    targetPort:  {{ .Values.serviceEndpoints.tisApi.apiPort }}
+---
+#services-api-grpc
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.servicesApi.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.servicesApi.host }}
+  ports:
+  - name: grpc
+    protocol: TCP
+    port: {{ .Values.serviceEndpoints.servicesApi.grpcPort }}
+    targetPort:  {{ .Values.serviceEndpoints.servicesApi.grpcPort }}
+---
+#tis-web
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.tisWeb.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.tisWeb.host }}
+  ports:
+  - name: api
+    protocol: TCP
+    port: {{ .Values.serviceEndpoints.tisWeb.port }}
+    targetPort:  {{ .Values.serviceEndpoints.tisWeb.port }}

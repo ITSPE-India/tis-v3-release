@@ -1,0 +1,47 @@
+---
+- name: Install KEDA using Helm
+  hosts: localhost
+  become: yes
+  vars_files:
+    - ../group_vars/all.yml
+
+  vars:
+    kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default('/root/.kube/config', true) }}"
+
+  tasks:
+
+    - name: Add KEDA Helm repository
+      kubernetes.core.helm_repository:
+        name: kedacore
+        repo_url: "https://kedacore.github.io/charts"
+
+    - name: Update Helm repositories
+      ansible.builtin.command:
+        cmd: helm repo update
+      changed_when: false
+
+    - name: Install or upgrade KEDA Helm chart
+      kubernetes.core.helm:
+        name: keda
+        chart_ref: kedacore/keda
+        release_namespace: keda
+        create_namespace: true
+        state: present
+        chart_version: "2.18.1"
+        kubeconfig: "{{ kubeconfig_path }}"
+
+    - name: Wait for KEDA pods to be ready
+      kubernetes.core.k8s_info:
+        kubeconfig: "{{ kubeconfig_path }}"
+        kind: Pod
+        namespace: keda
+        label_selectors:
+          - "app.kubernetes.io/name=keda-operator"
+      register: keda_pods
+      until: keda_pods.resources | selectattr('status.phase', 'equalto', 'Running') | list | length > 0
+      retries: 20
+      delay: 15
+
+    - name: Show KEDA running pods
+      ansible.builtin.debug:
+        msg: "{{ keda_pods.resources | map(attribute='metadata.name') | list }}"

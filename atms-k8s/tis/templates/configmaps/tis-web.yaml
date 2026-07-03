@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tis-web-config
+data:
+  config.ini: |
+{{ tpl (.Files.Get "configs/tis-web/config.ini") . | indent 4 }}
+  itspelogger.cfg: |
+{{ .Files.Get "configs/tis-web/itspelogger.cfg" | indent 4 }}
+  server.ini: |
+{{ .Files.Get "configs/tis-web/server.ini" | indent 4}}

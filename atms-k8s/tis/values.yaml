@@ -1,0 +1,145 @@
+serviceEndpoints:
+  tisApi:
+    apiHost: tis-api
+    grpcHost: tis-api-grpc
+    apiPort: 7000
+    grpcPort: 50051
+  tisWeb:
+    host: tis-web
+    port: 80
+  servicesApi:
+    host: services-api-grpc
+    grpcPort: 50055
+
+  predexApi:
+    host: predex-api
+    port: 8000
+  fastApi:
+    host: fast-api
+    port: 8001
+  osrm:
+    host: osrm
+    port: 5000 
+
+
+
+registy: 103.110.127.42:5000
+services:
+  tisApiGrpc:
+    image: tis-api:v3.91.0.0
+    minReplicas: 4
+    maxReplicas: 8
+    logPvcSize: 3Gi
+    resources:
+      requests:
+        cpu: 
+        memory: "" 
+      limits:
+        cpu:
+        memory: ""
+    config:
+      serverConf:
+        webApiWorkers: 4 #default 4
+        grpcWorkers: 32 #default 32
+        deploymentType: prod #default dev
+        viewDocs: 1 #default 1
+
+  tisApiWeb:
+    minReplicas: 2
+    maxReplicas: 4
+    logPvcSize: 3Gi
+    resources:
+      requests:
+        cpu: 
+        memory: "1000Mi" 
+      limits:
+        cpu:
+        memory: ""
+
+
+  servicesApi:
+    image: services-api:v3.91.0.0
+    minReplicas: 4
+    maxReplicas: 8
+    logPvcSize: 3Gi
+    resources:
+      requests:
+        cpu: 0.5
+        memory: ""
+      limits:
+        cpu: "" 
+        memory: ""
+    config:
+      serverConf:
+        grpcWorkers: 32 #default 32
+        atis: off #default off
+        deploymentType: prod #default dev
+
+  tisPlatform:
+    name: tis-platform
+    image: platform-algo-container:v3.91.0.0
+    logPvcSize: 5Gi
+
+  tisWeb:
+    image: tis-hhvm:v3.88
+    logPvcSize: 2Gi
+    config:
+      WebGlobalConfig:
+        v2Url: ""
+        tisServerIp: "192.168.75.200" #better give ip or domain that access through gui
+        tisServerPort: 80
+
+#####################
+##    RQ Config    ##
+#####################
+
+  tisPlatformRQ:
+    name: tis-platform-rq-worker
+    replicas: 2
+    logPvcSize: 3
+  tisApiRQ:
+    name: tis-api-rq-worker
+    replicas: 2
+    logPvcSize: 3
+
+
+######################
+# tis services config#
+######################
+storageClassName:
+    dynamic: nfs-dynamic-sc
+    static: nfs-static-sc
+common:
+  mysql:
+    host: 192.168.75.112
+    user: root
+    password: itspe
+    port: 3306
+
+  # user normal redis or redis cluster      
+  redis:
+    host: redis-master.redis.svc.cluster.local
+    port: 6379
+    username:
+    password:
+    is_cluster: 0  # 1 true 0 false
+
+  celeryRedis:
+    host: redis-master.redis.svc.cluster.local
+    port: 6379
+    username:
+    password:
+
+  mqtt:
+    host: emqx.emqx.svc.cluster.local
+    port: 1883 #default 1883 
+    wsPort: 8083 #default 8083
+    wssPort: 8084 #default 8084
+
+  rqlite:
+    host: rqlite.rqlite.svc.cluster.local
+    port: 4001
+
+
+  authLicence: ccT0F804bU8093N3900I5ff4Sfe49Ob58aS3b
+  authClient: LSCL

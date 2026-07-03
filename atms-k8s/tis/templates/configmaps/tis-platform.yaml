@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tis-platform-config
+data:
+  config.ini: |
+{{ tpl (.Files.Get "configs/tis-platform/config.ini") . | indent 4 }}
+  server_config.ini: |
+{{ .Files.Get "configs/tis-platform/server_config.ini" | indent 4 }}
+  token.json: |
+{{ .Files.Get "configs/tis-platform/token.json" | indent 4 }}
+  datawarehouse_bigquery_token.json: |
+{{ .Files.Get "configs/tis-platform/datawarehouse_bigquery_token.json" | indent 4 }}

@@ -1,0 +1,527 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
+spec:
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
+      annotations:
+        checksum/tis-api: {{ include (print $.Template.BasePath "/configmaps/tis-api.yaml") . | sha256sum }}
+    spec:
+      containers:
+      - name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
+        image: {{ .Values.registy }}/{{ .Values.services.tisApiGrpc.image }}
+        imagePullPolicy: Always
+        command: ["/usr/local/bin/tis-api-grpc"]
+        resources:
+          requests:
+            cpu: {{ .Values.services.tisApiGrpc.resources.requests.cpu }}
+            memory: {{ .Values.services.tisApiGrpc.resources.requests.memory }}
+          limits: 
+            memory: {{ .Values.services.tisApiGrpc.resources.limits.memory }}
+
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        ports:
+        - name: grpc
+          containerPort: {{ .Values.serviceEndpoints.tisApi.grpcPort }}
+          
+        readinessProbe:
+          exec:
+            command:
+              - "python3"
+              - "/opt/health-check.py"
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          failureThreshold: 3
+          timeoutSeconds: 10
+
+
+        livenessProbe:
+          exec:
+            command:
+              - "python3"
+              - "/opt/health-check.py"
+          initialDelaySeconds: 120
+          periodSeconds: 60
+          failureThreshold: 2
+          timeoutSeconds: 10
+
+
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: tis-api-grpc-config
+          mountPath: /itspe-configs/config.ini
+          subPath: config.ini
+        - name: tis-api-config
+          mountPath: /itspe-configs/typeid_spaceid_mapping.json
+          subPath: typeid_spaceid_mapping.json
+        - name: tis-api-config
+          mountPath: /itspe-configs/waze_situation_map.json
+          subPath: waze_situation_map.json
+        - name: tis-api-config
+          mountPath: /opt/health-check.py
+          subPath: health-check.py
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+        - name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}-logs
+          mountPath: /itspe-logs
+
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: tis-api-config
+        configMap:
+          name: tis-api-config
+      - name: tis-api-grpc-config
+        configMap:
+          name: tis-api-grpc-config
+      - name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}-logs
+        persistentVolumeClaim:
+          claimName: {{ .Values.serviceEndpoints.tisApi.grpcHost }}-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.serviceEndpoints.tisApi.apiHost }}
+spec:
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.tisApi.apiHost }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.serviceEndpoints.tisApi.apiHost }}
+      annotations:
+        checksum/tis-api: {{ include (print $.Template.BasePath "/configmaps/tis-api.yaml") . | sha256sum }}
+    spec:
+      initContainers:
+        - name: wait-for-tis-api-grpc
+          image: busybox
+          command:
+            - sh
+            - -c
+            - |
+              echo "Waiting for tis-api-grpc to be ready on port 50055..."
+              until nc -z {{ .Values.serviceEndpoints.tisApi.grpcHost }} {{ .Values.serviceEndpoints.tisApi.grpcPort }}; do
+                echo "tis-api-grpc not ready yet, sleeping..."
+                sleep 2
+              done
+              echo "tis-api-grpc is ready!"
+
+      containers:
+      - name: {{ .Values.serviceEndpoints.tisApi.apiHost }}
+        image: {{ .Values.registy }}/{{ .Values.services.tisApiGrpc.image }}
+        imagePullPolicy: Always
+        command: ["/usr/local/bin/tis-api-web"]
+        resources:
+          requests:
+            cpu: {{ .Values.services.tisApiWeb.resources.requests.cpu }}
+            memory: {{ .Values.services.tisApiWeb.resources.requests.memory }}
+
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        ports:
+        - name: api
+          containerPort: {{ .Values.serviceEndpoints.tisApi.apiPort }}
+
+
+        readinessProbe:
+          httpGet:
+            path: /tis/docs
+            port: {{ .Values.serviceEndpoints.tisApi.apiPort }}
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 3
+
+
+        livenessProbe:
+          httpGet:
+            path: /tis/docs
+            port: {{ .Values.serviceEndpoints.tisApi.apiPort }}
+            scheme: HTTP
+          initialDelaySeconds: 120
+          periodSeconds: 60
+          failureThreshold: 2
+          timeoutSeconds: 10
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: tis-api-config
+          mountPath: /itspe-configs/config.ini
+          subPath: config.ini
+        - name: tis-api-config
+          mountPath: /itspe-configs/typeid_spaceid_mapping.json
+          subPath: typeid_spaceid_mapping.json
+        - name: tis-api-config
+          mountPath: /itspe-configs/waze_situation_map.json
+          subPath: waze_situation_map.json
+        # - name: tis-api-config
+        #   mountPath: /opt/health-check.py
+        #   subPath: health-check.py
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+        - name: {{ .Values.serviceEndpoints.tisApi.apiHost }}-logs
+          mountPath: /itspe-logs
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: tis-api-config
+        configMap:
+          name: tis-api-config
+      - name: {{ .Values.serviceEndpoints.tisApi.apiHost }}-logs
+        persistentVolumeClaim:
+          claimName: {{ .Values.serviceEndpoints.tisApi.apiHost }}-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+#Services-api-grpc
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.serviceEndpoints.servicesApi.host }}
+spec:
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.servicesApi.host }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.serviceEndpoints.servicesApi.host }}
+      annotations:
+        checksum/services-api: {{ include (print $.Template.BasePath "/configmaps/services-api.yaml") . | sha256sum }}
+    spec:
+      initContainers:
+      - name: wait-for-{{ .Values.serviceEndpoints.servicesApi.host }}
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
+      containers:
+      - name: {{ .Values.serviceEndpoints.servicesApi.host }}
+        image: {{ .Values.registy }}/{{ .Values.services.servicesApi.image }}
+        imagePullPolicy: Always
+        command: ["/usr/local/bin/itspe-tis-services-grpc-server"]
+        resources:
+          requests:
+            cpu: {{ .Values.services.servicesApi.resources.requests.cpu | default "" }}
+            memory: {{ .Values.services.servicesApi.resources.requests.memory | default "" }}
+          limits:
+            memory: {{ .Values.services.servicesApi.resources.limits.memory | default "" }}
+
+        env:
+        - name: TZ 
+          value: Asia/Kolkata
+        ports:
+        - containerPort: {{ .Values.serviceEndpoints.servicesApi.grpcPort }}
+
+        readinessProbe:
+          exec:
+            command:
+              - "python3"
+              - "/opt/health-check.py"
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          failureThreshold: 3
+          timeoutSeconds: 10
+
+
+        livenessProbe:
+          exec:
+            command:
+              - "python3"
+              - "/opt/health-check.py"
+          initialDelaySeconds: 120
+          periodSeconds: 60
+          failureThreshold: 2
+          timeoutSeconds: 10
+
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: services-api-config
+          mountPath:  /itspe-configs/adapters/config.ini
+          subPath: config.ini
+        - name: services-api-config
+          mountPath: /itspe-configs/adapters/gps_events_mapping.json
+          subPath: gps_events_mapping.json
+
+        - name: {{ .Values.serviceEndpoints.servicesApi.host }}-logs
+          mountPath: /itspe-logs
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+
+        - name: services-api-config
+          mountPath: /opt/health-check.py
+          subPath: health-check.py
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: services-api-config
+        configMap:
+          name: services-api-config
+      - name: {{ .Values.serviceEndpoints.servicesApi.host }}-logs
+        persistentVolumeClaim:
+          claimName: {{ .Values.serviceEndpoints.servicesApi.host }}-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+#tis-web
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Values.serviceEndpoints.tisWeb.host }}
+spec:
+  serviceName: {{ .Values.serviceEndpoints.tisWeb.host }}
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.tisWeb.host }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.serviceEndpoints.tisWeb.host }}
+      annotations:
+        checksum/tis-web: {{ include (print $.Template.BasePath "/configmaps/tis-web.yaml") . | sha256sum }}
+    spec:
+      containers:
+      - name: {{ .Values.serviceEndpoints.tisWeb.host }}
+        image: {{ .Values.registy }}/{{ .Values.services.tisWeb.image }}
+        imagePullPolicy: Always
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        ports:
+        - name: web
+          containerPort: {{ .Values.serviceEndpoints.tisWeb.port }}
+
+        readinessProbe:
+          httpGet:
+            path: /gui/html/index.html
+            port: {{ .Values.serviceEndpoints.tisWeb.port }}
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 3
+
+
+        livenessProbe:
+          httpGet:
+            path: /gui/html/index.html
+            port: {{ .Values.serviceEndpoints.tisWeb.port }}
+            scheme: HTTP
+          initialDelaySeconds: 120
+          periodSeconds: 60
+          failureThreshold: 2
+          timeoutSeconds: 10
+
+        volumeMounts:
+
+        - name: tis-web-config
+          mountPath: /var/www/html/tis-v2/config/config.ini
+          subPath: config.ini
+
+        - name: tis-web-config
+          mountPath: /var/www/html/tis-v2/config/server.ini
+          subPath: server.ini
+        - name: tis-web-config
+          mountPath: /var/www/html/tis-v2/config/itspelogger/itspelogger.cfg
+          subPath: itspelogger.cfg
+
+        - name: {{ .Values.serviceEndpoints.tisWeb.host }}-logs
+          mountPath: /var/log/hhvm
+        - name: {{ .Values.serviceEndpoints.tisWeb.host }}-tislog
+          mountPath: /var/log/tisLog
+        - name: uploads
+          mountPath: /var/www/html/tis-v2/uploads
+          subPath: uploads
+
+      volumes:
+      - name: tis-web-config
+        configMap:
+          name: tis-web-config
+      - name: {{ .Values.serviceEndpoints.tisWeb.host }}-logs
+        persistentVolumeClaim:
+          claimName: {{ .Values.serviceEndpoints.tisWeb.host }}-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+      - name: {{ .Values.serviceEndpoints.tisWeb.host }}-tislog
+        persistentVolumeClaim:
+          claimName: {{ .Values.serviceEndpoints.tisWeb.host }}-tislog
+
+---
+#RQ Workers
+#tis-platform-rq-worker
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.services.tisPlatformRQ.name }}
+spec:
+  strategy:
+    type: Recreate
+  replicas: {{ .Values.services.tisPlatformRQ.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.services.tisPlatformRQ.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.services.tisPlatformRQ.name }}
+      annotations:
+        loki.io/scrape: "true"
+        checksum/tis-platform: {{ include (print $.Template.BasePath "/configmaps/tis-platform.yaml") . | sha256sum }}
+    spec:
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
+      containers:
+      - name: {{ .Values.services.tisPlatformRQ.name }}
+        image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
+        imagePullPolicy: Always
+        command: ["rq","worker-pool","ATCS_ControlSchedule","ATCS_JunctionSchedule","ATCS_ControlInstruction","-n","3","-u","redis://{{ .Values.common.celeryRedis.host }}:{{ .Values.common.celeryRedis.port }}/"]
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/config.ini
+          subPath: config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/server_config.ini
+          subPath: server_config.ini
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/token.json
+          subPath: token.json
+        - name: tis-platform-config
+          mountPath: /itspe-configs/adapters/datawarehouse_bigquery_token.json
+          subPath: datawarehouse_bigquery_token.json
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+        - name: {{ .Values.services.tisPlatform.name }}-cache
+          mountPath: /tis-sqlite-cache
+          subPath: tis-sqlite-cache
+        - name: {{ .Values.services.tisPlatformRQ.name }}-logs
+          mountPath: /itspe-logs
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: tis-platform-config
+        configMap:
+          name: tis-platform-config
+      - name: {{ .Values.services.tisPlatform.name }}-cache
+        persistentVolumeClaim:
+          claimName: {{ .Values.services.tisPlatform.name }}-cache
+      - name: {{ .Values.services.tisPlatformRQ.name }}-logs
+        persistentVolumeClaim:
+          claimName: {{ .Values.services.tisPlatformRQ.name }}-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+#Rq tis-api worker
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.services.tisApiRQ.name }}
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: {{ .Values.services.tisApiRQ.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.services.tisApiRQ.name }}
+      annotations:
+        loki.io/scrape: "true"
+        checksum/tis-api: {{ include (print $.Template.BasePath "/configmaps/tis-api.yaml") . | sha256sum }}
+    spec:
+      initContainers:
+      - name: wait-for-tis-api
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
+      containers:
+      - name: {{ .Values.services.tisApiRQ.name }}
+        image: {{ .Values.registy }}/{{ .Values.services.tisApiGrpc.image }}
+        imagePullPolicy: Always
+        command: ["rq","worker-pool","ATCS","-n","3","-u","redis://{{ .Values.common.celeryRedis.host }}:{{ .Values.common.celeryRedis.port }}/"]
+
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: tis-api-config
+          mountPath: /itspe-configs/config.ini
+          subPath: config.ini
+        - name: tis-api-config
+          mountPath: /itspe-configs/typeid_spaceid_mapping.json
+          subPath: typeid_spaceid_mapping.json
+        - name: tis-api-config
+          mountPath: /itspe-configs/waze_situation_map.json
+          subPath: waze_situation_map.json
+        - name: tis-api-config
+          mountPath: /opt/health-check.py
+          subPath: health-check.py
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+        - name: {{ .Values.services.tisApiRQ.name }}-logs
+          mountPath: /itspe-logs
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: tis-api-config
+        configMap:
+          name: tis-api-config
+      - name: tis-api-grpc-config
+        configMap:
+          name: tis-api-grpc-config
+      - name: {{ .Values.services.tisApiRQ.name }}-logs
+        persistentVolumeClaim:
+          claimName: {{ .Values.services.tisApiRQ.name }}-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+

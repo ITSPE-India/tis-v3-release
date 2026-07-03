@@ -1,0 +1,49 @@
+---
+- name: Install rqlite using Helm
+  hosts: localhost
+  become: yes
+  vars_files:
+    - ../group_vars/all.yml
+
+  vars:
+    kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default('/root/.kube/config', true) }}"
+
+  tasks:
+
+    - name: Add rqlite Helm repository
+      kubernetes.core.helm_repository:
+        name: rqlite
+        repo_url: "https://rqlite.github.io/helm-charts"
+
+    - name: Update Helm repositories
+      ansible.builtin.command:
+        cmd: helm repo update
+      changed_when: false
+
+    - name: Install or upgrade rqlite Helm chart
+      kubernetes.core.helm:
+        name: rqlite
+        chart_ref: rqlite/rqlite
+        release_namespace: rqlite
+        create_namespace: true
+        state: present
+        chart_version: "1.15.1"      # required version
+        kubeconfig: "{{ kubeconfig_path }}"
+        values_files:
+          - "{{ playbook_dir }}/config/rqlite-values.yaml"
+
+    - name: Wait for rqlite pods to be ready
+      kubernetes.core.k8s_info:
+        kubeconfig: "{{ kubeconfig_path }}"
+        kind: Pod
+        namespace: rqlite
+        label_selectors:
+          - "app.kubernetes.io/name=rqlite"
+      register: rqlite_pods
+      until: rqlite_pods.resources | selectattr('status.phase', 'equalto', 'Running') | list | length > 0
+      retries: 20
+      delay: 15
+
+    - name: Show rqlite running pods
+      ansible.builtin.debug:
+        msg: "{{ rqlite_pods.resources | map(attribute='metadata.name') | list }}"

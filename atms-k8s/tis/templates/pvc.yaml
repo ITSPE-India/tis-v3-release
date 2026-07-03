@@ -1,0 +1,149 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: uploads
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  storageClassName: {{ .Values.storageClassName.static | quote }}
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 200Gi
+  volumeName: uploads    
+---
+#Tis Api Grpc
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}-logs
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.tisApiGrpc.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
+#Tis Api Web
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.serviceEndpoints.tisApi.apiHost }}-logs
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.tisApiWeb.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
+#service api grpc
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: services-api-grpc-logs
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.servicesApi.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
+#tis-platform
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.services.tisPlatform.name }}-logs
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.tisPlatform.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
+#tis-platform-cache
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.services.tisPlatform.name }}-cache
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
+#tis-web
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.serviceEndpoints.tisWeb.host }}-logs
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.tisWeb.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.serviceEndpoints.tisWeb.host }}-tislog
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.tisWeb.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
+
+#RQ tis-platform
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.services.tisPlatformRQ.name }}-logs
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.tisPlatformRQ.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
+#RQ tis-platform
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.services.tisApiRQ.name }}-logs
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.tisApiRQ.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}

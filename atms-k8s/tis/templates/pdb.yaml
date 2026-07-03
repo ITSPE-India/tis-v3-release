@@ -1,0 +1,54 @@
+#Tis-api-grpc
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
+---
+#Tis-Api-Web
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Values.serviceEndpoints.tisApi.apiHost }}
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.tisApi.apiHost }}
+---
+#services-api-grpc
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Values.serviceEndpoints.servicesApi.host }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.servicesApi.host }}
+---
+#tis-platform
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Values.services.tisPlatform.name }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.services.tisPlatform.name }}
+---
+#tis-web
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Values.serviceEndpoints.tisWeb.host }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.tisWeb.host }}

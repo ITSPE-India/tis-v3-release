@@ -1,0 +1,244 @@
+---
+- name: Install and configure MicroK8s cluster
+  hosts: all
+  become: yes
+  tags: install
+  vars_files:
+    - ../group_vars/all.yml
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+      when: ansible_os_family == "Debian"
+
+    - name: Install snapd
+      apt:
+        name: snapd
+        state: present
+
+    - name: Install MicroK8s
+      snap:
+        name: microk8s
+        classic: yes
+        channel: "{{ microk8s_version }}"
+      register: microk8s_install
+      retries: 3
+      delay: 5
+      until: microk8s_install is success
+
+    - name: Add ubuntu user to microk8s group
+      user:
+        name: "{{ ansible_user }}"
+        groups: microk8s
+        append: yes
+
+    - name: Ensure MicroK8s is running
+      command: microk8s status --wait-ready
+      changed_when: false
+      retries: 5
+      delay: 10
+      register: microk8s_status
+      until: microk8s_status.rc == 0
+
+
+###########################
+###########################
+#  Master configuration  ##
+###########################
+###########################
+- name: Join all masters to MicroK8s cluster dynamically & idempotently
+  hosts: masters
+  gather_facts: no
+
+  tasks:
+
+    - name: Skip master1
+      when: inventory_hostname != groups['masters'][0]
+      block:
+
+        - name: Get current cluster members from master1
+          command: microk8s kubectl get nodes -o wide
+          delegate_to: "{{ groups['masters'][0] }}"
+          register: cluster_nodes
+          changed_when: false
+
+        - name: Determine if node already joined
+          set_fact:
+            already_joined: "{{ (cluster_nodes.stdout is search(inventory_hostname)) or
+                                (cluster_nodes.stdout is search(ansible_host)) }}"
+
+        - name: Debug join status
+          debug:
+            msg: "Node {{ inventory_hostname }} already in cluster -> SKIPPING"
+          when: already_joined
+
+        - name: Generate fresh join token from master1
+          when: not already_joined
+          command: microk8s add-node
+          delegate_to: "{{ groups['masters'][0] }}"
+          register: add_node_output
+
+        - name: Extract the join command
+          when: not already_joined
+          set_fact:
+            master_join_cmd: "{{ add_node_output.stdout_lines
+                                | select('match', '^microk8s join ')
+                                | list | first }}"
+
+        - name: Join this master to cluster
+          when: not already_joined
+          shell: "{{ master_join_cmd }}"
+          args:
+            executable: /bin/bash
+
+- name: Enable Cluster HA
+  hosts: master1
+  gather_facts: no
+
+  tasks:
+
+    - name: Enable HA from master1
+      command: microk8s enable ha-cluster
+
+
+- name: Configure MicroK8s worker nodes
+  hosts: workers
+  become: yes
+  serial: 1  # run one worker at a time
+  tags: worker_join
+  vars_files:
+    - ../group_vars/all.yml
+
+  tasks:
+    - name: Generate join command for this worker node
+      command: microk8s add-node
+      register: join_command
+      delegate_to: "{{ groups['masters'][0] }}"
+
+    - name: Extract worker join token for this host
+      set_fact:
+        worker_join_token: "{{ join_command.stdout | regex_search('microk8s join\\s+\\S+:\\d+/\\S+/\\S+') + ' --worker' }}"
+
+    - name: Join this worker node to the cluster
+      command: "{{ worker_join_token }}"
+      changed_when: true
+
+- name: Master server Kubectl and k9s setup
+  hosts: masters
+  become: yes
+  tags: install
+  vars_files:
+    - ../group_vars/all.yml
+  tasks:
+    - name: Install kubectl
+      snap:
+        name: kubectl
+        classic: yes
+        state: present
+
+    - name: Get MicroK8s kubeconfig
+      command: microk8s config
+      register: microk8s_kubeconfig
+
+    - name: Create .kube directory for itspe user
+      file:
+        path: "/home/{{ ansible_user }}/.kube"
+        state: directory
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: '0700'
+
+    - name: Write kubeconfig to ~/.kube/config
+      copy:
+        content: "{{ microk8s_kubeconfig.stdout }}"
+        dest: "/home/{{ ansible_user }}/.kube/config"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: '0600'
+
+    - name: Install k9s
+      snap:
+        name: k9s
+        classic: yes
+        state: present
+
+    - name: Create symlink for k9s if not already present
+      file:
+        src: /snap/k9s/155/bin/k9s
+        dest: /snap/bin/k9s
+        state: link
+        force: yes
+      become: true
+
+    - name: Fetch kubeconfig from remote to local machine
+      fetch:
+        src: "/home/{{ ansible_user }}/.kube/config"
+        dest: "~/.kube/config"
+        flat: yes
+      when: inventory_hostname == groups['masters'][0]
+
+
+- name: Taint master nodes to block workloads
+  hosts: localhost
+  connection: local
+  gather_facts: no
+
+  vars:
+    kubeconfig_path: "~/.kube/config"
+
+  tasks:
+
+    - name: Install Kubectl Locally
+      snap:
+        name: kubectl
+        classic: yes
+      register: local_kubectl_install
+      retries: 3
+      delay: 5
+      until: local_kubectl_install is success
+
+    - name: Get master nodes
+      command: kubectl get nodes -o jsonpath='{.items[*].metadata.name}'
+      register: nodes_output
+
+    - name: Filter only master nodes (hostname begins with sand-office-worker)
+      set_fact:
+        master_nodes: "{{ nodes_output.stdout.split() | select('search', 'sand-office-master') | list }}"
+
+    - name: Taint master nodes
+      command: >
+        kubectl taint nodes {{ item }}
+        node-role.kubernetes.io/master=:NoSchedule --overwrite
+      loop: "{{ master_nodes }}"
+      ignore_errors: yes
+
+- name: DNS replica count to two
+  hosts: localhost
+  connection: local
+  gather_facts: no
+
+  vars:
+    kubeconfig_path: "~/.kube/config"
+
+  tasks:
+    - name: dns replica to two
+      command: kubectl scale deployment coredns -n kube-system --replicas=2
+
+
+- name: Taint sumo-worker-node
+  hosts: localhost
+  connection: local
+  gather_facts: no
+
+  vars:
+    kubeconfig_path: "~/.kube/config"
+
+  tasks:
+    - name: Taint master nodes
+      command: >
+        kubectl taint nodes sumo-server
+        node-role.kubernetes.io/sumo=only:NoSchedule --overwrite
+      ignore_errors: yes
+    - name: add label for sumo-server
+      command: >
+          kubectl label node sumo-server role=sumo-server
