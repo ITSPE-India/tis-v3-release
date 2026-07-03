@@ -81,7 +81,7 @@ services:
     logPvcSize: 5Gi
 
   tisWeb:
-    image: tis-hhvm:v3.91.0.0
+    image: tis-hhvm:v3.88
     logPvcSize: 2Gi
     config:
       WebGlobalConfig:
