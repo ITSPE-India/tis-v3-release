@@ -16,7 +16,7 @@ serviceEndpoints:
     port: 8000
   fastApi:
     host: fast-api
-    port: 8001
+    port: 8000
   osrm:
     host: osrm
     port: 5000 
@@ -26,7 +26,7 @@ serviceEndpoints:
 registy: 103.110.127.42:5000
 services:
   tisApiGrpc:
-    image: tis-api:v3.91.0.0
+    image: tis-api:v4.2.9
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
@@ -58,7 +58,7 @@ services:
 
 
   servicesApi:
-    image: services-api:v3.91.0.0
+    image: services-api:v4.2.10
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
@@ -77,11 +77,11 @@ services:
 
   tisPlatform:
     name: tis-platform
-    image: platform-algo-container:v3.91.0.0
+    image: platform-algo-container:v4.2.10
     logPvcSize: 5Gi
 
   tisWeb:
-    image: tis-hhvm:v3.88
+    image: tis-hhvm:v4.2.10
     logPvcSize: 2Gi
     config:
       WebGlobalConfig:

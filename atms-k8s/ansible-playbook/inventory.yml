@@ -2,21 +2,19 @@
 all:
   hosts:
     master1:
-      ansible_host: 192.168.75.101
+      ansible_host: 192.168.75.201
     master2:
-      ansible_host: 192.168.75.102
+      ansible_host: 192.168.75.202
     master3:
-      ansible_host: 192.168.75.103
+      ansible_host: 192.168.75.203
     worker1:
-      ansible_host: 192.168.75.113
+      ansible_host: 192.168.75.211
     worker2:
-      ansible_host: 192.168.75.115
+      ansible_host: 192.168.75.212
     worker3:
-      ansible_host: 192.168.75.116
+      ansible_host: 192.168.75.213
     worker4:
-      ansible_host: 192.168.75.117
-    sumo-worker:
-      ansible_host: 192.168.75.118
+      ansible_host: 192.168.75.214
 
 
 
@@ -32,4 +30,3 @@ all:
         worker2:
         worker3:
         worker4:
-        sumo-worker:

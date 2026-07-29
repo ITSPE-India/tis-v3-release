@@ -543,3 +543,71 @@ variable "test_server2_storage" {
   description = "storage for test_server2"
   type        = number
 }
+
+
+
+
+
+
+
+
+
+
+## --------------------
+## osrm Variables
+## --------------------
+variable "osrm_name" {
+  description = "Name of osrm"
+  type        = string
+}
+
+variable "osrm_node_name" {
+  description = "Node name for osrm"
+  type        = string
+}
+
+variable "osrm_ip" {
+  description = "IP address of osrm"
+  type        = string
+}
+
+variable "osrm_gateway" {
+  description = "Gateway for osrm"
+  type        = string
+}
+
+variable "osrm_username" {
+  description = "Username for osrm"
+  type        = string
+}
+
+variable "osrm_password" {
+  description = "Password for osrm"
+  type        = string
+  sensitive   = true
+}
+
+variable "osrm_dns" {
+  description = "DNS servers for osrm"
+  type        = list(string)
+}
+
+variable "osrm_datastore_id" {
+  description = "Datastore ID for osrm"
+  type        = string
+}
+
+variable "osrm_cpu_core" {
+  description = "CPU cores for osrm"
+  type        = number
+}
+
+variable "osrm_memory" {
+  description = "Memory (MB) for osrm"
+  type        = number
+}
+
+variable "osrm_storage" {
+  description = "storage for osrm"
+  type        = number
+}

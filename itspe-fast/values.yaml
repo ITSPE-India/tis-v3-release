@@ -44,7 +44,7 @@ serviceEndpoints:
 services:
   fastApi:
     #image: 103.110.127.42:5000/itspe-fast:lucknow
-    image:   103.110.127.42:5000/itspe-fast:v2.104.8
+    image:   103.110.127.42:5000/itspe-fast:v2.105.4
     minReplicas: 1
     maxReplicas: 1
     logPvcSize: 2Gi

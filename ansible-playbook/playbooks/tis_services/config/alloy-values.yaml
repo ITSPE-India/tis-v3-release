@@ -269,6 +269,27 @@ alloy:
           forward_to = [loki.write.default.receiver]
         }
 
+        //ALGO
+        //algo-accident-analysis
+        //fast-offline-atflo
+        discovery.kubernetes "office_sand_algo_accident_analysis" {
+          role = "pod"
+
+          selectors {
+            role = "pod"
+            label = "app=algo-accident-analysis"
+          }
+          namespaces {
+            names = ["default"]
+          }
+        }
+        loki.source.kubernetes "office_sand_algo_accident_analysis" {
+          targets    = discovery.kubernetes.office_sand_algo_accident_analysis.targets
+          forward_to = [loki.write.default.receiver]
+        }
+
+
+
 
 
         loki.write "default" {

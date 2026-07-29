@@ -248,6 +248,34 @@ module "test_server2" {
 
 
 
+# osrm
+module "osrm" {
+  source = "./modules/vm"
+  providers = {
+    proxmox = proxmox
+  }
+
+  name                = var.osrm_name
+  node_name           = var.osrm_node_name
+  ip_address          = var.osrm_ip
+  gateway             = var.osrm_gateway
+  username            = var.osrm_username
+  password            = var.osrm_password
+  dns_servers         = var.osrm_dns
+  vendor_data_file_id = proxmox_virtual_environment_file.cloud_config_node2.id
+  datastore_id        = var.osrm_datastore_id
+  import_from         = proxmox_virtual_environment_download_file.ubuntu_cloud_image_node2.id
+  cpu_cores           = var.osrm_cpu_core
+  memory              = var.osrm_memory
+  disk_size           = var.osrm_storage
+
+  depends_on = [
+    proxmox_virtual_environment_download_file.ubuntu_cloud_image_node2,
+    proxmox_virtual_environment_file.cloud_config_node2
+  ]
+}
+
+
 
 
 resource "proxmox_virtual_environment_download_file" "ubuntu_cloud_image_node1" {

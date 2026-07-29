@@ -19,6 +19,7 @@ common:
 servicesEndpoints:
   tisApi:
     host: tis-api.default.svc.cluster.local
+    grpcHost: tis-api-grpc.default.svc.cluster.local
     apiPort: 7000
     grpcPort: 50051
 

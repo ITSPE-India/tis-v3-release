@@ -27,6 +27,9 @@ controller:
     https: 443
   config:
     annotations-risk-level: Critical
+    proxy-connect-timeout: "300"
+    proxy-read-timeout: "300"
+    proxy-send-timeout: "300"
   configAnnotations: {}
   proxySetHeaders: {}
   addHeaders: {}
@@ -413,5 +416,6 @@ tcp:
   "50055": "default/services-api-grpc:50055"
   "8080": "argo/argo-argocd-server:443"
   "9181": "rq-dashboard/rq-dashboard:9181"
-
+  "9000": "portainer/portainer:9000"
+  "8000": "default/fast-api:8000"
 udp: {}

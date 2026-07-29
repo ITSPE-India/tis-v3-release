@@ -138,3 +138,19 @@ output "test_server2_details" {
   }
   sensitive = true
 }
+
+
+output "osrm_details" {
+  value = {
+    id       = module.osrm.vm_id
+    name     = module.osrm.vm_name
+    ip       = module.osrm.vm_ip
+    gateway  = module.osrm.vm_gateway
+    username = module.osrm.vm_username
+    password = module.osrm.vm_password
+    disk_size = module.osrm.vm_storage
+    cpu_cores = module.osrm.vm_cpu_core
+    memory    = module.osrm.vm_memory
+  }
+  sensitive = true
+}
