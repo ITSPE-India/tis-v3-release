@@ -890,6 +890,8 @@ spec:
       annotations:
         checksum/rtspt-web: {{ include (print $.Template.BasePath "/configmaps/rtspt-web.yaml") . | sha256sum }}
     spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
       containers:
       - name: rtspt-web
         image: ghcr.io/deepch/rtsptoweb:latest
