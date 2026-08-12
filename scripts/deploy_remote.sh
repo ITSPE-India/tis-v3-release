@@ -1,43 +1,79 @@
 #!/bin/bash
 set -e
 
-# Variables provided by Jenkins/SSH export
-RELEASE_TAR="${TIS_ROOT}/tis-atcs-${RELEASE_VERSION}.tar.gz"
+echo "🚀 Production Deploy: ${SITE_NAME} | Method: ${DEPLOY_METHOD}"
 
-echo "🚀 Production Deploy: ${SITE_NAME} | Release: ${RELEASE_VERSION}"
+# ==========================================
+# METHOD 1: FULL OR PARTIAL TARBALL
+# ==========================================
+if [ "$DEPLOY_METHOD" == "FULL_TARBALL" ]; then
+    RELEASE_TAR="${TIS_ROOT}/${TAR_FILENAME}"
 
-if [ ! -f "${RELEASE_TAR}" ]; then
-    echo "❌ ERROR: Release file ${RELEASE_TAR} not found!"
-    exit 1
+    if [ ! -f "${RELEASE_TAR}" ]; then
+        echo "❌ ERROR: Release file ${RELEASE_TAR} not found!"
+        exit 1
+    fi
+
+    echo "📥 Loading images from ${RELEASE_TAR}..."
+    # Capture the output so we know exactly what images were loaded
+    LOAD_OUTPUT=$(docker load -i "${RELEASE_TAR}")
+    echo "$LOAD_OUTPUT"
+
+    # Extract the loaded image names dynamically
+    LOADED_IMAGES=$(echo "$LOAD_OUTPUT" | grep "Loaded image" | awk '{print $3}')
+
+    if [ -z "$LOADED_IMAGES" ]; then
+        echo "❌ ERROR: No images were found in the tarball!"
+        exit 1
+    fi
+
+    echo "🔍 Syncing Local Images with Site Registry..."
+    for full_image in $LOADED_IMAGES; do
+        # Extract base name (e.g., if image is 'ubuntu/tis-api:v3', we just want 'tis-api')
+        base_name=$(echo "$full_image" | awk -F'/' '{print $NF}' | cut -d':' -f1)
+        
+        REGISTRY_IMAGE="${REGISTRY}/${base_name}:latest"
+        
+        LOCAL_ID=$(docker images -q "${full_image}" | head -n 1)
+        REGISTRY_ID=$(docker inspect --format='{{.Id}}' "${REGISTRY_IMAGE}" 2>/dev/null || echo "missing")
+
+        if [ "$LOCAL_ID" == "$REGISTRY_ID" ]; then
+            echo "✅ ${base_name} is already up-to-date."
+        else
+            echo "🔄 Tagging and Pushing ${base_name}..."
+            docker tag "${full_image}" "${REGISTRY_IMAGE}"
+            docker push "${REGISTRY_IMAGE}"
+        fi
+    done
+
+# ==========================================
+# METHOD 2: PULL SPECIFIC IMAGES
+# ==========================================
+elif [ "$DEPLOY_METHOD" == "PULL_SPECIFIC_IMAGES" ]; then
+    
+    echo "🔍 Pulling specific images from Central Registry (${CENTRAL_REGISTRY})..."
+    
+    for img in $IMAGE_TAGS; do
+        echo "⬇️ Fetching ${img}..."
+        
+        # 1. Pull from the Release Machine's central registry
+        docker pull "${CENTRAL_REGISTRY}/${img}"
+        
+        # 2. Extract base name (e.g., if img is tis-api:v3.8, base_name is tis-api)
+        base_name=$(echo "$img" | cut -d':' -f1)
+        
+        # 3. Format it for the Edge Site's local registry
+        LOCAL_REGISTRY_IMAGE="${REGISTRY}/${base_name}:latest"
+        
+        echo "🔄 Tagging and Pushing to site registry as ${LOCAL_REGISTRY_IMAGE}..."
+        docker tag "${CENTRAL_REGISTRY}/${img}" "${LOCAL_REGISTRY_IMAGE}"
+        docker push "${LOCAL_REGISTRY_IMAGE}"
+    done
 fi
 
-# 1. We MUST load the tarball first to get the Image IDs of the selected version
-echo "📥 Loading images from ${RELEASE_TAR} to verify content..."
-docker load -i "${RELEASE_TAR}"
-
-IMAGES="tis-api tis-hhvm services-api tis-apache platform-algo-container"
-
-echo "🔍 Comparing Local Image IDs with Registry..."
-for img in $IMAGES; do
-    REGISTRY_IMAGE="${REGISTRY}/${img}:latest"
-
-    # Get the ID of the image we just loaded from the tar
-    LOCAL_ID=$(docker images -q "${img}:latest" | head -n 1)
-
-    # Get the ID of the image currently in the registry
-    # Use --insecure because your registry is on port 5000 (HTTP)
-    REGISTRY_ID=$(docker inspect --format='{{.Id}}' "${REGISTRY_IMAGE}" 2>/dev/null || echo "missing")
-
-    if [ "$LOCAL_ID" == "$REGISTRY_ID" ]; then
-        echo "✅ $img is already up-to-date in Registry. Skipping push."
-    else
-        echo "🔄 $img is different or missing in Registry. Tagging and Pushing..."
-        docker tag "${img}:latest" "${REGISTRY_IMAGE}"
-        docker push "${REGISTRY_IMAGE}"
-    fi
-done
-
-# Ensure this directory exists on the remote server
+# ==========================================
+# REDEPLOYMENT LOGIC (Runs for both methods)
+# ==========================================
 if [ -d "${TIS_ROOT}/tis" ]; then
     cd "${TIS_ROOT}/tis"
 
@@ -51,11 +87,9 @@ if [ -d "${TIS_ROOT}/tis" ]; then
             sleep 2
         done
         echo -e "\n✅ Stack 'tis' is down."
-    else
-        echo "ℹ️ Stack 'tis' not running. Skipping removal."
     fi
 
-    echo "🔄 Handing over to Python for Stack Deployment..."
+    echo "🔄 Deploying Stack..."
     python3 -u tis-deploy.py
 else
     echo "❌ ERROR: Deployment directory ${TIS_ROOT}/tis missing on remote!"
