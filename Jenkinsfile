@@ -10,10 +10,14 @@ pipeline {
                choices: ['--- SELECT METHOD ---','PULL_SPECIFIC_IMAGES', 'FULL_TARBALL'],
                description: 'Select the release strategy')
 
-        string(name: 'IMAGE_TAGS', 
-               defaultValue: '', 
-               description: '(For PULL_SPECIFIC_IMAGES) Space-separated images with tags (e.g., tis-api:v4.2.10 tis-hhvm:v4.2.12)')
 
+        string(name: 'TAG_tis_api', defaultValue: '', description: 'tis-api tag (e.g., v4.2.10) — Leave blank to skip')
+        string(name: 'TAG_tis_hhvm', defaultValue: '', description: 'tis-hhvm tag (e.g., v4.2.14) — Leave blank to skip')
+        string(name: 'TAG_services_api', defaultValue: '', description: 'services-api tag — Leave blank to skip')
+        string(name: 'TAG_tis_apache', defaultValue: '', description: 'tis-apache tag — Leave blank to skip')
+        string(name: 'TAG_platform_algo_container', defaultValue: '', description: 'platform-algo-container tag — Leave blank to skip')
+       
+        
         string(name: 'TAR_FILE_PATH', 
                defaultValue: '/home/ubuntu/tis/releases/v3/v3.91.0.0/tis-v3.91.0.0.tar.gz', 
                description: '(For FULL_TARBALL) Absolute path to the Docker tarball on the Release Machine')
@@ -39,15 +43,24 @@ pipeline {
                         error("❌ STOP: Tar File Path is required for FULL_TARBALL!")
                     }
 
-                    if (params.DEPLOY_METHOD == 'PULL_SPECIFIC_IMAGES' && params.IMAGE_TAGS.trim() == "") {
-                        error("❌ STOP: Image tags are required for PULL_SPECIFIC_IMAGES!")
+                    if (params.DEPLOY_METHOD == 'PULL_SPECIFIC_IMAGES') {
+                        def selectedImages = []
+                        
+                        if (params.TAG_tis_api.trim())                  selectedImages.add("tis-api:${params.TAG_tis_api.trim()}")
+                        if (params.TAG_tis_hhvm.trim())                 selectedImages.add("tis-hhvm:${params.TAG_tis_hhvm.trim()}")
+                        if (params.TAG_services_api.trim())             selectedImages.add("services-api:${params.TAG_services_api.trim()}")
+                        if (params.TAG_tis_apache.trim())               selectedImages.add("tis-apache:${params.TAG_tis_apache.trim()}")
+                        if (params.TAG_platform_algo_container.trim())  selectedImages.add("platform-algo-container:${params.TAG_platform_algo_container.trim()}")
+                        if (params.TAG_tis_app.trim())                  selectedImages.add("tis-app:${params.TAG_tis_app.trim()}")
+
+                        env.IMAGE_TAGS = selectedImages.join(' ')
+
+                        if (env.IMAGE_TAGS == "") {
+                            error("❌ STOP: At least one service tag must be specified!")
+                        }
                     }
 
-                    def baseEnv = "env/${params.Site}/base.env"
-                    env.P_HOST = sh(script: "grep -w '^PROJECT_HOST' ${baseEnv} | cut -d'=' -f2 | cut -d'#' -f1 | tr -d ' '", returnStdout: true).trim()
-                    env.PROJECT_USER = sh(script: "grep -w '^PROJECT_USER' ${baseEnv} | cut -d'=' -f2 | cut -d'#' -f1 | tr -d ' '", returnStdout: true).trim()
-                    env.TIS_ROOT = sh(script: "grep -w '^TIS_ROOT' ${baseEnv} | cut -d'=' -f2 | cut -d'#' -f1 | tr -d ' '", returnStdout: true).trim()
-                    env.SITE_CRED_ID = "ssh-${params.Site}"
+                
                 }
             }
         }
