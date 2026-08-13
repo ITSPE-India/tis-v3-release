@@ -2,7 +2,7 @@
 properties([
     parameters([
         choice(name: 'Site',
-               choices: ['--- SELECT SITE ---', 'dmshpl', 'tis-office', 'bfhl'],
+               choices: ['--- SELECT SITE ---', 'bfhl', 'dbwhpl', 'dhme', 'dmshpl', 'frhl', 'gaepl', 'jltl', 'jvtl', 'ketl', 'khepl', 'kmtl', 'ktipl', 'lrtl', 'mhpl', 'mktl', 'nktl', 'sipl', 'smtl', 'tis-office', 'wuptl'],
                description: 'Select the Target Site'),
 
         choice(name: 'DEPLOY_METHOD',
