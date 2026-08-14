@@ -93,7 +93,7 @@ spec:
       - name: fast-api-worker
         image: {{ .Values.services.fastApi.image }}
         imagePullPolicy: Always
-        command: ["/bin/sh", "-c", "env PYTHONPATH=/usr/local/lib/python3.12/site-packages celery -A fast_manager.scheduler.celery_worker worker --loglevel=info --queues=model_updation"]
+        command: ["/bin/sh", "-c", "env PYTHONPATH=/usr/local/lib/python3.12/site-packages celery -A fast_manager.scheduler.celery_worker worker --loglevel=error --queues=model_updation"]
         resources:
           requests:
             cpu: {{ .Values.services.fastApiWorker.resources.requests.cpu | default "" }}

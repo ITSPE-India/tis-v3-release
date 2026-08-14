@@ -128,7 +128,7 @@ storageClassName:
     static: nfs-static-sc
 common:
   mysql:
-    host: 192.168.75.108
+    host: 192.168.75.112
     user: root
     password: itspe
     port: 3306

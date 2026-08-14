@@ -178,24 +178,7 @@ spec:
           mountPath: /tis-sqlite-cache
           subPath: tis-sqlite-cache
 
-      volumes:
-      - name: itspe-logger-config
-        configMap:
-          name: itspe-logger-config
-      - name: tis-platform-config
-        configMap:
-          name: tis-platform-config
-      - name: {{ .Values.services.tisPlatform.name }}-logs
-        persistentVolumeClaim:
-          claimName: {{ .Values.services.tisPlatform.name }}-logs
-      - name: {{ .Values.services.tisPlatform.name }}-cache
-        persistentVolumeClaim:
-          claimName: {{ .Values.services.tisPlatform.name }}-cache
-      - name: uploads
-        persistentVolumeClaim:
-          claimName: uploads
-
-     #virtual met 
+      #itspe-home-met-adapters 
       - name: itspe-home-met-adapters
         image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
         imagePullPolicy: Always
@@ -243,7 +226,3 @@ spec:
       - name: uploads
         persistentVolumeClaim:
           claimName: uploads
-
-
-
-

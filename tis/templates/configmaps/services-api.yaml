@@ -11,3 +11,14 @@ data:
 {{ .Files.Get "configs/services-api/health-check.py" | indent 4 }}
   atcc.config.ini: |
 {{ tpl (.Files.Get "configs/services-api/atcc.config.ini") . | indent 4 }}
+ #vasd config map
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vasd-receiver-config
+data:
+  config.ini: |
+{{ tpl (.Files.Get "configs/services-api/vasd-receiver.config.ini") . | indent 4 }}
+
+

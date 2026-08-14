@@ -418,4 +418,5 @@ tcp:
   "9181": "rq-dashboard/rq-dashboard:9181"
   "9000": "portainer/portainer:9000"
   "8000": "default/fast-api:8000"
+  "1212": "default/vasd-receiver:1212"
 udp: {}

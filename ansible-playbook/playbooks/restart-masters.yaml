@@ -1,0 +1,11 @@
+---
+- name: Enable microk8s addons
+  hosts: masters
+  vars_files:
+    - ../group_vars/all.yml
+  gather_facts: false
+
+
+  tasks:
+    - name: Restart Microk8s
+      shell: "microk8s stop && microk8s start"

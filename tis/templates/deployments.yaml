@@ -292,6 +292,106 @@ spec:
         persistentVolumeClaim:
           claimName: uploads
 ---
+
+#itspe-home-vasd
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.serviceEndpoints.vasd.host }}
+spec:
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.vasd.host }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.serviceEndpoints.vasd.host }}
+      annotations:
+        checksum/services-api: {{ include (print $.Template.BasePath "/configmaps/services-api.yaml") . | sha256sum }}
+    spec:
+      initContainers:
+      - name: wait-for-{{ .Values.serviceEndpoints.vasd.host }}
+        image: busybox:latest
+        command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
+      containers:
+      - name: {{ .Values.serviceEndpoints.vasd.host }}
+        image: {{ .Values.registy }}/{{ .Values.services.servicesApi.image }}
+        imagePullPolicy: Always
+        command: ["/usr/local/bin/itspe-home-spd-receiver"]
+#        resources:
+#          requests:
+#            cpu: {{ .Values.services.servicesApi.resources.requests.cpu | default "" }}
+#            memory: {{ .Values.services.servicesApi.resources.requests.memory | default "" }}
+#          limits:
+#            memory: {{ .Values.services.servicesApi.resources.limits.memory | default "" }}
+
+        env:
+        - name: TZ
+          value: Asia/Kolkata
+        ports:
+        - containerPort: {{ .Values.serviceEndpoints.vasd.port }}
+        readinessProbe:
+          exec:
+            command:
+              - /bin/sh
+              - -c
+              - "curl -s -o /dev/null -w '%{http_code}' http://localhost:{{ .Values.serviceEndpoints.vasd.port }}/ | grep -E '^(200|404)$'"
+          initialDelaySeconds: 10
+          periodSeconds: 15
+          timeoutSeconds: 5
+          failureThreshold: 3
+          successThreshold: 1
+
+        livenessProbe:
+          exec:
+            command:
+              - /bin/sh
+              - -c
+              - "curl -s -o /dev/null -w '%{http_code}' http://localhost:{{ .Values.serviceEndpoints.vasd.port }}/ | grep -E '^(200|404)$'"
+          initialDelaySeconds: 10
+          periodSeconds: 15
+          timeoutSeconds: 5
+          failureThreshold: 3
+          successThreshold: 1
+
+          failureThreshold: 3
+          timeoutSeconds: 10
+
+        volumeMounts:
+        - name: itspe-logger-config
+          mountPath: /usr/local/lib/python3.12/site-packages/itspelogger/config
+
+        - name: services-api-config
+          mountPath:  /itspe-configs/adapters/config.ini
+          subPath: config.ini
+        - name: services-api-config
+          mountPath: /itspe-configs/adapters/gps_events_mapping.json
+          subPath: gps_events_mapping.json
+
+        - name: {{ .Values.serviceEndpoints.vasd.host }}-logs
+          mountPath: /itspe-logs
+        - name: uploads
+          mountPath: /uploads
+          subPath: uploads
+
+        - name: services-api-config
+          mountPath: /opt/health-check.py
+          subPath: health-check.py
+      volumes:
+      - name: itspe-logger-config
+        configMap:
+          name: itspe-logger-config
+      - name: services-api-config
+        configMap:
+          name: vasd-receiver-config
+      - name: {{ .Values.serviceEndpoints.vasd.host }}-logs
+        persistentVolumeClaim:
+          claimName: {{ .Values.serviceEndpoints.vasd.host }}-logs
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: uploads
+---
+
 #tis-web
 apiVersion: apps/v1
 kind: StatefulSet

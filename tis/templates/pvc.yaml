@@ -58,6 +58,22 @@ spec:
       storage: {{ .Values.services.servicesApi.logPvcSize }}
   storageClassName: {{ .Values.storageClassName.dynamic | quote }}
 ---
+#vasd
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.serviceEndpoints.vasd.host }}-logs
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
+
 #tis-platform
 apiVersion: v1
 kind: PersistentVolumeClaim

@@ -40,6 +40,21 @@ spec:
     port: {{ .Values.serviceEndpoints.servicesApi.grpcPort }}
     targetPort:  {{ .Values.serviceEndpoints.servicesApi.grpcPort }}
 ---
+#vasd
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.vasd.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.vasd.host }}
+  ports:
+  - name: api
+    protocol: TCP
+    port: {{ .Values.serviceEndpoints.vasd.port }}
+    targetPort:  {{ .Values.serviceEndpoints.vasd.port }}
+---
+
 #tis-web
 apiVersion: v1
 kind: Service
