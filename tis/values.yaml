@@ -1,7 +1,5 @@
 stackEnabled:
   policing: true # enables tile-server,
-
-
 serviceEndpoints:
   tisApi:
     apiHost: tis-api
@@ -14,7 +12,6 @@ serviceEndpoints:
   servicesApi:
     host: services-api-grpc
     grpcPort: 50055
-
   #itspe-home-detector-receiver(ATCC)
   atcc:
     host: atcc-detector-receiver
@@ -27,11 +24,9 @@ serviceEndpoints:
   vids:
     host: vids-receiver
     port: 9890
-
   servicesApiGo:
     host: services-api-go
     grpcPort: 50556
-
   vms:
     host: vms
     port: 8000
@@ -41,11 +36,10 @@ serviceEndpoints:
     port: 65432
   tileServer:
     host: tile-server
-    port: 80    
+    port: 80
   osrm:
     host: osrm
     port: 5000
-
 registy: 717735340984.dkr.ecr.ap-south-1.amazonaws.com
 services:
   tisApiGrpc:
@@ -55,8 +49,8 @@ services:
     logPvcSize: 3Gi
     resources:
       requests:
-        cpu: 
-        memory: "" 
+        cpu:
+        memory: ""
       limits:
         cpu:
         memory: ""
@@ -66,19 +60,17 @@ services:
         grpcWorkers: 32 #default 32
         deploymentType: prod #default dev
         viewDocs: 1 #default 1
-
   tisApiWeb:
     minReplicas: 3
     maxReplicas: 4
     logPvcSize: 3Gi
     resources:
       requests:
-        cpu: 
-        memory: "1000Mi" 
+        cpu:
+        memory: "1000Mi"
       limits:
         cpu:
         memory: ""
-
   servicesApi:
     image: services-api:v3.89.3
     minReplicas: 4
@@ -89,14 +81,13 @@ services:
         cpu: 0.5
         memory: ""
       limits:
-        cpu: "" 
+        cpu: ""
         memory: ""
     config:
       serverConf:
         grpcWorkers: 32 #default 32
         atis: off #default off
         deploymentType: prod #default dev
-
   servicesApiGo:
     image: service-api-golang:v3.89
     minReplicas: 4
@@ -106,29 +97,25 @@ services:
         cpu: 0.5
         memory: ""
       limits:
-        cpu: "" 
+        cpu: ""
         memory: ""
-
   tisPlatform:
     name: tis-platform
     image: platform-algo-container:v4.1.2
     logPvcSize: 5Gi
-
   ruleEngine:
     name: rule-engine
     image: rule-engine:v3.87.0
     logPvcSize: 3Gi
-
   tisWeb:
-    image: tis-hhvm:v4.2.13
+    image: tis-hhvm:v4.2.17
     logPvcSize: 2Gi
     config:
       WebGlobalConfig:
         v2Url: "https://192.168.1.6"
         tisServerIp: "192.168.1.6" #better give ip or domain that access through gui
         tisServerPort: 80
-
-# services api recivers (atcc,vids,vasd)
+        # services api recivers (atcc,vids,vasd)
   atcc:
     minReplicas: 2
     maxReplicas: 4
@@ -137,7 +124,7 @@ services:
         cpu: 0.5
         memory: ""
       limits:
-        cpu: "" 
+        cpu: ""
         memory: ""
   vids:
     minReplicas: 2
@@ -147,7 +134,7 @@ services:
         cpu: 0.5
         memory: ""
       limits:
-        cpu: "" 
+        cpu: ""
         memory: ""
   vasd:
     minReplicas: 2
@@ -157,10 +144,9 @@ services:
         cpu: 0.5
         memory: ""
       limits:
-        cpu: "" 
+        cpu: ""
         memory: ""
-
-#vms
+        #vms
   vms:
     image: vms
     minReplicas: 2
@@ -172,49 +158,41 @@ services:
       limits:
         cpu: ""
         memory: ""
-
   # Policing Services
   tisGpslistener:
     image: tis-gps-listener:v3.86.0
     logPvcSize: 5Gi
-
 ################
 # COMMON CONFIG#
 ################
 storageClassName:
-    dynamic: nfs-dynamic-sc
-    static: nfs-static-sc
+  dynamic: nfs-dynamic-sc
+  static: nfs-static-sc
 common:
   mysql:
     host: 192.168.1.7
     user: root
     password: itspe
     port: 3306
-
   # user normal redis or redis cluster      
   redis:
     host: 192.168.1.6
     port: 6379
     username:
     password:
-    is_cluster: 0  # 1 true 0 false
-
+    is_cluster: 0 # 1 true 0 false
   celeryRedis:
     host: 192.168.1.6
     port: 6379
     username:
     password:
-
   mqtt:
     host: 192.168.1.6
     port: 1883 #default 1883 
     wsPort: 8083 #default 8083
     wssPort: 8084 #default 8084
-
   rqlite:
     host: rqlite.rqlite.svc.cluster.local
     port: 4001
-
-
   authLicence: ccT0F804bU8093N3900I5ff4Sfe49Ob58aS3b
   authClient: LSCL
