@@ -8,7 +8,7 @@ nfs_dynamic_path: "/mnt/office-true-nas-data/dynamic-data"
 nfs_static_path: "/mnt/office-true-nas-data/static-data"
 
 #docker registry
-private_registry_ip: "103.110.127.42"
+private_registry_ip: "38.109.10.122"
 private_registry_port: "5000"
 
 metallb_pool:

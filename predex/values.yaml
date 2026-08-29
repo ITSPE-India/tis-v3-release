@@ -40,7 +40,7 @@ serviceEndpoints:
 
 services:
   predexApi:
-    image: 103.110.127.42:5000/sumo-api:v2.89.2
+    image: 38.109.10.122:5000/sumo-api:v2.89.2
     minReplicas: 1
     maxReplicas: 1
     logPvcSize: 2Gi

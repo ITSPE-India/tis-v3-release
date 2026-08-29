@@ -294,7 +294,7 @@ alloy:
 
         loki.write "default" {
           endpoint {
-            url = "http://103.110.127.53:3100/loki/api/v1/push"
+            url = "http://38.109.10.127:3100/loki/api/v1/push"
           }
         }
 
