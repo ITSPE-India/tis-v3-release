@@ -163,3 +163,30 @@ spec:
     requests:
       storage: {{ .Values.services.tisApiRQ.logPvcSize }}
   storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
+#tis-gps-listener
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.serviceEndpoints.gpsListener.host }}-logs
+  annotations:
+    "helm.sh/resource-policy": "keep"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.services.tisGpsListener.logPvcSize }}
+  storageClassName: {{ .Values.storageClassName.dynamic | quote }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.services.martin.pvcName }}
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: {{ .Values.storageClassName.dynamic }}
+  resources:
+    requests:
+      storage: {{ .Values.services.martin.pvcSize }}

@@ -25,13 +25,20 @@ serviceEndpoints:
   osrm:
     host: osrm
     port: 5000 
-
+  gpsListener:
+    host: gps-listner
+    port: 65432
+  martin:
+      host: martin-tileserver
+      port: 3000
+      nodePort: 30300
 
 
 registy: 38.109.10.122:5000
 services:
   tisApiGrpc:
-    image: tis-api:v4.2.17
+    image: tis-api:v3.95.0
+#    image: tis-api:bilaspur
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
@@ -63,7 +70,8 @@ services:
 
 
   servicesApi:
-    image: services-api:v4.2.16
+    image: services-api:v3.95.0
+#    image: services-api:svpsand
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
@@ -82,21 +90,25 @@ services:
 
   tisPlatform:
     name: tis-platform
-    image: platform-algo-container:v4.2.14
+    image: platform-algo-container:v3.95.0
+#    image: platform-algo-container:svpsand
     logPvcSize: 5Gi
 
   tisWeb:
-    image: tis-hhvm:v4.2.21
+#    image: tis-hhvm:3.95.0
+    image: tis-hhvm:v3.95.0
     logPvcSize: 2Gi
     config:
       WebGlobalConfig:
         v2Url: ""
         tisServerIp: "192.168.75.200" #better give ip or domain that access through gui
         tisServerPort: 80
+        osrmApiIp: "192.168.75.200"
+        osrmApiPort: 5000
 
   vasd:
-    minReplicas: 1
-    maxReplicas: 2
+    minReplicas: 0
+    maxReplicas: 0
     resources:
       requests:
         cpu: 0.5
@@ -104,7 +116,44 @@ services:
       limits:
         cpu: ""
         memory: ""
+  tisGpsListener:
+    image: tis-gps-listener:v2.111.0
+    replicas: 1
+    logPvcSize: 2Gi
+    etaEnabled: false
+    etaHost: algo-algorithms-pt
+    etaPort: 50053
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "256Mi"
+      limits:
+        memory: "512Mi"
+  osrm:
+    image: osrm-backend:latest
+    replicas: 1
+    mapFile: /data/western-zone-261201.osrm
+    resources:
+      requests:
+        cpu: "500m"
+        memory: "2Gi"
+      limits:
+        memory: "4Gi"
 
+
+  martin:
+      image: ghcr.io/maplibre/martin:v0.15.0
+      replicas: 0
+      pvcName: martin-data
+      pvcSize: 10Gi
+      mbtilesFile: /files/india.mbtiles
+      fontDir: /files/opensans
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "512Mi"
+        limits:
+          memory: "2Gi"
 
 #####################
 ##    RQ Config    ##
@@ -131,7 +180,11 @@ common:
     host: 192.168.75.112
     user: root
     password: itspe
-    port: 3306
+#    port: 3306
+#    port: 3307   #anand-mysql
+#    port: 3308 #dhme
+    port: 3309   #bilaspur-mysql
+
 
   # user normal redis or redis cluster      
   redis:

@@ -68,3 +68,82 @@ spec:
     protocol: TCP
     port: {{ .Values.serviceEndpoints.tisWeb.port }}
     targetPort:  {{ .Values.serviceEndpoints.tisWeb.port }}
+---
+#gps-listner
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.gpsListener.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.gpsListener.host }}
+  type: ClusterIP
+  ports:
+    - name: tcp-gps
+      protocol: TCP
+      port: {{ .Values.serviceEndpoints.gpsListener.port }}
+      targetPort: {{ .Values.serviceEndpoints.gpsListener.port }}
+---
+#osrm
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.osrm.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.osrm.host }}
+  type: ClusterIP
+  ports:
+    - name: http
+      protocol: TCP
+      port: {{ .Values.serviceEndpoints.osrm.port }}
+      targetPort: {{ .Values.serviceEndpoints.osrm.port }}
+
+---
+#martin
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.serviceEndpoints.martin.host }}
+spec:
+  selector:
+    app: {{ .Values.serviceEndpoints.martin.host }}
+  type: NodePort
+  ports:
+    - name: http
+      protocol: TCP
+      port: {{ .Values.serviceEndpoints.martin.port }}
+      targetPort: {{ .Values.serviceEndpoints.martin.port }}
+      nodePort: {{ .Values.serviceEndpoints.martin.nodePort }}
+---
+# tis-platform tm77 AIS140 GPS adapter (mTIS / SVP gps)
+apiVersion: v1
+kind: Service
+metadata:
+  name: tis-platform-gps
+spec:
+  selector:
+    app: {{ .Values.services.tisPlatform.name }}
+  type: ClusterIP
+  ports:
+    - name: gps
+      protocol: TCP
+      port: 65432
+      targetPort: 65432
+---
+#junction-proxy
+apiVersion: v1
+kind: Service
+metadata:
+  name: junction-proxy
+spec:
+  selector:
+    app: junction-proxy
+  type: ClusterIP
+  ports:
+    {{- range $i, $p := list 5101 5102 5103 5104 5105 }}
+    - name: j00{{ add $i 1 }}
+      protocol: TCP
+      port: {{ $p }}
+      targetPort: {{ $p }}
+    {{- end }}

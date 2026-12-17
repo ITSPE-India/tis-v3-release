@@ -625,3 +625,228 @@ spec:
         persistentVolumeClaim:
           claimName: uploads
 
+---
+#tis-gps-listener
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.serviceEndpoints.gpsListener.host }}
+spec:
+  replicas: {{ .Values.services.tisGpsListener.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.gpsListener.host }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.serviceEndpoints.gpsListener.host }}
+      annotations:
+        checksum/tis-gps-listener: {{ include (print $.Template.BasePath "/configmaps/tis-gps-listener.yaml") . | sha256sum }}
+    spec:
+      containers:
+        - name: {{ .Values.serviceEndpoints.gpsListener.host }}
+          image: {{ .Values.registy }}/{{ .Values.services.tisGpsListener.image }}
+          imagePullPolicy: Always
+          resources:
+            requests:
+              cpu: {{ .Values.services.tisGpsListener.resources.requests.cpu | quote }}
+              memory: {{ .Values.services.tisGpsListener.resources.requests.memory | quote }}
+            limits:
+              memory: {{ .Values.services.tisGpsListener.resources.limits.memory | quote }}
+          env:
+            - name: TZ
+              value: Asia/Kolkata
+          ports:
+            - name: tcp-gps
+              containerPort: {{ .Values.serviceEndpoints.gpsListener.port }}
+              protocol: TCP
+          volumeMounts:
+            - name: tis-gps-listener-config
+              mountPath: /app/config.ini
+              subPath: config.ini
+            - name: {{ .Values.serviceEndpoints.gpsListener.host }}-logs
+              mountPath: /app/logs
+      volumes:
+        - name: tis-gps-listener-config
+          configMap:
+            name: tis-gps-listener-config
+        - name: {{ .Values.serviceEndpoints.gpsListener.host }}-logs
+          persistentVolumeClaim:
+            claimName: {{ .Values.serviceEndpoints.gpsListener.host }}-logs
+---
+#osrm-backend
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.serviceEndpoints.osrm.host }}
+spec:
+  replicas: {{ .Values.services.osrm.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.osrm.host }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.serviceEndpoints.osrm.host }}
+    spec:
+      containers:
+        - name: {{ .Values.serviceEndpoints.osrm.host }}
+          image: {{ .Values.registy }}/{{ .Values.services.osrm.image }}
+          imagePullPolicy: Always
+          command: ["osrm-routed"]
+          args: ["--algorithm", "mld", {{ .Values.services.osrm.mapFile | quote }}]
+          resources:
+            requests:
+              cpu: {{ .Values.services.osrm.resources.requests.cpu | quote }}
+              memory: {{ .Values.services.osrm.resources.requests.memory | quote }}
+            limits:
+              memory: {{ .Values.services.osrm.resources.limits.memory | quote }}
+          env:
+            - name: TZ
+              value: Asia/Kolkata
+          ports:
+            - name: http
+              containerPort: {{ .Values.serviceEndpoints.osrm.port }}
+              protocol: TCP
+          readinessProbe:
+            tcpSocket:
+              port: {{ .Values.serviceEndpoints.osrm.port }}
+            initialDelaySeconds: 15
+            periodSeconds: 15
+          livenessProbe:
+            tcpSocket:
+              port: {{ .Values.serviceEndpoints.osrm.port }}
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          volumeMounts:
+            - name: osrm-data
+              mountPath: /data
+              subPath: uploads/osrm-data
+              readOnly: true
+      volumes:
+        - name: osrm-data
+          persistentVolumeClaim:
+            claimName: uploads
+---
+#martin-tileserver
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.serviceEndpoints.martin.host }}
+spec:
+  replicas: {{ .Values.services.martin.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.serviceEndpoints.martin.host }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.serviceEndpoints.martin.host }}
+    spec:
+      containers:
+        - name: {{ .Values.serviceEndpoints.martin.host }}
+          image: {{ .Values.services.martin.image }}
+          args:
+            - {{ .Values.services.martin.mbtilesFile | quote }}
+            - "--webui"
+            - "enable-for-all"
+            - "--font"
+            - {{ .Values.services.martin.fontDir | quote }}
+          resources:
+            requests:
+              cpu: {{ .Values.services.martin.resources.requests.cpu | quote }}
+              memory: {{ .Values.services.martin.resources.requests.memory | quote }}
+            limits:
+              memory: {{ .Values.services.martin.resources.limits.memory | quote }}
+          env:
+            - name: TZ
+              value: Asia/Kolkata
+          ports:
+            - name: http
+              containerPort: {{ .Values.serviceEndpoints.martin.port }}
+              protocol: TCP
+          readinessProbe:
+            tcpSocket:
+              port: {{ .Values.serviceEndpoints.martin.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          livenessProbe:
+            tcpSocket:
+              port: {{ .Values.serviceEndpoints.martin.port }}
+            initialDelaySeconds: 20
+            periodSeconds: 30
+          volumeMounts:
+            - name: martin-data
+              mountPath: /files
+      volumes:
+        - name: martin-data
+          persistentVolumeClaim:
+            claimName: {{ .Values.services.martin.pvcName }}
+---
+#junction-proxy: tcp proxy to the junction OTU srm-readers (SVP SRM/SSM), port 51xx = junction J0xx
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: junction-proxy-config
+data:
+  nginx.conf: |
+    user  nginx;
+    worker_processes  auto;
+    error_log  /dev/stderr warn;
+    pid        /var/run/nginx.pid;
+    events { worker_connections 1024; }
+    stream {
+        log_format stream_log '$remote_addr [$time_local] $protocol $status '
+                              '$bytes_sent $bytes_received $upstream_addr';
+        access_log /dev/stdout stream_log;
+        # J001 Town hall Circle
+        server { listen 5101; proxy_pass 192.168.75.214:5054; proxy_connect_timeout 5s; proxy_timeout 1h; }
+        # J002 Bhaikaka Circle
+        server { listen 5102; proxy_pass 192.168.75.215:5054; proxy_connect_timeout 5s; proxy_timeout 1h; }
+        # J003 APC Circle
+        server { listen 5103; proxy_pass 192.168.75.216:5054; proxy_connect_timeout 5s; proxy_timeout 1h; }
+        # J004 Atal Circle
+        server { listen 5104; proxy_pass 192.168.75.217:5054; proxy_connect_timeout 5s; proxy_timeout 1h; }
+        # J005 Elecon Circle
+        server { listen 5105; proxy_pass 192.168.75.219:5054; proxy_connect_timeout 5s; proxy_timeout 1h; }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: junction-proxy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: junction-proxy
+  template:
+    metadata:
+      labels:
+        app: junction-proxy
+      annotations:
+        checksum/config: {{ "junction-proxy-v1" | sha256sum }}
+    spec:
+      containers:
+        - name: junction-proxy
+          image: nginx:stable-alpine
+          ports:
+            {{- range $p := list 5101 5102 5103 5104 5105 }}
+            - containerPort: {{ $p }}
+              protocol: TCP
+            {{- end }}
+          volumeMounts:
+            - name: junction-proxy-config
+              mountPath: /etc/nginx/nginx.conf
+              subPath: nginx.conf
+          resources:
+            limits:
+              memory: 500Mi
+          livenessProbe:
+            tcpSocket:
+              port: 5101
+            periodSeconds: 30
+      volumes:
+        - name: junction-proxy-config
+          configMap:
+            name: junction-proxy-config

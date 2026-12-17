@@ -11,3 +11,5 @@ data:
 {{ .Files.Get "configs/tis-platform/token.json" | indent 4 }}
   datawarehouse_bigquery_token.json: |
 {{ .Files.Get "configs/tis-platform/datawarehouse_bigquery_token.json" | indent 4 }}
+  gps_events_mapping.json: |
+{{ .Files.Get "configs/tis-platform/gps_events_mapping.json" | indent 4 }}
