@@ -115,7 +115,7 @@ common:
     user: root
     password: itspe
     port: 3306
-
+#    port: 3307
   # user normal redis or redis cluster      
   redis:
     host: redis-master.redis.svc.cluster.local

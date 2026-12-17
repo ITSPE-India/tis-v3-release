@@ -4,7 +4,7 @@ common:
     user: root
     password: itspe
     port: 3306
-
+#    port: 3307
   # user normal redis or redis cluster      
   redis:
     host: redis-master.redis.svc.cluster.local
@@ -44,7 +44,7 @@ serviceEndpoints:
 services:
   fastApi:
     #image: 103.110.127.42:5000/itspe-fast:lucknow
-    image:   38.109.10.122:5000/itspe-fast:v2.105.6
+    image:   38.109.10.122:5000/itspe-fast:v3.95.0
     minReplicas: 1
     maxReplicas: 1
     logPvcSize: 2Gi

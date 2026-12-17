@@ -308,9 +308,9 @@ master:
     requests:
       cpu: 2
       memory: 2000Mi
-        #  limits:
-        #cpu:
-        #memory:
+   # limits:
+   #   cpu: 4
+   #   memory: 10000Mi
   ## Configure Pods Security Context
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-pod
   ## @param master.podSecurityContext.enabled Enabled Redis&reg; master pods' Security Context

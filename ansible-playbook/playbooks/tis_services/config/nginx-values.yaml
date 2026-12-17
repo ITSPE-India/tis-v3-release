@@ -30,6 +30,7 @@ controller:
     proxy-connect-timeout: "300"
     proxy-read-timeout: "300"
     proxy-send-timeout: "300"
+    proxy-body-size: "500m"
   configAnnotations: {}
   proxySetHeaders: {}
   addHeaders: {}
