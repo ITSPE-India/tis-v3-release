@@ -1,0 +1,37 @@
+# ==========================================
+# FRONTEND ENVIRONMENT VARIABLES
+# ==========================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-frontend-env
+data:
+  {{- range $key, $val := .Values.frontend.env }}
+  {{ $key }}: {{ $val | quote }}
+  {{- end }}
+
+---
+# ==========================================
+# API ENVIRONMENT VARIABLES
+# ==========================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-api-env
+data:
+  {{- range $key, $val := .Values.api.env }}
+  {{ $key }}: {{ $val | quote }}
+  {{- end }}
+
+---
+# ==========================================
+# TRACKER ENVIRONMENT VARIABLES
+# ==========================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-tracker-env
+data:
+  {{- range $key, $val := .Values.tracker.env }}
+  {{ $key }}: {{ $val | quote }}
+  {{- end }}

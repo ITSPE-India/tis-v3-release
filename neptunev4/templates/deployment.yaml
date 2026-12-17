@@ -1,0 +1,139 @@
+# ==========================================
+# FRONTEND
+# ==========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: "{{ .Values.frontend.image.registry }}/{{ .Values.frontend.image.repository }}:{{ .Values.frontend.image.tag }}"
+#          imagePullPolicy: Always
+          ports:
+            - containerPort: {{ .Values.frontend.service.targetPort }}
+          envFrom:
+            - configMapRef:
+                name: {{ .Release.Name }}-frontend-env
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-frontend
+spec:
+  type: {{ .Values.frontend.service.type }}
+  ports:
+    - port: {{ .Values.frontend.service.port }}
+      targetPort: {{ .Values.frontend.service.targetPort }}
+      {{- if .Values.frontend.service.nodePort }}
+      nodePort: {{ .Values.frontend.service.nodePort }}
+      {{- end }}
+  selector:
+    app: frontend
+
+---
+# ==========================================
+# API (BACKEND)
+# ==========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+        - name: api
+          image: "{{ .Values.api.image.registry }}/{{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}"
+          ports:
+            - containerPort: {{ .Values.api.service.targetPort }}
+          envFrom:
+            - configMapRef:
+                name: {{ .Release.Name }}-api-env
+            - secretRef:
+                name: {{ .Release.Name }}-api-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-api
+spec:
+  type: {{ .Values.api.service.type }}
+  ports:
+    - port: {{ .Values.api.service.port }}
+      targetPort: {{ .Values.api.service.targetPort }}
+      {{- if .Values.api.service.nodePort }}
+      nodePort: {{ .Values.api.service.nodePort }}
+      {{- end }}
+  selector:
+    app: api
+
+---
+# ==========================================
+# TRACKER
+# ==========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-tracker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tracker
+  template:
+    metadata:
+      labels:
+        app: tracker
+    spec:
+      containers:
+        - name: tracker
+          image: "{{ .Values.tracker.image.registry }}/{{ .Values.tracker.image.repository }}:{{ .Values.tracker.image.tag }}"
+          args:
+            - "-ais140Addr=:65433"
+            - "-ruptelaAddr=:65434"
+            - "-dburl=$(TRACKER_DB_URL)"
+          ports:
+            - containerPort: {{ .Values.tracker.service.portAis }}
+            - containerPort: {{ .Values.tracker.service.portRuptela }}
+          envFrom:
+            - secretRef:
+                name: {{ .Release.Name }}-tracker-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-tracker
+spec:
+  type: {{ .Values.tracker.service.type }}
+  ports:
+    - name: ais140
+      port: {{ .Values.tracker.service.portAis }}
+      targetPort: {{ .Values.tracker.service.portAis }}
+      {{- if .Values.tracker.service.nodePortAis }}
+      nodePort: {{ .Values.tracker.service.nodePortAis }}
+      {{- end }}
+    - name: ruptela
+      port: {{ .Values.tracker.service.portRuptela }}
+      targetPort: {{ .Values.tracker.service.portRuptela }}
+      {{- if .Values.tracker.service.nodePortRuptela }}
+      nodePort: {{ .Values.tracker.service.nodePortRuptela }}
+      {{- end }}
+  selector:
+    app: tracker

@@ -1,0 +1,47 @@
+frontend:
+  image:
+    registry: "38.109.10.122:5000"
+    repository: "neptunev4-frontend"
+    tag: "v1.0.1"
+  service:
+    type: NodePort
+    port: 80
+    targetPort: 80
+    nodePort: 30080
+  env:
+    VITE_API_BASE_URL: "http://192.168.75.90:8000"
+    VITE_CLIENT_NAME: "KSRTC TVM"
+    VITE_APP_TITLE: "Neptune"
+    VITE_DEFAULT_LATITUDE: "8.524577"
+    VITE_DEFAULT_LONGITUDE: "76.937777"
+    VITE_MAP_TILES_URL: "http://192.168.75.90:3000/india"
+    VITE_MAP_GLYPHS_URL: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf"
+    VITE_MAP_SPRITE_URL: "https://tiles.openfreemap.org/sprites/ofm_f384/ofm"
+
+api:
+  image:
+    registry: "38.109.10.122:5000"
+    repository: "neptunev4-api"
+    tag: "v1.0.0"
+  service:
+    type: NodePort
+    port: 8000
+    targetPort: 8000
+    nodePort: 30000 # Exposes API on 192.168.75.90:30000
+  env:
+    EMAIL_HOST: "smtp.gmail.com"
+    EMAIL_PORT: "587"
+    FRONTEND_URL: "http://release.itspe.co.in"
+    EMAIL_USER: "info@itspe.co.in"
+
+tracker:
+  image:
+    registry: "38.109.10.122:5000"
+    repository: "neptunev4-tracker"
+    tag: "v1.0.0"
+  service:
+    type: NodePort
+    portAis: 65433
+    portRuptela: 65434
+    nodePortAis: 31433
+    nodePortRuptela: 31434
