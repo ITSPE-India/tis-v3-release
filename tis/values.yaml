@@ -37,8 +37,9 @@ serviceEndpoints:
 registy: 38.109.10.122:5000
 services:
   tisApiGrpc:
-    image: tis-api:v3.95.0
+#    image: tis-api:v3.95.0
 #    image: tis-api:bilaspur
+    image: tis-api:sand
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
@@ -70,8 +71,8 @@ services:
 
 
   servicesApi:
-    image: services-api:v3.95.0
-#    image: services-api:svpsand
+#    image: services-api:v3.95.0
+    image: services-api:sand
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
@@ -90,13 +91,13 @@ services:
 
   tisPlatform:
     name: tis-platform
-    image: platform-algo-container:v3.95.0
-#    image: platform-algo-container:svpsand
+#    image: platform-algo-container:v3.95.0
+    image: platform-algo-container:sand
     logPvcSize: 5Gi
 
   tisWeb:
-#    image: tis-hhvm:3.95.0
-    image: tis-hhvm:v3.95.0
+    image: tis-hhvm:v3.95.1
+#    image: tis-hhvm:sand
     logPvcSize: 2Gi
     config:
       WebGlobalConfig:
@@ -142,8 +143,9 @@ services:
 
 
   martin:
-      image: ghcr.io/maplibre/martin:v0.15.0
-      replicas: 0
+#      image: ghcr.io/maplibre/martin:v0.15.0
+      image: maplibre/martin:latest
+      replicas: 1
       pvcName: martin-data
       pvcSize: 10Gi
       mbtilesFile: /files/india.mbtiles
@@ -182,8 +184,8 @@ common:
     password: itspe
 #    port: 3306
 #    port: 3307   #anand-mysql
-#    port: 3308 #dhme
-    port: 3309   #bilaspur-mysql
+    port: 3308 #dhme
+#    port: 3309   #bilaspur-mysql
 
 
   # user normal redis or redis cluster      

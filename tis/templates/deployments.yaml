@@ -748,9 +748,9 @@ spec:
           image: {{ .Values.services.martin.image }}
           args:
             - {{ .Values.services.martin.mbtilesFile | quote }}
-            - "--webui"
-            - "enable-for-all"
-            - "--font"
+ #           - "--webui"
+ #           - "enable-for-all"
+ #           - "--font"
             - {{ .Values.services.martin.fontDir | quote }}
           resources:
             requests:

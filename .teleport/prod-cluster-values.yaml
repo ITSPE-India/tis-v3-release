@@ -1,0 +1,7 @@
+roles: kube,app,discovery
+authToken: 77fdcb074e73dda27465d86444d304b6
+proxyAddr: 38.109.10.122:3080
+kubeClusterName: sand-office
+labels:
+    teleport.internal/resource-id: 605ed216-0e76-4a4b-8f29-de96b00e3262
+    project-type: sand-office-k8s
