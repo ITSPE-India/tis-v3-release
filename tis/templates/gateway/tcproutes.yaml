@@ -34,6 +34,39 @@ spec:
           namespace: {{ $emqx.namespace }}
           port: {{ $r.port }}
 {{- end }}
+
+{{- if $web.legacyPorts.osrm }}
+---
+# Legacy port 5000 -> osrm (TCP passthrough)
+apiVersion: gateway.networking.k8s.io/v1
+kind: TCPRoute
+metadata:
+  name: osrm-legacy
+spec:
+  parentRefs:
+    - name: {{ $web.name }}
+      sectionName: legacy-osrm
+  rules:
+    - backendRefs:
+        - name: osrm
+          port: {{ $web.legacyPorts.osrm }}
+{{- end }}
+{{- if $web.legacyPorts.gps }}
+---
+# Legacy port 65432 -> tis-platform-gps (TCP passthrough)
+apiVersion: gateway.networking.k8s.io/v1
+kind: TCPRoute
+metadata:
+  name: tis-platform-gps-legacy
+spec:
+  parentRefs:
+    - name: {{ $web.name }}
+      sectionName: legacy-gps
+  rules:
+    - backendRefs:
+        - name: tis-platform-gps
+          port: {{ $web.legacyPorts.gps }}
+{{- end }}
 {{- if and $dev.enabled $dev.allowedCIDRs }}
 ---
 # Only the listed device networks may connect to the device gateway

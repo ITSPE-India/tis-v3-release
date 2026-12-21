@@ -69,7 +69,7 @@ spec:
         kinds:
           - kind: GRPCRoute
     {{- end }}
-    {{- range $key, $section := dict "mqtt" "legacy-mqtt" "mqttTls" "legacy-mqtt-tls" "mqttWs" "legacy-mqtt-ws" "mqttWss" "legacy-mqtt-wss" }}
+    {{- range $key, $section := dict "mqtt" "legacy-mqtt" "mqttTls" "legacy-mqtt-tls" "mqttWs" "legacy-mqtt-ws" "mqttWss" "legacy-mqtt-wss" "osrm" "legacy-osrm" "gps" "legacy-gps" }}
     {{- with index $ports $key }}
     - name: {{ $section }}
       protocol: TCP

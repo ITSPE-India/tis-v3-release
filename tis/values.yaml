@@ -276,6 +276,8 @@ gateway:
       mqttTls: 8883          # -> emqx (TCP passthrough, TLS by EMQX)
       mqttWs: 8083           # -> emqx WebSocket (TCP passthrough)
       mqttWss: 8084          # -> emqx secure WebSocket (TCP passthrough)
+      osrm: 5000             # -> osrm (TCP passthrough)
+      gps: 65432             # -> tis-platform-gps (TCP passthrough)
       # Not carried over on purpose: 6379 Redis (never expose), 8080 ArgoCD,
       # 9000 Portainer, 9181 rq-dashboard (use Teleport app access instead).
     # Envoy's default request timeout is 15s; these override it per route. "0s" disables.

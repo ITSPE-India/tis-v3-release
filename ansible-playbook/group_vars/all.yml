@@ -23,7 +23,9 @@ cert_manager_version: "v1.21.1"
 # Extra MetalLB IPs for the Envoy gateways (parallel-run test IP, device gateway IP).
 # Must match gateway.web.ip / gateway.device.ip in tis/values.yaml.
 # 192.168.75.200 is already in the default pool and moves to Envoy at cutover: don't list it here.
-gateway_pool_ips: []
+#gateway_pool_ips: []
+gateway_pool_ips:
+  - "192.168.75.189"
 # Proxmox host of each k8s node (from terraform state), set as topology.kubernetes.io/zone
 # so gateway replicas are spread across both Proxmox hosts.
 node_zones:
