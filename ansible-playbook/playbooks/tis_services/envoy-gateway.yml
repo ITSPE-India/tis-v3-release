@@ -1,0 +1,112 @@
+---
+# Envoy Gateway: Gateway API implementation that replaces ingress-nginx.
+# Run this BEFORE setting gateway.enabled: true in tis/values.yaml.
+#
+# Upgrades: Helm does not upgrade CRDs. Before moving envoy_gateway_version to a new
+# minor, upgrade the Gateway API + Envoy Gateway CRDs first as the Envoy Gateway
+# upgrade notes describe, then re-run this playbook.
+- name: Install Envoy Gateway using Helm
+  hosts: localhost
+  become: yes
+  vars_files:
+    - ../../group_vars/all.yml
+
+  vars:
+    kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default('/root/.kube/config', true) }}"
+
+  tasks:
+
+    - name: Label nodes with their Proxmox host as topology zone
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: patched
+        api_version: v1
+        kind: Node
+        name: "{{ item.key }}"
+        definition:
+          metadata:
+            labels:
+              topology.kubernetes.io/zone: "{{ item.value }}"
+      loop: "{{ node_zones | dict2items }}"
+
+    - name: Install or upgrade Envoy Gateway (chart also installs the Gateway API CRDs)
+      kubernetes.core.helm:
+        name: eg
+        chart_ref: oci://docker.io/envoyproxy/gateway-helm
+        chart_version: "{{ envoy_gateway_version }}"
+        release_namespace: envoy-gateway-system
+        create_namespace: true
+        state: present
+        kubeconfig: "{{ kubeconfig_path }}"
+        values_files:
+          - "{{ playbook_dir }}/config/envoy-gateway-values.yaml"
+        wait: true
+
+    - name: Create GatewayClass "eg"
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        definition:
+          apiVersion: gateway.networking.k8s.io/v1
+          kind: GatewayClass
+          metadata:
+            name: eg
+          spec:
+            controllerName: gateway.envoyproxy.io/gatewayclass-controller
+
+    - name: Wait for GatewayClass "eg" to be accepted
+      kubernetes.core.k8s_info:
+        kubeconfig: "{{ kubeconfig_path }}"
+        api_version: gateway.networking.k8s.io/v1
+        kind: GatewayClass
+        name: eg
+      register: gateway_class
+      until: >-
+        gateway_class.resources | length > 0 and
+        (gateway_class.resources[0].status.conditions | default([])
+          | selectattr('type', 'equalto', 'Accepted')
+          | selectattr('status', 'equalto', 'True') | list | length > 0)
+      retries: 20
+      delay: 6
+
+    # Dedicated pool so no other LoadBalancer Service can grab the gateway IPs
+    - name: MetalLB address pool for the gateway IPs
+      when: gateway_pool_ips | length > 0
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        definition:
+          apiVersion: metallb.io/v1beta1
+          kind: IPAddressPool
+          metadata:
+            name: tis-gateway-pool
+            namespace: metallb-system
+          spec:
+            addresses: "{{ gateway_pool_ips | product(['/32']) | map('join') | list }}"
+            autoAssign: false
+
+    - name: Advertise the gateway pool on the LAN (L2)
+      when: gateway_pool_ips | length > 0
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        definition:
+          apiVersion: metallb.io/v1beta1
+          kind: L2Advertisement
+          metadata:
+            name: tis-gateway-pool
+            namespace: metallb-system
+          spec:
+            ipAddressPools:
+              - tis-gateway-pool
+
+    - name: Show Envoy Gateway pods
+      kubernetes.core.k8s_info:
+        kubeconfig: "{{ kubeconfig_path }}"
+        kind: Pod
+        namespace: envoy-gateway-system
+      register: eg_pods
+
+    - name: Display Envoy Gateway pods
+      ansible.builtin.debug:
+        msg: "{{ eg_pods.resources | map(attribute='metadata.name') | list }}"

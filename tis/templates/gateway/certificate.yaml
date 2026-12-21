@@ -1,0 +1,27 @@
+{{- if and .Values.gateway.enabled .Values.gateway.web.tls.enabled }}
+{{- $web := .Values.gateway.web }}
+{{- $dnsNames := $web.tls.dnsNames | default (compact (list $web.hostname)) }}
+# TLS certificate for the HTTPS listener, issued by cert-manager
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ $web.tls.secretName }}
+spec:
+  secretName: {{ $web.tls.secretName }}
+  issuerRef:
+    group: cert-manager.io
+    kind: ClusterIssuer
+    name: {{ $web.tls.clusterIssuer }}
+  {{- with $dnsNames }}
+  dnsNames:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with $web.tls.ipAddresses }}
+  ipAddresses:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+{{- end }}

@@ -77,3 +77,22 @@ services:
         memory: ""
       limits:
         memory: ""
+
+#############################
+## Ingress / API gateway   ##
+#############################
+# Old ingress-nginx Ingress (/evaluation_api). Set to false at cutover.
+legacyIngress:
+  enabled: true
+
+# Routes on the Envoy gateway created by the tis chart (gateway.web in tis/values.yaml).
+# Enable only after gateway.enabled is true in the tis chart.
+gateway:
+  enabled: false
+  name: tis-gateway
+  # Listener(s) for /evaluation_api: [http], or [https] / [http, https] once TLS is on in the tis chart
+  sectionNames: [http]
+  # Old nginx passthrough port 8000; set to "" when gateway.web.legacyPorts.fastApi is 0
+  legacySectionName: legacy-fast-api
+  hostname: ""
+  timeout: 300s

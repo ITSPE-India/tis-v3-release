@@ -1,0 +1,46 @@
+{{- if .Values.gateway.enabled }}
+{{- $web := .Values.gateway.web }}
+# TCP keepalive on client connections (long-lived gRPC / device connections behind NAT)
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: {{ $web.name }}
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: {{ $web.name }}
+  tcpKeepalive: {}
+{{- if .Values.gateway.device.enabled }}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: {{ .Values.gateway.device.name }}
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: {{ .Values.gateway.device.name }}
+  tcpKeepalive: {}
+{{- end }}
+{{- if and $web.rateLimit.enabled $web.rateLimit.rules }}
+---
+# Per-Envoy rate limits (see gateway.web.rateLimit in values.yaml)
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: tis-rate-limit
+spec:
+  targetRefs:
+    {{- range $web.rateLimit.targetRoutes }}
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: {{ . }}
+    {{- end }}
+  rateLimit:
+    local:
+      rules:
+        {{- toYaml $web.rateLimit.rules | nindent 8 }}
+{{- end }}
+{{- end }}

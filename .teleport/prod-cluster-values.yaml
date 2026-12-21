@@ -5,3 +5,12 @@ kubeClusterName: sand-office
 labels:
     teleport.internal/resource-id: 605ed216-0e76-4a4b-8f29-de96b00e3262
     project-type: sand-office-k8s
+# App Access: admin UIs through Teleport (SSO + audit log) instead of open nginx TCP ports
+apps:
+    - name: argocd
+      uri: https://argo-argocd-server.argo.svc.cluster.local
+      insecure_skip_verify: true
+    - name: portainer
+      uri: http://portainer.portainer.svc.cluster.local:9000
+    - name: rq-dashboard
+      uri: http://rq-dashboard.rq-dashboard.svc.cluster.local:9181

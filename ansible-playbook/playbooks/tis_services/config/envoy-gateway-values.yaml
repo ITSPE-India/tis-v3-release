@@ -1,0 +1,17 @@
+# Values for oci://docker.io/envoyproxy/gateway-helm (the Envoy Gateway controller).
+# The Envoy proxies that carry traffic are configured per Gateway by the EnvoyProxy
+# resources in the tis chart (tis/templates/_helpers.tpl), not here.
+
+deployment:
+  # Leader election: one active controller, one standby
+  replicas: 2
+  envoyGateway:
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        memory: 1Gi
+
+podDisruptionBudget:
+  minAvailable: 1

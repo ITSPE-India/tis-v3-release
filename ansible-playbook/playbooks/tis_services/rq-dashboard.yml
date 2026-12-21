@@ -3,7 +3,7 @@
   hosts: localhost
   become: yes
   vars_files:
-    - ../group_vars/all.yml
+    - ../../group_vars/all.yml
 
   vars:
     kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default('/root/.kube/config', true) }}"

@@ -1,3 +1,5 @@
+{{- if .Values.legacyIngress.enabled }}
+# Old ingress-nginx route. Replaced by the Gateway API HTTPRoute; delete at cutover.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -22,3 +24,4 @@ spec:
             name: fast-api
             port:
               number: {{ .Values.serviceEndpoints.fastApi.port }}
+{{- end }}

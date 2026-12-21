@@ -215,3 +215,110 @@ common:
 
   authLicence: ccT0F804bU8093N3900I5ff4Sfe49Ob58aS3b
   authClient: LSCL
+
+
+#############################
+## Ingress / API gateway   ##
+#############################
+# Old ingress-nginx Ingress (/gui, /uploads, /models). Set to false at cutover,
+# once the Envoy gateway owns 192.168.75.200.
+legacyIngress:
+  enabled: true
+
+# Gateway API on Envoy Gateway (replaces ingress-nginx, which is retired upstream).
+# Run ansible-playbook playbooks/tis_services/envoy-gateway.yml BEFORE enabling:
+# without the Gateway API / Envoy Gateway CRDs the whole ArgoCD sync of this app fails.
+gateway:
+  enabled: false
+  className: eg
+
+  # Browser, API and gRPC traffic
+  web:
+    name: tis-gateway
+    # MetalLB IP for the Envoy Service (required when enabled).
+    # Parallel run: a free test IP (also listed in gateway_pool_ips in group_vars).
+    # Cutover: 192.168.75.200 (after it is released by ingress-nginx).
+    ip: ""
+    replicas: 2
+    autoscaling:
+      enabled: false
+      minReplicas: 2
+      maxReplicas: 4
+      cpuUtilization: 75
+    resources:
+      requests:
+        cpu: 200m
+        memory: 256Mi
+      limits:
+        memory: 1Gi
+    # e.g. sand.itspe.co.in; empty = routes match any host / IP
+    hostname: ""
+    tls:
+      enabled: false
+      # ClusterIssuer created by playbooks/tis_services/cert-manager.yml (internal CA).
+      # Use a Let's Encrypt issuer instead for public hostnames.
+      clusterIssuer: tis-ca-issuer
+      secretName: tis-gateway-tls
+      dnsNames: []      # defaults to [hostname]
+      ipAddresses: []   # e.g. [192.168.75.200] for users who browse by IP
+      # Redirect port 80 to 443. Keep false while devices/apps still fetch http://<ip>/uploads/...
+      redirectHttp: false
+    # Old nginx TCP passthrough ports, kept so existing clients and field devices
+    # keep working unchanged. Set a port to 0 to close it once clients use 443.
+    legacyPorts:
+      tisApi: 7000           # -> tis-api (HTTP)
+      tisWeb: 8888           # -> tis-web (HTTP)
+      vasd: 1212             # -> vasd-receiver (HTTP)
+      fastApi: 8000          # -> fast-api (HTTPRoute lives in the itspe-fast chart)
+      tisApiGrpc: 50051      # -> tis-api-grpc (GRPCRoute, per-request load balancing)
+      servicesApiGrpc: 50055 # -> services-api-grpc (GRPCRoute)
+      mqtt: 1883             # -> emqx (TCP passthrough; devices still pointed at .200)
+      mqttTls: 8883          # -> emqx (TCP passthrough, TLS by EMQX)
+      mqttWs: 8083           # -> emqx WebSocket (TCP passthrough)
+      mqttWss: 8084          # -> emqx secure WebSocket (TCP passthrough)
+      # Not carried over on purpose: 6379 Redis (never expose), 8080 ArgoCD,
+      # 9000 Portainer, 9181 rq-dashboard (use Teleport app access instead).
+    # Envoy's default request timeout is 15s; these override it per route. "0s" disables.
+    timeouts:
+      web: 600s    # GUI, /uploads, /models (large uploads)
+      api: 300s    # tis-api, vasd-receiver
+      grpc: 300s   # use 0s if any RPC is a long-lived stream
+    # MQTT over WebSocket for browsers: /mqtt -> emqx ws port (uses gateway.emqx)
+    mqttWebsocket:
+      enabled: false
+    # Local (per-Envoy) rate limiting. Each rule follows the Envoy Gateway
+    # BackendTrafficPolicy rateLimit.local.rules format, e.g.
+    #   - clientSelectors:
+    #       - path: {type: PathPrefix, value: /otp}
+    #         sourceCIDR: {type: Distinct, value: 0.0.0.0/0}
+    #     limit: {requests: 5, unit: Minute}
+    rateLimit:
+      enabled: false
+      targetRoutes: [tis-api-legacy]
+      rules: []
+
+  # Field device traffic (MQTT) on its own Envoy and IP, so device floods
+  # cannot starve the GUI and APIs.
+  device:
+    enabled: false
+    name: device-gateway
+    ip: ""
+    replicas: 2
+    resources:
+      requests:
+        cpu: 200m
+        memory: 256Mi
+      limits:
+        memory: 1Gi
+    mqttPort: 1883
+    mqttTlsPort: 8883   # TLS is terminated by EMQX itself (passthrough)
+    # Source networks allowed to reach the device gateway. Empty = allow all.
+    allowedCIDRs: []
+
+  emqx:
+    service: emqx
+    namespace: emqx
+    mqttPort: 1883
+    mqttTlsPort: 8883
+    wsPort: 8083
+    wssPort: 8084

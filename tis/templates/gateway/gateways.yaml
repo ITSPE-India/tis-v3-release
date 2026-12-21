@@ -1,0 +1,115 @@
+{{- if .Values.gateway.enabled }}
+{{- $web := .Values.gateway.web }}
+{{- $ports := $web.legacyPorts }}
+{{- $_ := required "gateway.web.ip is required when gateway.enabled is true" $web.ip }}
+{{- if and $web.tls.enabled (not (or $web.hostname $web.tls.dnsNames $web.tls.ipAddresses)) }}
+{{- fail "gateway.web.tls needs gateway.web.hostname, tls.dnsNames or tls.ipAddresses" }}
+{{- end }}
+# Web gateway: GUI, uploads, REST APIs and gRPC (replaces ingress-nginx on 192.168.75.200)
+{{ include "tis.gateway.envoyProxy" (dict "name" (printf "%s-proxy" $web.name) "gatewayName" $web.name "cfg" $web) }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: {{ $web.name }}
+spec:
+  gatewayClassName: {{ .Values.gateway.className }}
+  infrastructure:
+    parametersRef:
+      group: gateway.envoyproxy.io
+      kind: EnvoyProxy
+      name: {{ $web.name }}-proxy
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+    {{- if $web.tls.enabled }}
+    - name: https
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: {{ $web.tls.secretName }}
+    {{- end }}
+    {{- if $ports.tisApi }}
+    - name: legacy-tis-api
+      protocol: HTTP
+      port: {{ $ports.tisApi }}
+    {{- end }}
+    {{- if $ports.tisWeb }}
+    - name: legacy-tis-web
+      protocol: HTTP
+      port: {{ $ports.tisWeb }}
+    {{- end }}
+    {{- if $ports.vasd }}
+    - name: legacy-vasd
+      protocol: HTTP
+      port: {{ $ports.vasd }}
+    {{- end }}
+    {{- if $ports.fastApi }}
+    - name: legacy-fast-api
+      protocol: HTTP
+      port: {{ $ports.fastApi }}
+    {{- end }}
+    {{- if $ports.tisApiGrpc }}
+    - name: legacy-tis-api-grpc
+      protocol: HTTP
+      port: {{ $ports.tisApiGrpc }}
+      allowedRoutes:
+        kinds:
+          - kind: GRPCRoute
+    {{- end }}
+    {{- if $ports.servicesApiGrpc }}
+    - name: legacy-services-api-grpc
+      protocol: HTTP
+      port: {{ $ports.servicesApiGrpc }}
+      allowedRoutes:
+        kinds:
+          - kind: GRPCRoute
+    {{- end }}
+    {{- range $key, $section := dict "mqtt" "legacy-mqtt" "mqttTls" "legacy-mqtt-tls" "mqttWs" "legacy-mqtt-ws" "mqttWss" "legacy-mqtt-wss" }}
+    {{- with index $ports $key }}
+    - name: {{ $section }}
+      protocol: TCP
+      port: {{ . }}
+      allowedRoutes:
+        kinds:
+          - kind: TCPRoute
+    {{- end }}
+    {{- end }}
+{{- end }}
+
+{{- if and .Values.gateway.enabled .Values.gateway.device.enabled }}
+{{- $dev := .Values.gateway.device }}
+{{- $_ := required "gateway.device.ip is required when gateway.device.enabled is true" $dev.ip }}
+---
+# Device gateway: MQTT from field devices, on its own Envoy and IP
+{{ include "tis.gateway.envoyProxy" (dict "name" (printf "%s-proxy" $dev.name) "gatewayName" $dev.name "cfg" $dev) }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: {{ $dev.name }}
+spec:
+  gatewayClassName: {{ .Values.gateway.className }}
+  infrastructure:
+    parametersRef:
+      group: gateway.envoyproxy.io
+      kind: EnvoyProxy
+      name: {{ $dev.name }}-proxy
+  listeners:
+    - name: mqtt
+      protocol: TCP
+      port: {{ $dev.mqttPort }}
+      allowedRoutes:
+        kinds:
+          - kind: TCPRoute
+    - name: mqtt-tls
+      protocol: TCP
+      port: {{ $dev.mqttTlsPort }}
+      allowedRoutes:
+        kinds:
+          - kind: TCPRoute
+{{- end }}

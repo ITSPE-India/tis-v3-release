@@ -1,0 +1,79 @@
+---
+# cert-manager + an internal CA ClusterIssuer ("tis-ca-issuer") for the Envoy gateway
+# TLS certificate (gateway.web.tls in tis/values.yaml).
+# Browsers trust these certificates only after the root CA is installed on client
+# machines: export it with
+#   kubectl -n cert-manager get secret tis-root-ca -o jsonpath='{.data.ca\.crt}' | base64 -d > tis-root-ca.crt
+# For public hostnames use a Let's Encrypt ClusterIssuer instead.
+- name: Install cert-manager using Helm
+  hosts: localhost
+  become: yes
+  vars_files:
+    - ../../group_vars/all.yml
+
+  vars:
+    kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default('/root/.kube/config', true) }}"
+
+  tasks:
+
+    - name: Install or upgrade cert-manager (with CRDs)
+      kubernetes.core.helm:
+        name: cert-manager
+        chart_ref: oci://quay.io/jetstack/charts/cert-manager
+        chart_version: "{{ cert_manager_version }}"
+        release_namespace: cert-manager
+        create_namespace: true
+        state: present
+        kubeconfig: "{{ kubeconfig_path }}"
+        values:
+          crds:
+            enabled: true
+        wait: true
+
+    - name: Self-signed ClusterIssuer (only used to bootstrap the internal CA)
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        definition:
+          apiVersion: cert-manager.io/v1
+          kind: ClusterIssuer
+          metadata:
+            name: tis-selfsigned
+          spec:
+            selfSigned: {}
+
+    - name: Internal root CA certificate
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        definition:
+          apiVersion: cert-manager.io/v1
+          kind: Certificate
+          metadata:
+            name: tis-root-ca
+            namespace: cert-manager
+          spec:
+            isCA: true
+            commonName: TIS Internal Root CA
+            secretName: tis-root-ca
+            duration: 87600h # 10 years
+            privateKey:
+              algorithm: ECDSA
+              size: 256
+            issuerRef:
+              group: cert-manager.io
+              kind: ClusterIssuer
+              name: tis-selfsigned
+
+    - name: CA ClusterIssuer used by the gateway certificate
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        definition:
+          apiVersion: cert-manager.io/v1
+          kind: ClusterIssuer
+          metadata:
+            name: tis-ca-issuer
+          spec:
+            ca:
+              secretName: tis-root-ca

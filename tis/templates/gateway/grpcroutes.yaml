@@ -1,0 +1,64 @@
+{{- if .Values.gateway.enabled }}
+{{- $web := .Values.gateway.web }}
+{{- $ports := $web.legacyPorts }}
+{{- $ep := .Values.serviceEndpoints }}
+{{- if $ports.tisApiGrpc }}
+# Port 50051 -> tis-api-grpc. Unlike the old nginx TCP passthrough, Envoy balances
+# each RPC across all tis-api-grpc pods instead of pinning a client to one pod.
+apiVersion: gateway.networking.k8s.io/v1
+kind: GRPCRoute
+metadata:
+  name: tis-api-grpc
+spec:
+  parentRefs:
+    - name: {{ $web.name }}
+      sectionName: legacy-tis-api-grpc
+  rules:
+    - backendRefs:
+        - name: {{ $ep.tisApi.grpcHost }}
+          port: {{ $ep.tisApi.grpcPort }}
+---
+# GRPCRoute has no standard timeout field; Envoy's default (15s) would cut long RPCs
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: tis-api-grpc
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: GRPCRoute
+      name: tis-api-grpc
+  timeout:
+    http:
+      requestTimeout: {{ $web.timeouts.grpc }}
+{{- end }}
+{{- if $ports.servicesApiGrpc }}
+---
+# Port 50055 -> services-api-grpc
+apiVersion: gateway.networking.k8s.io/v1
+kind: GRPCRoute
+metadata:
+  name: services-api-grpc
+spec:
+  parentRefs:
+    - name: {{ $web.name }}
+      sectionName: legacy-services-api-grpc
+  rules:
+    - backendRefs:
+        - name: {{ $ep.servicesApi.host }}
+          port: {{ $ep.servicesApi.grpcPort }}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: services-api-grpc
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: GRPCRoute
+      name: services-api-grpc
+  timeout:
+    http:
+      requestTimeout: {{ $web.timeouts.grpc }}
+{{- end }}
+{{- end }}

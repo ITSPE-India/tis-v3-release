@@ -292,6 +292,18 @@ alloy:
 
 
 
+        // Envoy Gateway (controller logs + Envoy proxy access logs)
+        discovery.kubernetes "office_sand_envoy_gateway" {
+          role = "pod"
+          namespaces {
+            names = ["envoy-gateway-system"]
+          }
+        }
+        loki.source.kubernetes "office_sand_envoy_gateway" {
+          targets    = discovery.kubernetes.office_sand_envoy_gateway.targets
+          forward_to = [loki.write.default.receiver]
+        }
+
         loki.write "default" {
           endpoint {
             url = "http://38.109.10.127:3100/loki/api/v1/push"
