@@ -66,6 +66,7 @@
         chart_ref: csi-driver-nfs/csi-driver-nfs
         release_namespace: kube-system
         create_namespace: true
+        chart_version: "4.13.6"
         values:
           kubeletDir: /var/snap/microk8s/common/var/lib/kubelet
         wait: true

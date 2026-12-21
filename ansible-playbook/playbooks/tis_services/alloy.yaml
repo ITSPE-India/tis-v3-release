@@ -27,7 +27,7 @@
         release_namespace: alloy
         create_namespace: true
         state: present
-        chart_version: "1.4.0"
+        chart_version: "1.17.0"
         kubeconfig: "{{ kubeconfig_path }}"
         values_files:
           - "{{ playbook_dir }}/config/alloy-values.yaml"

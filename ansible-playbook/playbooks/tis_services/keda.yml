@@ -27,7 +27,7 @@
         release_namespace: keda
         create_namespace: true
         state: present
-        chart_version: "2.18.1"
+        chart_version: "2.21.2"
         kubeconfig: "{{ kubeconfig_path }}"
 
     - name: Wait for KEDA pods to be ready

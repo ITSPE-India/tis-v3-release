@@ -8,10 +8,31 @@ This branch, `sand-office`, is the **office sandbox cluster**. It is deployed **
 from `sand-office-db1`** (as root, from `/home/sand-office-db1/tis-v3-release`). ArgoCD is not
 installed on this cluster, so pushing to the branch does not deploy anything by itself.
 
-> **Last verified against the live cluster:** 2026-12-21. Versions then: Kubernetes v1.34.9 (MicroK8s), Helm v4.2.4, `tis` release revision 53.
+> **Last verified against the live cluster:** 2026-12-22. Versions then: Kubernetes v1.34.9 (MicroK8s snap revision 9063, automatic updates held), containerd 1.7.29, Helm v4.3.3, `tis` release revision 54.
 > Statements marked *today* describe what was running then, not what the playbooks could install.
 
 ## What changed in December 2026
+
+Two rounds of work, both done in this repository and on the live cluster:
+
+1. **2026-12-21, rollouts and releases:** faster restarts, correct scheduling, versioned images.
+2. **2026-12-22, platform maintenance:** supported versions of the platform components, renewed control-plane certificates, and no more unattended MicroK8s updates.
+
+```mermaid
+flowchart LR
+    subgraph d1["2026-12-21: rollouts and releases"]
+        p1["Startup probes, preStop,<br/>50% surge"] --> r1["Full restart<br/>147 s to 67 s"]
+        p2["Memory requests,<br/>Redis 9Gi"] --> r2["No more node<br/>overpacking"]
+        p3["vX.Y.Z tags, tis-push,<br/>tis-release.py"] --> r3["Pull only on version change,<br/>one-command release, rollback"]
+    end
+    subgraph d2["2026-12-22: platform maintenance"]
+        q1["Helm 4.3.3, csi-driver-nfs 4.13.6,<br/>KEDA 2.21.2, Alloy 1.17.0"] --> s1["Supported versions,<br/>KEDA CVE fixed"]
+        q2["Control-plane certificates<br/>renewed on all masters"] --> s2["Metrics and autoscaling work<br/>through every master"]
+        q3["MicroK8s updates held,<br/>upgrade runbook"] --> s3["No unattended runtime restarts,<br/>planned path to containerd 2"]
+    end
+```
+
+### 2026-12-21: rollouts and releases
 
 A full redeploy took 10–15 minutes, and even a restart with every image already on the nodes took
 about 2.5 minutes. The investigation showed that Helm was never the bottleneck: `helm upgrade` renders and
@@ -46,6 +67,25 @@ shutdowns. The work also exposed a scheduling flaw that caused a node outage. Al
 - **Recovery:** VM 108 had to be **reset** in Proxmox, because the graceful "Reboot" hung.
 - **Fix:** the memory requests above.
 - **Rule from now on:** every pod needs a memory request close to its real use.
+
+### 2026-12-22: platform maintenance
+
+| Area | Change | Effect | Where |
+|---|---|---|---|
+| Helm client (db1) | v4.2.4 → **v4.3.3**, checksum-verified. The old binary is kept as `/usr/local/bin/helm-v4.2.4.bak` | Latest Helm 4 release. All 13 releases read correctly and a server-side dry run of `tis` passed | db1 |
+| csi-driver-nfs | 4.13.4 → **4.13.6** (nfsplugin 4.13.6, csi-resizer 2.2.1) | Patch fixes. Running pods still read uploads and write logs. A new NFS volume was created, written and deleted | `playbooks/nfs.yml`, now pinned |
+| KEDA | 2.18.1 → **2.21.2** | 2.18 predates Kubernetes 1.34. 2.21 supports 1.34–1.36 and fixes a critical CVE. Nothing uses KEDA yet, and its webhooks can't block anything (`failurePolicy: Ignore`) | `playbooks/tis_services/keda.yml`, pinned |
+| Grafana Alloy | chart 1.4.0 → **1.17.0** (Alloy v1.11.3 → **v1.23.0**) | Identical log config. The config-reloader sidecar now runs non-root with a read-only filesystem. Loki receives the same volume as before (about 11.7k lines per 5 min) | `playbooks/tis_services/alloy.yaml`, pinned |
+| Control-plane certificates | `front-proxy-client.crt` renewed on all 3 masters, `server.crt` on master3 | Metrics and KEDA calls work through every API server again, so autoscaling no longer depends on which master leads. Earliest expiry is now 2027-12-10 | [section 4](#control-plane-certificates) |
+| MicroK8s updates | `snap refresh --hold microk8s` on all 8 nodes | Kubernetes and containerd no longer update themselves on every node at once, unattended | [section 4](#4-cluster-layer-microk8s-and-ansible) |
+| Upgrade plan | Runbook for MicroK8s 1.34 → 1.35 → 1.36 | A planned route off containerd 1.7, which is past end of life, to containerd 2 | [`docs/microk8s-upgrade-plan.md`](docs/microk8s-upgrade-plan.md) |
+
+**Found 2026-12-22: expired control-plane certificates.**
+- **Cause:** MicroK8s issues each master's `front-proxy-client` certificate for one year. On master1 and master2 they expired on 2026-12-10, and nothing alerted.
+- **Impact:** every call through those two API servers to an aggregated API failed. That covers metrics-server (`kubectl top` on db1 failed) and KEDA's metrics API. The HPAs kept working only because the controller-manager leader happened to be on master3; a leader change would have frozen all autoscaling.
+- **How it was found:** KEDA 2.21 checks the certificate its caller presents, where 2.18 didn't, so the KEDA upgrade surfaced it.
+- **Fix:** `microk8s refresh-certs -e front-proxy-client.crt`, one master at a time. Each API server was back in 5–18 s and no pod restarted. Verified after the controller-manager leadership moved to master1.
+- **Prevention:** alerts on certificate expiry and on unavailable aggregated APIs ([section 11](#11-observability-logging-metrics-and-alerting)); renew all masters around November 2027.
 
 ## Contents
 
@@ -82,6 +122,7 @@ suggestions**, with a diagram of the target state where it helps.
 | `ansible-playbook/` | MicroK8s install and shared platform services | `ansible-playbook` (manual) |
 | `tis/` | Core TIS Helm chart (APIs, receivers, platform adapters, GUI) | `helm upgrade tis tis` on db1, or `scripts/tis-release.py` for new image versions |
 | `scripts/` | Release tooling: `tis-release.py` (db1), `tis-push.py` and `docker-cleanup` (build machine), a systemd timer (not enabled) | see [`scripts/README.md`](scripts/README.md) and [section 10](#10-delivery-releases-and-images) |
+| `docs/` | Runbooks: [`microk8s-upgrade-plan.md`](docs/microk8s-upgrade-plan.md) | read before cluster upgrades |
 | `itspe-fast/` | FAST signal optimisation (SUMO based) | `helm upgrade --install itspe-fast ./itspe-fast` (manual) |
 | `predex/` | Predex: SUMO simulation and incident prediction API | `helm upgrade --install` (manual) |
 | `algo-v3/` | Algorithms v3: travel time and accident risk Celery workers | `helm upgrade --install` (manual); not installed on sand-office |
@@ -274,7 +315,7 @@ Run the playbooks from `ansible-playbook/`, which uses `inventory.yml` and `grou
 | Playbook | What it does |
 |---|---|
 | `playbooks/install_microk8s.yml` | Installs MicroK8s `1.34/stable` from snap. Joins masters (idempotent), enables `ha-cluster` and joins workers. Installs kubectl and k9s, then fetches the kubeconfig. Taints the masters `NoSchedule`, scales CoreDNS to 2, and taints and labels `sumo-server` |
-| `playbooks/private-registry-setup.yml` | Configures containerd for the plain-HTTP registry `38.109.10.122:5000`, then restarts MicroK8s |
+| `playbooks/private-registry-setup.yml` | Configures containerd for the plain-HTTP registry `38.109.10.122:5000` (`args/certs.d/<registry>/hosts.toml`), then restarts MicroK8s **on every node at once**. The nodes also trust `103.110.127.42:5000`, `docker.io` and `localhost:32000` |
 | `playbooks/nfs.yml` | Installs `csi-driver-nfs` and the StorageClasses `nfs-dynamic-sc` (Delete) and `nfs-static-sc` (Retain) |
 | `playbooks/mk8s-addons.yml` | Enables the `rbac`, `hostpath-storage`, `metrics-server` and `metallb` addons. The MetalLB pool is `.200` and `.100` |
 | `playbooks/cron-k8s-maintenance.yml` | Hourly `pkill k9s`; nightly restart of Calico at 23:00 |
@@ -302,11 +343,47 @@ flowchart LR
     predexpods["predex pods<br/>nodeSelector + toleration"] --> s
 ```
 
+**Runtime facts** (checked 2026-12-22):
+
+| Item | Today |
+|---|---|
+| MicroK8s | v1.34.9, snap revision 9063, channel `1.34/stable` (`microk8s_version` in `group_vars/all.yml`). **Automatic updates held** on all 8 nodes |
+| Container runtime | containerd **1.7.29**, bundled in the snap. Past upstream end of life (September 2026). It can only be upgraded by upgrading MicroK8s: 1.35 brings containerd 2.1 |
+| Datastore | dqlite with 3 voters (master1–3), so it survives one master down |
+| Add-ons | dns, ha-cluster, helm, hostpath-storage, metallb, metrics-server, rbac |
+| Default StorageClass | `microk8s-hostpath`, node-local disk (see [section 8](#8-storage)) |
+| cgroup | v2 on every node |
+| Disk | worker2, worker3 and worker4 at 82–84% used. Kubelet starts deleting cached images at 85% |
+
+#### Control-plane certificates
+
+| Certificate (per master) | Used for | Expires |
+|---|---|---|
+| `ca.crt`, `front-proxy-ca.crt` | Signing the certificates below | 2035 |
+| `server.crt` | The API server's own TLS | master1, master2: 2027-12-10. master3: 2027-12-21 |
+| `front-proxy-client.crt` | The API server's identity when it calls aggregated APIs (metrics-server, KEDA) | all masters: 2027-12-21 (renewed 2026-12-22) |
+
+Check with `sudo microk8s refresh-certs -c` on each master. Renew one master at a time with `sudo microk8s refresh-certs -e <certificate>`; see [section 15](#15-operations-quick-reference).
+
+```mermaid
+flowchart LR
+    hpa["HPA controller<br/>controller-manager leader"] --> agg
+    top["kubectl top, KEDA clients"] --> agg
+    subgraph apis["Any of the 3 API servers"]
+        agg["Aggregation layer"]
+    end
+    agg -->|"mTLS: front-proxy-client.crt,<br/>signed by front-proxy-ca"| ms["metrics-server<br/>metrics.k8s.io"]
+    agg -->|"same certificate"| kd["KEDA metrics server<br/>external.metrics.k8s.io"]
+    ms -.->|"expired certificate:<br/>401, ServiceUnavailable"| agg
+```
+
+Each API server presents its own copy of the certificate, so one expired copy breaks these APIs only through that master. That's why the HPAs kept working through master3 while master1 and master2 failed.
+
 ### Production-ready suggestions
 
 1. **Do rolling maintenance, never all nodes at once.** `restart-masters.yaml` stops every master at the same time, which is a full control-plane outage. Use `serial: 1` with cordon, drain, restart and uncordon.
-2. **Control snap auto-refresh.** Snaps update themselves inside a channel, which can restart Kubernetes on a node at any time. Set `snap set system refresh.timer=...` to a maintenance window, or hold refreshes, and upgrade deliberately.
-3. **Back up the datastore** with `microk8s dbctl backup` before every cluster change, and on a schedule.
+2. **Control snap auto-refresh.** Snaps update themselves inside a channel, which can restart Kubernetes on a node at any time. **Done 2026-12-22:** `snap refresh --hold microk8s` on all 8 nodes (`snap list microk8s` shows `held`). Upgrade deliberately, following the plan below.
+3. **Back up the datastore** with `microk8s dbctl backup -o <file>` before every cluster change, and on a schedule. Copy the file off the node.
 4. **Fix root causes instead of cron restarts.** The nightly Calico restart and the hourly k9s kill hide real problems. Monitor Calico and node memory instead.
 5. **Make the worker join idempotent**, as the master join already is. Also remove `warn: false` from `nfs.yml`, because ansible-core 2.14 and later reject it.
 6. **Requests, quotas and priorities.**
@@ -315,18 +392,36 @@ flowchart LR
    - Add `PriorityClass`es, so Redis, EMQX, tis-api-grpc and tis-platform are the last to be evicted.
    - Consider a small swap or kubelet eviction thresholds on the workers, so memory pressure evicts pods instead of hanging the node. That is what happened to worker4 on 2026-12-21.
 7. **Registry.** Replace the plain-HTTP registry with Harbor or another registry with TLS, auth and tag immutability. Mirror the Docker Hub images too: nginx, martin and rq-dashboard are still pulled from Docker Hub with moving tags (busybox is pinned to 1.37).
-8. **Upgrades.** Move one minor version at a time, rehearsed on a non-production cluster first.
+8. **Upgrades.** Move one minor version at a time, rehearsed on a non-production cluster first. MicroK8s bundles containerd, so containerd is upgraded only by upgrading MicroK8s (1.34 has containerd 1.7, which is past end of life; 1.35 brings containerd 2.1). Step-by-step runbook: [`docs/microk8s-upgrade-plan.md`](docs/microk8s-upgrade-plan.md).
+9. **Alert on certificate expiry** 30 days ahead, and on unavailable aggregated APIs ([section 11](#11-observability-logging-metrics-and-alerting)). The expired certificates found on 2026-12-22 had gone unnoticed for 12 days.
+10. **Free disk on worker2–4** (82–84% used) before kubelet's image cleanup at 85% starts deleting cached images, which would make the next restart download them again.
+
+Upgrade order from the runbook. Masters go first, because a kubelet must never be newer than the API servers. worker4 goes last, because draining it takes Redis down:
 
 ```mermaid
 flowchart LR
-    start(["Maintenance window"]) --> bk["microk8s dbctl backup"]
-    bk --> cordon["kubectl cordon node"]
-    cordon --> drain["kubectl drain node<br/>PDBs keep 1+ replica up"]
-    drain --> work["snap refresh, OS patches, reboot"]
-    work --> ready{"Node Ready?"}
-    ready -->|"yes"| uncordon["kubectl uncordon"]
-    uncordon --> next["Next node, serial: 1"]
-    ready -->|"no"| stop["Stop and investigate"]
+    pre["Pre-flight<br/>health checks, dqlite backup,<br/>Helm values, MySQL backup"] --> m1
+    subgraph masters["Masters, one at a time"]
+        m1["master1<br/>check API server feature gates"] --> m2["master2"]
+        m2 --> m3["master3"]
+    end
+    m3 --> w2["worker2 canary<br/>forced image pull test"]
+    w2 --> w1["worker1"]
+    w1 --> w3["worker3<br/>tis-api, tis-web, tis-platform restart"]
+    w3 --> sumo["sumo-server<br/>predex down"]
+    sumo --> w4["worker4 last<br/>Redis down 10-15 min"]
+    w4 --> post["Verify cluster,<br/>re-check snap hold"]
+```
+
+Each node in that order goes through the same loop:
+
+```mermaid
+flowchart LR
+    drain["kubectl drain<br/>fallback --disable-eviction<br/>for 0-disruption PDBs"] --> refresh["snap refresh microk8s<br/>--channel=1.35/stable"]
+    refresh --> ready{"Node Ready,<br/>new version?"}
+    ready -->|"yes"| uncordon["kubectl uncordon,<br/>check pods on the node"]
+    uncordon --> next["Next node"]
+    ready -->|"no"| revert["snap revert microk8s,<br/>investigate"]
 ```
 
 ---
@@ -346,15 +441,15 @@ A playbook existing doesn't mean the service is installed; the **Today** column 
 | EMQX | emqx | `emqx.yml` | 5.8.9 | MQTT broker, 3 replicas | Default dashboard login; no client authentication; chart version unpinned in the playbook |
 | Redis | redis | `redis.yml` | Bitnami 20.11.4 / Redis 7.4.2 | Cache, pub/sub, RQ and Celery broker | Standalone, auth off, image `itspe/redis-cluster-json:latest`. Holds about 7.2 GiB (585k keys, only 22k with a TTL), memory request **9Gi**, so it only fits on worker4 |
 | rqlite | rqlite | `rqlite.yml` | 1.15.1 / 8.36.11 | Distributed SQLite used by tis-api | 1 replica, **persistence disabled** |
-| Grafana Alloy | alloy | `alloy.yaml` | 1.4.0 / v1.11.3 | Ships selected pods' logs to Loki at `38.109.10.127` | DaemonSet on 5 nodes, clustering off. See [section 11](#11-observability-logging-metrics-and-alerting) |
-| metrics-server | kube-system | MicroK8s addon | running | Resource metrics for HPAs and `kubectl top` | The only metrics source in the cluster |
+| Grafana Alloy | alloy | `alloy.yaml` | 1.17.0 / v1.23.0 | Ships selected pods' logs to Loki at `38.109.10.127` | DaemonSet on 5 nodes, clustering off. See [section 11](#11-observability-logging-metrics-and-alerting) |
+| metrics-server | kube-system | MicroK8s addon | running | Resource metrics for HPAs and `kubectl top` | The only metrics source in the cluster. Unreachable through master1 and master2 until their certificates were renewed on 2026-12-22 |
 | Prometheus | n/a | `prometheus.yaml` | **not installed** | Metrics, alerting | No metrics or alerting stack runs today |
-| KEDA | keda | `keda.yml` | 2.18.1 | Event-driven autoscaling | Installed, not used yet |
+| KEDA | keda | `keda.yml` | 2.21.2 | Event-driven autoscaling | Installed, not used yet. Supports Kubernetes 1.34–1.36 |
 | ArgoCD | n/a | `argocd.yaml` | **not installed** | GitOps | No `applications.argoproj.io` CRD on the cluster |
 | rq-dashboard | rq-dashboard | `rq-dashboard.yml` | namespace only | RQ queue UI | No Deployment running |
-| Portainer | portainer | `config/portainer.yaml` | 239.1.0 / 2.39.1 | Cluster UI | |
-| Teleport agent | teleport-agent | `.teleport/prod-cluster-values.yaml` | 18.11.18 | Remote kubectl and app access | |
-| csi-driver-nfs | kube-system | `nfs.yml` | 4.13.4 | NFS volumes | Chart version unpinned in the playbook |
+| Portainer | portainer | `config/portainer.yaml` | 239.1.0 / 2.39.1 | Cluster UI | Data on worker4's local disk (`microk8s-hostpath`), so it can only run there |
+| Teleport agent | teleport-agent | `.teleport/prod-cluster-values.yaml` | 18.11.18 | Remote kubectl and app access | Same version as the Teleport server. Upgrade the server before the agent |
+| csi-driver-nfs | kube-system | `nfs.yml` | 4.13.6 | NFS volumes | Chart version pinned in the playbook |
 | MetalLB | metallb-system | MicroK8s addon | running | LoadBalancer IPs | |
 
 ```mermaid
@@ -400,7 +495,7 @@ flowchart LR
    - Pin the chart version.
 3. **rqlite.** Turn on persistence and run 3 replicas for quorum. Today its data is lost on every pod restart.
 4. **Observability.** Install a metrics and alerting stack and fix the log pipeline, as described in [section 11](#11-observability-logging-metrics-and-alerting).
-5. **Pin every chart version.** EMQX and csi-driver-nfs are unpinned, so a re-run can upgrade them silently.
+5. **Pin every chart version.** csi-driver-nfs, KEDA and Alloy are now pinned. EMQX is still unpinned, so a re-run can upgrade it silently. Redis (Bitnami chart 20.11.4) is 8 major versions behind: don't upgrade it in place; plan a move off the Bitnami chart.
 6. **Manage platform services from Git.** If ArgoCD is adopted, use app-of-apps, so Ansible only bootstraps the cluster.
 7. **Use KEDA.** Scale RQ and Celery workers on queue length (the KEDA Redis list scaler) instead of fixed replica counts.
 8. **Clean up leftovers:** the empty `ingress-nginx` and `rq-dashboard` namespaces.
@@ -847,7 +942,8 @@ The TrueNAS server at `192.168.75.111` provides two NFS exports:
   - one log volume per service, mounted at `/itspe-logs` and written by `itspelogger`
   - `tis-platform-cache` (SQLite caches)
   - `martin-data` (map tiles)
-  - Redis and EMQX data (and Prometheus data, once a metrics stack is installed)
+  - Redis and EMQX data (and Prometheus data, once a metrics stack is installed). The live Redis data is a 12 GiB NFS volume, so Redis isn't tied to a node's disk
+- **Node-local disk:** `microk8s-hostpath` is the cluster's **default** StorageClass. Any PVC without a `storageClassName` lands on one node's disk and ties its pod to that node. Today that's Portainer (worker4), plus seven orphaned PVCs from an earlier install (2026-07-02) that no pod uses
 
 ```mermaid
 flowchart LR
@@ -864,6 +960,11 @@ flowchart LR
     infra["Redis, EMQX data"] --> sc
     appsall["tis, fast, predex, algo-v3 pods"] --> pvcup
     osrm["osrm, read-only osrm-data"] --> pvcup
+    subgraph local["Node-local disk"]
+        hp["StorageClass microk8s-hostpath<br/>cluster default"]
+    end
+    portainer["Portainer data,<br/>worker4 only"] --> hp
+    orphans["7 orphaned PVCs<br/>from July 2026"] -.-> hp
 ```
 
 ### Production-ready suggestions
@@ -877,7 +978,8 @@ flowchart LR
    - Use a Retain StorageClass for anything that must survive.
 3. **Logs to stdout, not files on NFS.** This gives one log pipeline (Alloy to Loki), removes the NFS write load, and fixes the shared-RWO problem. Today the log folders also collect `.nfs*` files, which NFS leaves behind when a log file is deleted while a process still has it open (see [section 11](#11-observability-logging-metrics-and-alerting)).
 4. **Make storage highly available.** A single NAS is a single point of failure for uploads, Redis and every log. Use TrueNAS HA or a replicated standby.
-5. **Fix the sizes and add capacity alerts.**
+5. **Stop new data landing on node-local disk.** Make `nfs-dynamic-sc` the default StorageClass (or remove the default flag from `microk8s-hostpath`), move Portainer to NFS, and delete the orphaned PVCs after checking them.
+6. **Fix the sizes and add capacity alerts.**
    - The RQ log PVCs request `3` (bytes); it should be `3Gi`.
    - Alert when a volume passes 80%.
 
@@ -1066,7 +1168,7 @@ Otherwise the next `tis-release.py` run releases the newest version again.
 - **Now:** use `docker-cleanup` instead. It removes old containers, images and cache entries but keeps recent cache. Root's shell blocks `docker system prune`. BuildKit also trims its own cache: it keeps 27 GiB of disk free and drops entries unused for 60 days.
 
 **Helm 4 behaviour to know**
-- **Server-side apply:** Helm 4.2 uses server-side apply. An empty value such as `limits.memory:` is sent as `0`, and the API server then rejects any memory request. Templates omit empty values with `{{- with }}`.
+- **Server-side apply:** Helm 4 uses server-side apply. An empty value such as `limits.memory:` is sent as `0`, and the API server then rejects any memory request. Templates omit empty values with `{{- with }}`.
 - **Validating a render:** `helm upgrade --dry-run=server` did not catch that error. Validate with `kubectl apply --server-side --dry-run=server --field-manager=helm -f <rendered.yaml>`.
 - **Reused values:** a plain `helm upgrade tis tis` (no `-f`, no `--set`) reuses the values given at the previous upgrade. Those come back as JSON, so a number such as `restartedAt` becomes a float. The `tis.restartAnnotation` helper prints integers and floats the same way, so the annotation doesn't change.
 
@@ -1113,7 +1215,7 @@ flowchart LR
 | Signal | Today | Gap |
 |---|---|---|
 | **Application logs** | Apps write files through `itspelogger` to a log volume per service (`/itspe-logs`, NFS). Only part of the output also goes to stdout | Logs are split between NFS files and stdout. Deleted-while-open files pile up as `.nfs*` files on NFS. The RQ log volumes are 3 bytes (`logPvcSize: 3`) |
-| **Log shipping** | Grafana Alloy v1.11.3, a DaemonSet on 5 nodes. It tails a **fixed list** of 13 label selectors through the Kubernetes API (`loki.source.kubernetes`) and pushes to Loki | **Clustering is off**, so every Alloy pod tails every listed pod: each line is read about 5 times. A typo (`app=app=services-api-grpc`) means **services-api logs are never collected**. Not collected at all: vasd-receiver, tis-web, gps-listner, osrm, martin, junction-proxy, Envoy, EMQX, Redis, Kubernetes events. Alloy has no resource requests |
+| **Log shipping** | Grafana Alloy v1.23.0 (chart 1.17.0), a DaemonSet on 5 nodes. It tails a **fixed list** of 13 label selectors through the Kubernetes API (`loki.source.kubernetes`) and pushes to Loki | **Clustering is off**, so every Alloy pod tails every listed pod: each line is read about 5 times. A typo (`app=app=services-api-grpc`) means **services-api logs are never collected**. Not collected at all: vasd-receiver, tis-web, gps-listner, osrm, martin, junction-proxy, Envoy, EMQX, Redis, Kubernetes events. Alloy has no resource requests |
 | **Log storage** | Loki 3.3, single binary on `38.109.10.127:3100`, shared by several sites (`cepl_*`, `fms-*`) | **No authentication or tenants.** It accepts pushes and queries from anyone, over plain HTTP on a public IP. 3-day retention on local disk, and a 4 MB/s ingest limit shared by every site. Streams carry only `job` and `instance` labels, with no site, namespace, app or level |
 | **Metrics** | metrics-server only, for the HPAs and `kubectl top` | **No Prometheus.** The playbook exists but isn't installed. No node, Kubernetes-state, application, Envoy, Redis, MySQL or EMQX metrics, and no history |
 | **Dashboards** | Grafana 13.2 on `38.109.10.127:3000`, with Loki as its data source | No metrics data source, so no infrastructure or service dashboards |
@@ -1205,6 +1307,9 @@ flowchart LR
 | RQ queue backlog | `redis_key_size{key=~"rq:queue:.*"} > 1000` | 10m |
 | Gateway 5xx ratio | `sum(rate(envoy_cluster_upstream_rq_xx{envoy_response_code_class="5"}[5m])) / sum(rate(envoy_cluster_upstream_rq_total[5m])) > 0.05` | 5m |
 | Log shipping failing | `increase(loki_write_dropped_entries_total[10m]) > 0` | 0m |
+| Aggregated API unavailable | `max by (name) (aggregator_unavailable_apiservice) > 0` | 5m |
+| Control-plane certificate expiring | `x509_cert_not_after - time() < 30 * 86400` (x509-certificate-exporter on the masters, reading `/var/snap/microk8s/current/certs`) | 1h |
+| Node disk filling | `node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.15` | 15m |
 | Certificate expiring (once TLS is on) | `certmanager_certificate_expiration_timestamp_seconds - time() < 14 * 86400` | 1h |
 
 The quick fix for the current Alloy config looks like this. Repeat the `clustering` block in every
@@ -1248,6 +1353,7 @@ loki.write "default" {
 | Transport | No TLS at the edge; plain-HTTP registry; logs go to Loki over plain HTTP across the internet |
 | Observability | Loki on `38.109.10.127` has no authentication: anyone who can reach it can read or push logs for every site |
 | Hosts | SSH password login enabled by cloud-init |
+| Certificates | MicroK8s control-plane certificates renewed 2026-12-22 (earliest expiry 2027-12-10). Nothing monitors their expiry yet |
 | Cluster | No NetworkPolicies, no Pod Security Admission. Third-party images on moving tags (`osrm-backend:latest`, `maplibre/martin:latest`, `nginx:stable-alpine`) |
 
 ### Production-ready suggestions
@@ -1293,6 +1399,8 @@ flowchart LR
 | rqlite | 1 replica, no persistence | Data lost on restart | 3 replicas, persistent |
 | Registry | One external host | With version tags (`IfNotPresent`), pods restart on nodes that already have the image. New nodes and new versions can't pull | Harbor + mirror |
 | Loki + Grafana | One external host, shared by every site | No logs or dashboards for any site | Object storage, backups, HA later |
+| Control-plane certificates | Renewed 2026-12-22, no expiry alert | An expired `front-proxy-client.crt` breaks metrics and autoscaling through that master. An expired `server.crt` breaks all API access to it | Expiry alert 30 days ahead, yearly renewal |
+| worker4 | Only node with room for Redis (9Gi) and Portainer's local volume | Redis down, so tis-api-grpc crash-loops; Portainer down | Smaller Redis (TTLs) or a second large node; Portainer on NFS |
 
 ### Production-ready suggestions
 
@@ -1329,7 +1437,7 @@ flowchart TB
 ### Prerequisites
 
 - Access to the Proxmox cluster.
-- Terraform 1.x, Ansible (ansible-core 2.14 or later, with the `kubernetes.core` collection), kubectl and **Helm 4** (v4.2.4 on db1; Helm 3 works, but use `--atomic` instead of `--rollback-on-failure`).
+- Terraform 1.x, Ansible (ansible-core 2.14 or later, with the `kubernetes.core` collection), kubectl and **Helm 4** (v4.3.3 on db1, previous binary kept as `/usr/local/bin/helm-v4.2.4.bak`; Helm 3 works, but use `--atomic` instead of `--rollback-on-failure`).
 - SSH access to the VMs.
 
 ### Step 1: Infrastructure (Terraform)
@@ -1351,6 +1459,7 @@ cd ansible-playbook
 ansible-playbook playbooks/install_microk8s.yml
 ansible-playbook playbooks/private-registry-setup.yml
 kubectl get nodes          # wait until every node is Ready
+ansible all -i inventory.yml -b -m command -a "snap refresh --hold microk8s"   # no unattended MicroK8s updates
 
 ansible-playbook playbooks/nfs.yml
 ansible-playbook playbooks/mk8s-addons.yml
@@ -1429,6 +1538,7 @@ Run these on `sand-office-db1` as root (`sudo su`), from `/home/sand-office-db1/
 | Release new image versions | `python3 scripts/tis-release.py --check`, then `python3 scripts/tis-release.py` |
 | Apply chart or config changes | `helm upgrade tis tis` (restarts only what changed) |
 | Restart everything | `helm upgrade tis tis --set restartedAt=$(date +%s) --wait --timeout 10m` |
+| Restart everything, don't wait | `helm upgrade tis tis --set restartedAt=$(date +%s)`, then `kubectl get pods -w` (returns in about 10 s) |
 | Restart one workload | `kubectl rollout restart deployment/tis-api-grpc` (`statefulset/` for tis-web and tis-platform) |
 | Watch a rollout | `kubectl rollout status deployment/services-api-grpc` |
 | Release history and rollback | `helm history tis`, then `helm rollback tis <revision>` |
@@ -1443,6 +1553,10 @@ Run these on `sand-office-db1` as root (`sudo su`), from `/home/sand-office-db1/
 | Envoy proxies | `kubectl -n envoy-gateway-system get pods,svc` |
 | Build machine: push a version | `tis-push tis-api` (`--minor`, `--major`, `--list`, `--dry-run`) |
 | Build machine: free disk | `docker-cleanup` (never `docker system prune -a`) |
+| Certificate expiry (on each master) | `sudo microk8s refresh-certs -c` (SSH from db1: `ssh itspe@192.168.75.101`, `.102`, `.103`) |
+| Renew a certificate (one master at a time) | `sudo cp -a /var/snap/microk8s/current/certs /root/certs-backup-$(date +%F) && sudo microk8s refresh-certs -e front-proxy-client.crt` (or `server.crt`); undo with `--undo` |
+| MicroK8s update hold | `snap list microk8s` (Notes shows `held`); set it with `sudo snap refresh --hold microk8s` |
+| Upgrade MicroK8s | Follow [`docs/microk8s-upgrade-plan.md`](docs/microk8s-upgrade-plan.md) |
 
 ### Troubleshooting
 
@@ -1452,6 +1566,8 @@ Run these on `sand-office-db1` as root (`sudo su`), from `/home/sand-office-db1/
 - **`helm upgrade` fails with "must be less than or equal to memory limit of 0":** an empty `limits.memory` in a template. Leave the key out instead (see [section 10](#10-delivery-releases-and-images)).
 - **A Helm revision shows `failed` although the pods are fine:** run `helm upgrade tis tis` again with the same values. It records a `deployed` revision without restarting anything.
 - **A pod runs an unexpected image:** `kubectl get pod <pod> -o jsonpath='{.status.containerStatuses[*].imageID}'` shows the digest, and `tis-push <image> --list` on the build machine shows the versions.
+- **`kubectl top` fails, or an APIService shows `False`:** look for `x509: certificate has expired` in the metrics-server or KEDA logs. That means a master's `front-proxy-client.crt` has expired. Run `sudo microk8s refresh-certs -c` on each master and renew it there. To test one API server: `kubectl --server=https://192.168.75.10x:16443 --insecure-skip-tls-verify get --raw /apis/metrics.k8s.io/v1beta1/nodes`.
+- **`helm upgrade --wait` doesn't return:** it waits until every pod is ready, up to the timeout. `kubectl get pods | grep -vE "Running|Completed"` shows what it's waiting for. Leave out `--wait` to return straight away.
 - **Terraform or Ansible errors:** check that the Proxmox API and the VMs are reachable, and that the credentials are valid.
 
 ---
@@ -1460,14 +1576,21 @@ Run these on `sand-office-db1` as root (`sudo su`), from `/home/sand-office-db1/
 
 Done in December 2026: probe and rollout tuning, graceful shutdown, memory requests on every `tis`
 pod, the Redis memory request, versioned images with release tooling, the build cache fix, the
-tis-platform database port and the gateway cutover.
+tis-platform database port, the gateway cutover, Helm 4.3.3, the csi-driver-nfs, KEDA and Alloy
+upgrades, renewed control-plane certificates, and a hold on automatic MicroK8s updates.
 
 ```mermaid
 flowchart LR
+    subgraph done["Done: December 2026"]
+        d1["Fast rollouts,<br/>memory requests"]
+        d2["Versioned images,<br/>release tooling"]
+        d3["Envoy Gateway edge"]
+        d4["Chart upgrades, certificates<br/>renewed, MicroK8s held"]
+    end
     subgraph p0["P0: now, security and safety"]
         a1["Rotate committed secrets,<br/>move to External Secrets"]
         a2["Secure Loki: auth, tenants, TLS"]
-        a3["Metrics + alerting:<br/>k8s-monitoring, starter rules"]
+        a3["Metrics + alerting:<br/>k8s-monitoring, starter rules,<br/>certificate expiry"]
         a4["MySQL + NAS backups,<br/>tested restore"]
         a5["Fix Alloy: typo, clustering,<br/>cluster label"]
     end
@@ -1478,6 +1601,7 @@ flowchart LR
         b4["HPAs on CPU, PDB fixes,<br/>client gRPC retries"]
         b5["TLS at the gateway,<br/>NetworkPolicies"]
         b6["JSON logs to stdout,<br/>node-local collection"]
+        b7["MicroK8s 1.35 then 1.36,<br/>containerd 2"]
     end
     subgraph p2["P2: process and scale"]
         c1["CI checks, scanned,<br/>signed images, Harbor"]
@@ -1485,6 +1609,7 @@ flowchart LR
         c3["KEDA worker autoscaling"]
         c4["Split tis-platform,<br/>tracing, SLOs"]
     end
+    done --> p0
     p0 --> p1 --> p2
 ```
 
@@ -1495,6 +1620,7 @@ flowchart LR
 | P0 | Metrics and alerting (k8s-monitoring or kube-prometheus-stack) with the starter rules | [11](#11-observability-logging-metrics-and-alerting) |
 | P0 | Fix the Alloy configuration (typo, clustering, `cluster` label, requests) | [11](#11-observability-logging-metrics-and-alerting) |
 | P0 | MySQL and NAS backups with a tested restore | [8](#8-storage), [9](#9-data-layer) |
+| P0 | Alerts on certificate expiry and unavailable aggregated APIs | [4](#4-cluster-layer-microk8s-and-ansible), [11](#11-observability-logging-metrics-and-alerting) |
 | P0 | Turn on rqlite persistence | [5](#5-shared-platform-services) |
 | P1 | Redis: TTLs on cache keys, split cache and queue, Sentinel | [5](#5-shared-platform-services), [9](#9-data-layer) |
 | P1 | HPAs on CPU; PDBs that allow drains; gRPC client retries | [6.1](#61-tis-chart-core-platform) |
@@ -1502,7 +1628,9 @@ flowchart LR
 | P1 | MySQL replica with a router; rqlite x3 | [9](#9-data-layer), [5](#5-shared-platform-services) |
 | P1 | TLS at the gateway; NetworkPolicies; EMQX client auth; device gateway | [7](#7-networking-and-traffic), [5](#5-shared-platform-services) |
 | P1 | JSON logs to stdout, node-local log collection, longer log retention | [11](#11-observability-logging-metrics-and-alerting) |
-| P1 | Rolling node maintenance; snap refresh window; datastore backups | [4](#4-cluster-layer-microk8s-and-ansible) |
+| P1 | Rolling node maintenance (MicroK8s updates now held); datastore backups | [4](#4-cluster-layer-microk8s-and-ansible) |
+| P1 | MicroK8s 1.34 → 1.35 → 1.36 (containerd 2), following the runbook | [4](#4-cluster-layer-microk8s-and-ansible), [`docs/microk8s-upgrade-plan.md`](docs/microk8s-upgrade-plan.md) |
+| P1 | NFS as the default StorageClass; Portainer to NFS; remove orphaned PVCs; free disk on worker2–4 | [8](#8-storage), [4](#4-cluster-layer-microk8s-and-ansible) |
 | P2 | CI checks; scanned and signed images; Harbor with immutable tags | [10](#10-delivery-releases-and-images) |
 | P2 | One chart with per-site values; GitOps for every app | [10](#10-delivery-releases-and-images) |
 | P2 | KEDA autoscaling for workers; split tis-platform; tracing and SLOs | [6](#6-application-layer), [11](#11-observability-logging-metrics-and-alerting) |
@@ -1538,3 +1666,10 @@ flowchart LR
 | 23 | Empty leftover namespaces `ingress-nginx` and `rq-dashboard` | cluster | Open |
 | 24 | The source of the old `:sand` image pushes is unknown; the chart no longer uses `:sand`, so those pushes should move to `tis-push` | build process | Open |
 | 25 | The planned CI workflow in `tis-v2-release/docs/ci` would overwrite an existing tag if its version counter starts below the registry's highest version | `compose-build-release.yml` | Open, before enabling CI |
+| 26 | `front-proxy-client` certificates on master1 and master2 expired on 2026-12-10, breaking metrics-server and KEDA through those masters | MicroK8s certificates | **Fixed** 2026-12-22 (all masters renewed). No expiry alert yet |
+| 27 | Snap auto-refresh could update Kubernetes and containerd on every node at once | MicroK8s snap | **Fixed**: held on all nodes |
+| 28 | containerd 1.7.29 is past upstream end of life; MicroK8s 1.35 brings containerd 2.1 | MicroK8s snap | Open, see [`docs/microk8s-upgrade-plan.md`](docs/microk8s-upgrade-plan.md) |
+| 29 | `microk8s-hostpath` is the default StorageClass: Portainer's data is tied to worker4, and 7 orphaned hostpath PVCs from 2026-07-02 hold local disk | cluster | Open |
+| 30 | worker2–4 disks at 82–84% used, just under kubelet's 85% image-cleanup threshold | nodes | Open |
+| 31 | `private-registry-setup.yml` stops and starts MicroK8s on every node at once; the nodes also trust an undocumented registry, `103.110.127.42:5000` | `ansible-playbook/playbooks/private-registry-setup.yml` | Open |
+| 32 | KEDA 2.18 was older than the cluster's Kubernetes 1.34 and had a critical CVE | `playbooks/tis_services/keda.yml` | **Fixed**: 2.21.2 |
