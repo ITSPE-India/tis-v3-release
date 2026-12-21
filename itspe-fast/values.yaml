@@ -83,12 +83,12 @@ services:
 #############################
 # Old ingress-nginx Ingress (/evaluation_api). Set to false at cutover.
 legacyIngress:
-  enabled: true
+  enabled: false
 
 # Routes on the Envoy gateway created by the tis chart (gateway.web in tis/values.yaml).
 # Enable only after gateway.enabled is true in the tis chart.
 gateway:
-  enabled: false
+  enabled: true
   name: tis-gateway
   # Listener(s) for /evaluation_api: [http], or [https] / [http, https] once TLS is on in the tis chart
   sectionNames: [http]

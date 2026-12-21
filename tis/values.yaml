@@ -223,13 +223,13 @@ common:
 # Old ingress-nginx Ingress (/gui, /uploads, /models). Set to false at cutover,
 # once the Envoy gateway owns 192.168.75.200.
 legacyIngress:
-  enabled: true
+  enabled: false
 
 # Gateway API on Envoy Gateway (replaces ingress-nginx, which is retired upstream).
 # Run ansible-playbook playbooks/tis_services/envoy-gateway.yml BEFORE enabling:
 # without the Gateway API / Envoy Gateway CRDs the whole ArgoCD sync of this app fails.
 gateway:
-  enabled: false
+  enabled: true
   className: eg
 
   # Browser, API and gRPC traffic
@@ -238,7 +238,7 @@ gateway:
     # MetalLB IP for the Envoy Service (required when enabled).
     # Parallel run: a free test IP (also listed in gateway_pool_ips in group_vars).
     # Cutover: 192.168.75.200 (after it is released by ingress-nginx).
-    ip: ""
+    ip: "192.168.75.200"
     replicas: 2
     autoscaling:
       enabled: false
