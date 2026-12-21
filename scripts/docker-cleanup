@@ -1,0 +1,14 @@
+#!/bin/bash
+# Free disk on the TIS build machine WITHOUT wiping the build cache.
+#
+# `docker system prune -a` also deletes the BuildKit cache. The next build then re-creates every
+# dependency layer (~200 MB per image) with new digests, and every cluster node downloads them
+# all again (about 5 minutes per release). With the cache kept, an unchanged dependency layer is
+# byte-identical between builds, so nodes download only the small application layers.
+# BuildKit also trims its own cache: it keeps 27 GiB of disk free and drops entries after 60 days.
+set -e
+echo "== before"; docker system df
+docker container prune -f --filter until=24h     # stopped containers, older than a day
+docker image prune -a -f --filter until=336h     # images no container uses, older than 14 days
+docker builder prune -f --filter until=720h      # build cache not used for 30 days
+echo "== after"; docker system df

@@ -15,7 +15,8 @@ kind: PodDisruptionBudget
 metadata:
   name: {{ .Values.serviceEndpoints.tisApi.apiHost }}
 spec:
-  minAvailable: 2
+  # tis-api runs 1 replica; 2 could never be met (blocked node drains and helm --wait).
+  minAvailable: 1
   selector:
     matchLabels:
       app: {{ .Values.serviceEndpoints.tisApi.apiHost }}

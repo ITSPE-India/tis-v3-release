@@ -1,0 +1,10 @@
+[Unit]
+Description=Release new minor/patch versions of the TIS images (scripts/tis-release.py)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=KUBECONFIG=/root/.kube/config
+ExecStart=/usr/bin/python3 /home/sand-office-db1/tis-v3-release/scripts/tis-release.py
+TimeoutStartSec=20min

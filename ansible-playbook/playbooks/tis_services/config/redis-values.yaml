@@ -307,7 +307,7 @@ master:
   resources:
     requests:
       cpu: 2
-      memory: 2000Mi
+      memory: 9Gi   # Redis holds ~7.2-7.5 GiB (Dec 2026); request what it really uses so the scheduler does not overpack its node
    # limits:
    #   cpu: 4
    #   memory: 10000Mi

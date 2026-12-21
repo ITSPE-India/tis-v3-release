@@ -1,0 +1,12 @@
+# Checks the registry every 5 minutes and releases new minor/patch versions.
+# Enable:  sudo cp scripts/systemd/tis-release.* /etc/systemd/system/ && sudo systemctl enable --now tis-release.timer
+# Pause:   sudo systemctl stop tis-release.timer      Log: journalctl -u tis-release  or  /var/log/tis-release.log
+[Unit]
+Description=Release new TIS image versions every 5 minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target

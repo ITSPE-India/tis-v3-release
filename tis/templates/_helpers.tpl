@@ -1,4 +1,49 @@
 {{/*
+Restart switch. Every pod template includes this annotation, so a new value of
+.Values.restartedAt rolls every Deployment and StatefulSet in the chart:
+  helm upgrade tis tis --set restartedAt=$(date +%s)
+Empty (the default) renders nothing.
+*/}}
+{{/*
+Memory request only (no CPU request, no limit), so the scheduler can see what a pod
+really uses. Renders nothing when the value is empty.
+Usage: {{- include "tis.memoryRequest" .Values.services.tisWeb.resources.requests.memory | nindent 8 }}
+*/}}
+{{- define "tis.memoryRequest" -}}
+{{- with . -}}
+resources:
+  requests:
+    memory: {{ . | quote }}
+{{- end -}}
+{{- end -}}
+
+{{/*
+Memory request for one tis-platform container: its own entry in
+services.tisPlatform.memoryRequests, else that map's "default".
+*/}}
+{{- define "tis.platformMemoryRequest" -}}
+{{- $m := .root.Values.services.tisPlatform.memoryRequests | default dict -}}
+{{- include "tis.memoryRequest" (get $m .name | default (get $m "default")) -}}
+{{- end -}}
+
+{{/*
+Pull policy from the image tag. A version tag (v1.2.3 or 1.2.3) is never overwritten, so the
+node pulls it once (IfNotPresent) and pods restart even when the registry is unreachable.
+A moving tag (sand, latest) has to be checked against the registry on every start (Always).
+*/}}
+{{- define "tis.pullPolicy" -}}
+{{- if regexMatch `:v?[0-9]+\.[0-9]+\.[0-9]+$` . -}}IfNotPresent{{- else -}}Always{{- end -}}
+{{- end -}}
+
+{{- define "tis.restartAnnotation" -}}
+{{- with .Values.restartedAt -}}
+{{- /* --set gives an integer, but Helm hands a reused value back as a float (1.797873958e+09):
+       print both the same way, or the next plain upgrade would restart everything again. */ -}}
+tis/restarted-at: {{ if kindIs "float64" . }}{{ printf "%.0f" . | quote }}{{ else }}{{ toString . | quote }}{{ end }}
+{{- end -}}
+{{- end -}}
+
+{{/*
 Gateway API helpers (Envoy Gateway). See the "gateway" block in values.yaml.
 */}}
 

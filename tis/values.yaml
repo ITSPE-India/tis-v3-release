@@ -33,20 +33,29 @@ serviceEndpoints:
       port: 3000
       nodePort: 30300
 
+# Restart switch: a new value restarts every Deployment and StatefulSet of the
+# chart, e.g. to pick up new :sand images:
+#   helm upgrade tis tis --set restartedAt=$(date +%s)
+# A plain "helm upgrade tis tis" restarts only what changed.
+restartedAt: ""
 
 registy: 38.109.10.122:5000
+# Images use version tags (vMAJOR.MINOR.PATCH) that are never overwritten. The build
+# machine pushes them with `tis-push`; `scripts/tis-release.py` on db1 moves the tags below to
+# the newest minor/patch version in the registry and runs helm, which restarts only the
+# workloads whose image changed. Add `autoRelease: false` under a service to hold it.
 services:
   tisApiGrpc:
 #    image: tis-api:v3.95.0
 #    image: tis-api:bilaspur
-    image: tis-api:sand
+    image: tis-api:v3.95.1
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
     resources:
       requests:
         cpu: 
-        memory: "" 
+        memory: "512Mi"   # measured 410-620Mi per pod
       limits:
         cpu:
         memory: ""
@@ -72,14 +81,14 @@ services:
 
   servicesApi:
 #    image: services-api:v3.95.0
-    image: services-api:sand
+    image: services-api:v3.95.1
     minReplicas: 4
     maxReplicas: 8
     logPvcSize: 3Gi
     resources:
       requests:
         cpu: 0.5
-        memory: ""
+        memory: "128Mi"   # measured ~100Mi per pod
       limits:
         cpu: "" 
         memory: ""
@@ -92,13 +101,20 @@ services:
   tisPlatform:
     name: tis-platform
 #    image: platform-algo-container:v3.95.0
-    image: platform-algo-container:sand
+    image: platform-algo-container:v3.95.1
     logPvcSize: 5Gi
+    # Memory request per container (7 containers, ~410Mi measured in total).
+    memoryRequests:
+      default: 64Mi                  # measured 36-62Mi
+      itspe-home-nms-adapter: 192Mi  # measured ~134Mi
 
   tisWeb:
     image: tis-hhvm:v3.95.1
 #    image: tis-hhvm:sand
     logPvcSize: 2Gi
+    resources:
+      requests:
+        memory: "128Mi"   # measured ~108Mi
     config:
       WebGlobalConfig:
         v2Url: ""
@@ -112,8 +128,8 @@ services:
     maxReplicas: 0
     resources:
       requests:
-        cpu: 0.5
-        memory: ""
+        cpu: 0.5          # not applied: the vasd template renders only the memory request
+        memory: "64Mi"    # measured ~38Mi
       limits:
         cpu: ""
         memory: ""
@@ -165,10 +181,16 @@ services:
     name: tis-platform-rq-worker
     replicas: 2
     logPvcSize: 3
+    resources:
+      requests:
+        memory: "128Mi"   # measured ~95-100Mi per pod
   tisApiRQ:
     name: tis-api-rq-worker
     replicas: 2
     logPvcSize: 3
+    resources:
+      requests:
+        memory: "128Mi"   # measured ~52Mi idle; runs tis-api jobs
 
 
 ######################

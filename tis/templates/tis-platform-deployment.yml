@@ -14,16 +14,22 @@ spec:
         app: {{ .Values.services.tisPlatform.name }}
       annotations:
         checksum/tis-platform: {{ include (print $.Template.BasePath "/configmaps/tis-platform.yaml") . | sha256sum }}
+        {{- include "tis.restartAnnotation" . | nindent 8 }}
     spec:
+      # The StatefulSet only starts the new pod once the old one is gone. Some adapters
+      # ignore SIGTERM and sat out the full 30s default before being killed anyway.
+      terminationGracePeriodSeconds: 10
       initContainers:
       - name: wait-for-tis-api
-        image: busybox:latest
+        image: busybox:1.37
+        imagePullPolicy: IfNotPresent
         command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
       containers:
       #itspe-mqtt-listener
       - name: itspe-mqtt-listener
         image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
-        imagePullPolicy: Always
+        imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.tisPlatform.image }}
+        {{- include "tis.platformMemoryRequest" (dict "root" $ "name" "itspe-mqtt-listener") | nindent 8 }}
         command: ["/usr/local/bin/itspe-mqtt-listener"]
         env:
         - name: TZ
@@ -54,7 +60,8 @@ spec:
       #itspe-home-nms-adapter
       - name: itspe-home-nms-adapter
         image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
-        imagePullPolicy: Always
+        imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.tisPlatform.image }}
+        {{- include "tis.platformMemoryRequest" (dict "root" $ "name" "itspe-home-nms-adapter") | nindent 8 }}
         command: ["/usr/local/bin/itspe-home-nms-adapter"]
         env:
         - name: TZ
@@ -85,7 +92,8 @@ spec:
       #itspe-home-telemetry
       - name: itspe-home-telemetry
         image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
-        imagePullPolicy: Always
+        imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.tisPlatform.image }}
+        {{- include "tis.platformMemoryRequest" (dict "root" $ "name" "itspe-home-telemetry") | nindent 8 }}
         command: ["/usr/local/bin/itspe-home-telemetry"]
         env:
         - name: TZ
@@ -117,7 +125,8 @@ spec:
       #itspe-home-atcs-utc-signal-sync
       - name: itspe-home-atcs-utc-signal-sync
         image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
-        imagePullPolicy: Always
+        imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.tisPlatform.image }}
+        {{- include "tis.platformMemoryRequest" (dict "root" $ "name" "itspe-home-atcs-utc-signal-sync") | nindent 8 }}
         command: ["/usr/local/bin/itspe-home-atcs-utc-signal-sync"]
         env:
         - name: TZ
@@ -149,7 +158,8 @@ spec:
       #itspe-home-atcs-junction-control-scheduler
       - name: itspe-home-atcs-junction-control-scheduler
         image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
-        imagePullPolicy: Always
+        imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.tisPlatform.image }}
+        {{- include "tis.platformMemoryRequest" (dict "root" $ "name" "itspe-home-atcs-junction-control-scheduler") | nindent 8 }}
         command: ["/usr/local/bin/itspe-home-atcs-junction-control-scheduler"]
         env:
         - name: TZ
@@ -181,7 +191,8 @@ spec:
       #itspe-home-met-adapters 
       - name: itspe-home-met-adapters
         image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
-        imagePullPolicy: Always
+        imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.tisPlatform.image }}
+        {{- include "tis.platformMemoryRequest" (dict "root" $ "name" "itspe-home-met-adapters") | nindent 8 }}
         command: ["/usr/local/bin/itspe-home-met-adapters"]
         env:
         - name: TZ
@@ -213,7 +224,8 @@ spec:
 #itspe-home-gps-blackbox-tm77-IN-AIS140-adapter
       - name: itspe-home-gps-blackbox-tm77-in-ais140-adapter
         image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
-        imagePullPolicy: Always
+        imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.tisPlatform.image }}
+        {{- include "tis.platformMemoryRequest" (dict "root" $ "name" "itspe-home-gps-blackbox-tm77-in-ais140-adapter") | nindent 8 }}
         command: ["/usr/local/bin/itspe-home-gps-blackbox-tm77-IN-AIS140-adapter"]
 #        command: ["sleep", "infinity"]
 

@@ -4,6 +4,13 @@ kind: Deployment
 metadata:
   name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
 spec:
+  # Replace all replicas in one round: 2 extra pods plus 2 old ones replaced at once,
+  # while 2 old pods keep serving.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 50%
+      maxUnavailable: 50%
   selector:
     matchLabels:
       app: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
@@ -13,18 +20,32 @@ spec:
         app: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
       annotations:
         checksum/tis-api: {{ include (print $.Template.BasePath "/configmaps/tis-api.yaml") . | sha256sum }}
+        {{- include "tis.restartAnnotation" . | nindent 8 }}
     spec:
       containers:
       - name: {{ .Values.serviceEndpoints.tisApi.grpcHost }}
         image: {{ .Values.registy }}/{{ .Values.services.tisApiGrpc.image }}
-        imagePullPolicy: Always
+        imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.tisApiGrpc.image }}
         command: ["/usr/local/bin/tis-api-grpc"]
+        # Keep serving for 10s after the pod is taken out of the Service, so clients
+        # never hit a pod that has already stopped listening.
+        lifecycle:
+          preStop:
+            exec:
+              command: ["sleep", "10"]
+        # Empty values are left out: an empty limit is read as 0 and rejects any request.
         resources:
           requests:
-            cpu: {{ .Values.services.tisApiGrpc.resources.requests.cpu }}
-            memory: {{ .Values.services.tisApiGrpc.resources.requests.memory }}
-          limits: 
-            memory: {{ .Values.services.tisApiGrpc.resources.limits.memory }}
+            {{- with .Values.services.tisApiGrpc.resources.requests.cpu }}
+            cpu: {{ . }}
+            {{- end }}
+            {{- with .Values.services.tisApiGrpc.resources.requests.memory }}
+            memory: {{ . }}
+            {{- end }}
+          {{- with .Values.services.tisApiGrpc.resources.limits.memory }}
+          limits:
+            memory: {{ . }}
+          {{- end }}
 
         env:
         - name: TZ
@@ -32,24 +53,32 @@ spec:
         ports:
         - name: grpc
           containerPort: {{ .Values.serviceEndpoints.tisApi.grpcPort }}
-          
+
+        # startupProbe checks every 5s (up to 5 min) instead of a fixed 60s wait;
+        # readiness and liveness only start once it has passed.
+        startupProbe:
+          exec:
+            command:
+              - "python3"
+              - "/opt/health-check.py"
+          periodSeconds: 5
+          failureThreshold: 60
+          timeoutSeconds: 10
+
         readinessProbe:
           exec:
             command:
               - "python3"
               - "/opt/health-check.py"
-          initialDelaySeconds: 60
-          periodSeconds: 30
+          periodSeconds: 10
           failureThreshold: 3
           timeoutSeconds: 10
-
 
         livenessProbe:
           exec:
             command:
               - "python3"
               - "/opt/health-check.py"
-          initialDelaySeconds: 120
           periodSeconds: 60
           failureThreshold: 2
           timeoutSeconds: 10
@@ -109,10 +138,12 @@ spec:
         app: {{ .Values.serviceEndpoints.tisApi.apiHost }}
       annotations:
         checksum/tis-api: {{ include (print $.Template.BasePath "/configmaps/tis-api.yaml") . | sha256sum }}
+        {{- include "tis.restartAnnotation" . | nindent 8 }}
     spec:
       initContainers:
         - name: wait-for-tis-api-grpc
-          image: busybox
+          image: busybox:1.37
+          imagePullPolicy: IfNotPresent
           command:
             - sh
             - -c
@@ -127,8 +158,12 @@ spec:
       containers:
       - name: {{ .Values.serviceEndpoints.tisApi.apiHost }}
         image: {{ .Values.registy }}/{{ .Values.services.tisApiGrpc.image }}
-        imagePullPolicy: Always
+        imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.tisApiGrpc.image }}
         command: ["/usr/local/bin/tis-api-web"]
+        lifecycle:
+          preStop:
+            exec:
+              command: ["sleep", "10"]
         resources:
           requests:
             cpu: {{ .Values.services.tisApiWeb.resources.requests.cpu }}
@@ -141,24 +176,29 @@ spec:
         - name: api
           containerPort: {{ .Values.serviceEndpoints.tisApi.apiPort }}
 
+        startupProbe:
+          httpGet:
+            path: /tis/docs
+            port: {{ .Values.serviceEndpoints.tisApi.apiPort }}
+            scheme: HTTP
+          periodSeconds: 3
+          timeoutSeconds: 5
+          failureThreshold: 100
 
         readinessProbe:
           httpGet:
             path: /tis/docs
             port: {{ .Values.serviceEndpoints.tisApi.apiPort }}
             scheme: HTTP
-          initialDelaySeconds: 10
-          periodSeconds: 30
+          periodSeconds: 10
           timeoutSeconds: 5
           failureThreshold: 3
-
 
         livenessProbe:
           httpGet:
             path: /tis/docs
             port: {{ .Values.serviceEndpoints.tisApi.apiPort }}
             scheme: HTTP
-          initialDelaySeconds: 120
           periodSeconds: 60
           failureThreshold: 2
           timeoutSeconds: 10
@@ -204,6 +244,12 @@ kind: Deployment
 metadata:
   name: {{ .Values.serviceEndpoints.servicesApi.host }}
 spec:
+  # Replace all replicas in one round (see tis-api-grpc).
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 50%
+      maxUnavailable: 50%
   selector:
     matchLabels:
       app: {{ .Values.serviceEndpoints.servicesApi.host }}
@@ -213,22 +259,35 @@ spec:
         app: {{ .Values.serviceEndpoints.servicesApi.host }}
       annotations:
         checksum/services-api: {{ include (print $.Template.BasePath "/configmaps/services-api.yaml") . | sha256sum }}
+        {{- include "tis.restartAnnotation" . | nindent 8 }}
     spec:
       initContainers:
       - name: wait-for-{{ .Values.serviceEndpoints.servicesApi.host }}
-        image: busybox:latest
+        image: busybox:1.37
+        imagePullPolicy: IfNotPresent
         command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
       containers:
       - name: {{ .Values.serviceEndpoints.servicesApi.host }}
         image: {{ .Values.registy }}/{{ .Values.services.servicesApi.image }}
-        imagePullPolicy: Always
+        imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.servicesApi.image }}
         command: ["/usr/local/bin/itspe-tis-services-grpc-server"]
+        lifecycle:
+          preStop:
+            exec:
+              command: ["sleep", "10"]
+        # Empty values are left out: an empty limit is read as 0 and rejects any request.
         resources:
           requests:
-            cpu: {{ .Values.services.servicesApi.resources.requests.cpu | default "" }}
-            memory: {{ .Values.services.servicesApi.resources.requests.memory | default "" }}
+            {{- with .Values.services.servicesApi.resources.requests.cpu }}
+            cpu: {{ . }}
+            {{- end }}
+            {{- with .Values.services.servicesApi.resources.requests.memory }}
+            memory: {{ . }}
+            {{- end }}
+          {{- with .Values.services.servicesApi.resources.limits.memory }}
           limits:
-            memory: {{ .Values.services.servicesApi.resources.limits.memory | default "" }}
+            memory: {{ . }}
+          {{- end }}
 
         env:
         - name: TZ 
@@ -236,23 +295,29 @@ spec:
         ports:
         - containerPort: {{ .Values.serviceEndpoints.servicesApi.grpcPort }}
 
+        startupProbe:
+          exec:
+            command:
+              - "python3"
+              - "/opt/health-check.py"
+          periodSeconds: 5
+          failureThreshold: 60
+          timeoutSeconds: 10
+
         readinessProbe:
           exec:
             command:
               - "python3"
               - "/opt/health-check.py"
-          initialDelaySeconds: 60
-          periodSeconds: 30
+          periodSeconds: 10
           failureThreshold: 3
           timeoutSeconds: 10
-
 
         livenessProbe:
           exec:
             command:
               - "python3"
               - "/opt/health-check.py"
-          initialDelaySeconds: 120
           periodSeconds: 60
           failureThreshold: 2
           timeoutSeconds: 10
@@ -308,16 +373,19 @@ spec:
         app: {{ .Values.serviceEndpoints.vasd.host }}
       annotations:
         checksum/services-api: {{ include (print $.Template.BasePath "/configmaps/services-api.yaml") . | sha256sum }}
+        {{- include "tis.restartAnnotation" . | nindent 8 }}
     spec:
       initContainers:
       - name: wait-for-{{ .Values.serviceEndpoints.vasd.host }}
-        image: busybox:latest
+        image: busybox:1.37
+        imagePullPolicy: IfNotPresent
         command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
       containers:
       - name: {{ .Values.serviceEndpoints.vasd.host }}
         image: {{ .Values.registy }}/{{ .Values.services.servicesApi.image }}
-        imagePullPolicy: Always
+        imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.servicesApi.image }}
         command: ["/usr/local/bin/itspe-home-spd-receiver"]
+        {{- include "tis.memoryRequest" .Values.services.vasd.resources.requests.memory | nindent 8 }}
 #        resources:
 #          requests:
 #            cpu: {{ .Values.services.servicesApi.resources.requests.cpu | default "" }}
@@ -330,13 +398,22 @@ spec:
           value: Asia/Kolkata
         ports:
         - containerPort: {{ .Values.serviceEndpoints.vasd.port }}
+        startupProbe:
+          exec:
+            command:
+              - /bin/sh
+              - -c
+              - "curl -s -o /dev/null -w '%{http_code}' http://localhost:{{ .Values.serviceEndpoints.vasd.port }}/ | grep -E '^(200|404)$'"
+          periodSeconds: 3
+          timeoutSeconds: 5
+          failureThreshold: 100
+
         readinessProbe:
           exec:
             command:
               - /bin/sh
               - -c
               - "curl -s -o /dev/null -w '%{http_code}' http://localhost:{{ .Values.serviceEndpoints.vasd.port }}/ | grep -E '^(200|404)$'"
-          initialDelaySeconds: 10
           periodSeconds: 15
           timeoutSeconds: 5
           failureThreshold: 3
@@ -348,14 +425,10 @@ spec:
               - /bin/sh
               - -c
               - "curl -s -o /dev/null -w '%{http_code}' http://localhost:{{ .Values.serviceEndpoints.vasd.port }}/ | grep -E '^(200|404)$'"
-          initialDelaySeconds: 10
           periodSeconds: 15
-          timeoutSeconds: 5
+          timeoutSeconds: 10
           failureThreshold: 3
           successThreshold: 1
-
-          failureThreshold: 3
-          timeoutSeconds: 10
 
         volumeMounts:
         - name: itspe-logger-config
@@ -409,11 +482,13 @@ spec:
         app: {{ .Values.serviceEndpoints.tisWeb.host }}
       annotations:
         checksum/tis-web: {{ include (print $.Template.BasePath "/configmaps/tis-web.yaml") . | sha256sum }}
+        {{- include "tis.restartAnnotation" . | nindent 8 }}
     spec:
       containers:
       - name: {{ .Values.serviceEndpoints.tisWeb.host }}
         image: {{ .Values.registy }}/{{ .Values.services.tisWeb.image }}
-        imagePullPolicy: Always
+        imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.tisWeb.image }}
+        {{- include "tis.memoryRequest" .Values.services.tisWeb.resources.requests.memory | nindent 8 }}
         env:
         - name: TZ
           value: Asia/Kolkata
@@ -421,23 +496,29 @@ spec:
         - name: web
           containerPort: {{ .Values.serviceEndpoints.tisWeb.port }}
 
+        startupProbe:
+          httpGet:
+            path: /gui/html/index.html
+            port: {{ .Values.serviceEndpoints.tisWeb.port }}
+            scheme: HTTP
+          periodSeconds: 3
+          timeoutSeconds: 5
+          failureThreshold: 100
+
         readinessProbe:
           httpGet:
             path: /gui/html/index.html
             port: {{ .Values.serviceEndpoints.tisWeb.port }}
             scheme: HTTP
-          initialDelaySeconds: 10
-          periodSeconds: 30
+          periodSeconds: 10
           timeoutSeconds: 5
           failureThreshold: 3
-
 
         livenessProbe:
           httpGet:
             path: /gui/html/index.html
             port: {{ .Values.serviceEndpoints.tisWeb.port }}
             scheme: HTTP
-          initialDelaySeconds: 120
           periodSeconds: 60
           failureThreshold: 2
           timeoutSeconds: 10
@@ -498,15 +579,18 @@ spec:
       annotations:
         loki.io/scrape: "true"
         checksum/tis-platform: {{ include (print $.Template.BasePath "/configmaps/tis-platform.yaml") . | sha256sum }}
+        {{- include "tis.restartAnnotation" . | nindent 8 }}
     spec:
       initContainers:
       - name: wait-for-tis-api
-        image: busybox:latest
+        image: busybox:1.37
+        imagePullPolicy: IfNotPresent
         command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
       containers:
       - name: {{ .Values.services.tisPlatformRQ.name }}
         image: {{ .Values.registy }}/{{ .Values.services.tisPlatform.image }}
-        imagePullPolicy: Always
+        imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.tisPlatform.image }}
+        {{- include "tis.memoryRequest" .Values.services.tisPlatformRQ.resources.requests.memory | nindent 8 }}
         command: ["rq","worker-pool","ATCS_ControlSchedule","ATCS_JunctionSchedule","ATCS_ControlInstruction","-n","3","-u","redis://{{ .Values.common.celeryRedis.host }}:{{ .Values.common.celeryRedis.port }}/"]
         env:
         - name: TZ
@@ -571,15 +655,18 @@ spec:
       annotations:
         loki.io/scrape: "true"
         checksum/tis-api: {{ include (print $.Template.BasePath "/configmaps/tis-api.yaml") . | sha256sum }}
+        {{- include "tis.restartAnnotation" . | nindent 8 }}
     spec:
       initContainers:
       - name: wait-for-tis-api
-        image: busybox:latest
+        image: busybox:1.37
+        imagePullPolicy: IfNotPresent
         command: ['sh', '-c', 'until wget -q -O- http://{{ .Values.serviceEndpoints.tisApi.apiHost }}:{{ .Values.serviceEndpoints.tisApi.apiPort }}/tis/docs; do echo waiting for tis-api...; sleep 3; done; echo tis-api is ready']
       containers:
       - name: {{ .Values.services.tisApiRQ.name }}
         image: {{ .Values.registy }}/{{ .Values.services.tisApiGrpc.image }}
-        imagePullPolicy: Always
+        imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.tisApiGrpc.image }}
+        {{- include "tis.memoryRequest" .Values.services.tisApiRQ.resources.requests.memory | nindent 8 }}
         command: ["rq","worker-pool","ATCS","-n","3","-u","redis://{{ .Values.common.celeryRedis.host }}:{{ .Values.common.celeryRedis.port }}/"]
 
         env:
@@ -642,11 +729,12 @@ spec:
         app: {{ .Values.serviceEndpoints.gpsListener.host }}
       annotations:
         checksum/tis-gps-listener: {{ include (print $.Template.BasePath "/configmaps/tis-gps-listener.yaml") . | sha256sum }}
+        {{- include "tis.restartAnnotation" . | nindent 8 }}
     spec:
       containers:
         - name: {{ .Values.serviceEndpoints.gpsListener.host }}
           image: {{ .Values.registy }}/{{ .Values.services.tisGpsListener.image }}
-          imagePullPolicy: Always
+          imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.tisGpsListener.image }}
           resources:
             requests:
               cpu: {{ .Values.services.tisGpsListener.resources.requests.cpu | quote }}
@@ -688,11 +776,15 @@ spec:
     metadata:
       labels:
         app: {{ .Values.serviceEndpoints.osrm.host }}
+      {{- with (include "tis.restartAnnotation" .) }}
+      annotations:
+        {{- . | nindent 8 }}
+      {{- end }}
     spec:
       containers:
         - name: {{ .Values.serviceEndpoints.osrm.host }}
           image: {{ .Values.registy }}/{{ .Values.services.osrm.image }}
-          imagePullPolicy: Always
+          imagePullPolicy: {{ include "tis.pullPolicy" .Values.services.osrm.image }}
           command: ["osrm-routed"]
           args: ["--algorithm", "mld", {{ .Values.services.osrm.mapFile | quote }}]
           resources:
@@ -708,15 +800,19 @@ spec:
             - name: http
               containerPort: {{ .Values.serviceEndpoints.osrm.port }}
               protocol: TCP
+          # Loading the map takes ~60s; allow up to 5 min before liveness starts.
+          startupProbe:
+            tcpSocket:
+              port: {{ .Values.serviceEndpoints.osrm.port }}
+            periodSeconds: 5
+            failureThreshold: 60
           readinessProbe:
             tcpSocket:
               port: {{ .Values.serviceEndpoints.osrm.port }}
-            initialDelaySeconds: 15
-            periodSeconds: 15
+            periodSeconds: 10
           livenessProbe:
             tcpSocket:
               port: {{ .Values.serviceEndpoints.osrm.port }}
-            initialDelaySeconds: 30
             periodSeconds: 30
           volumeMounts:
             - name: osrm-data
@@ -742,6 +838,10 @@ spec:
     metadata:
       labels:
         app: {{ .Values.serviceEndpoints.martin.host }}
+      {{- with (include "tis.restartAnnotation" .) }}
+      annotations:
+        {{- . | nindent 8 }}
+      {{- end }}
     spec:
       containers:
         - name: {{ .Values.serviceEndpoints.martin.host }}
@@ -765,15 +865,18 @@ spec:
             - name: http
               containerPort: {{ .Values.serviceEndpoints.martin.port }}
               protocol: TCP
+          startupProbe:
+            tcpSocket:
+              port: {{ .Values.serviceEndpoints.martin.port }}
+            periodSeconds: 2
+            failureThreshold: 90
           readinessProbe:
             tcpSocket:
               port: {{ .Values.serviceEndpoints.martin.port }}
-            initialDelaySeconds: 10
-            periodSeconds: 15
+            periodSeconds: 10
           livenessProbe:
             tcpSocket:
               port: {{ .Values.serviceEndpoints.martin.port }}
-            initialDelaySeconds: 20
             periodSeconds: 30
           volumeMounts:
             - name: martin-data
@@ -826,6 +929,7 @@ spec:
         app: junction-proxy
       annotations:
         checksum/config: {{ "junction-proxy-v1" | sha256sum }}
+        {{- include "tis.restartAnnotation" . | nindent 8 }}
     spec:
       containers:
         - name: junction-proxy
