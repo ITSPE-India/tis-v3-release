@@ -122,7 +122,7 @@ suggestions**, with a diagram of the target state where it helps.
 | `ansible-playbook/` | MicroK8s install and shared platform services | `ansible-playbook` (manual) |
 | `tis/` | Core TIS Helm chart (APIs, receivers, platform adapters, GUI) | `helm upgrade tis tis` on db1, or `scripts/tis-release.py` for new image versions |
 | `scripts/` | Release tooling: `tis-release.py` (db1), `tis-push.py` and `docker-cleanup` (build machine), a systemd timer (not enabled) | see [`scripts/README.md`](scripts/README.md) and [section 10](#10-delivery-releases-and-images) |
-| `docs/` | Runbooks: [`microk8s-upgrade-plan.md`](docs/microk8s-upgrade-plan.md) | read before cluster upgrades |
+| `docs/` | Runbooks: [`microk8s-upgrade-plan.md`](docs/microk8s-upgrade-plan.md); k9s guide: [`k9s-commands.md`](docs/k9s-commands.md) | read before cluster upgrades; k9s for watching the cluster from db1 |
 | `itspe-fast/` | FAST signal optimisation (SUMO based) | `helm upgrade --install itspe-fast ./itspe-fast` (manual) |
 | `predex/` | Predex: SUMO simulation and incident prediction API | `helm upgrade --install` (manual) |
 | `algo-v3/` | Algorithms v3: travel time and accident risk Celery workers | `helm upgrade --install` (manual); not installed on sand-office |
@@ -1557,6 +1557,7 @@ Run these on `sand-office-db1` as root (`sudo su`), from `/home/sand-office-db1/
 | Renew a certificate (one master at a time) | `sudo cp -a /var/snap/microk8s/current/certs /root/certs-backup-$(date +%F) && sudo microk8s refresh-certs -e front-proxy-client.crt` (or `server.crt`); undo with `--undo` |
 | MicroK8s update hold | `snap list microk8s` (Notes shows `held`); set it with `sudo snap refresh --hold microk8s` |
 | Upgrade MicroK8s | Follow [`docs/microk8s-upgrade-plan.md`](docs/microk8s-upgrade-plan.md) |
+| Watch the cluster interactively | `k9s --readonly` (guide: [`docs/k9s-commands.md`](docs/k9s-commands.md)) |
 
 ### Troubleshooting
 
